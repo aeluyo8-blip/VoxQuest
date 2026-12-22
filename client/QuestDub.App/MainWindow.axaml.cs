@@ -897,12 +897,17 @@ public partial class MainWindow : Window
                     var frame = _capture.CaptureClientArea(target.Hwnd);
                     if (token.IsCancellationRequested || _isClosed) break;
 
+                    int pollDelay = intervalMs;
                     if (frame is not null)
                     {
                         long nowMs = _clock.ElapsedMilliseconds;
                         double mad = WindowCaptureService.ComputeRoiMad(prevFrame, frame, dlgRect);
                         double arrowRatio = WindowCaptureService.ComputeHsvMatchRatio(frame, arrowRect, hsvLow, hsvHigh);
                         prevFrame = frame;
+                        // 冷启动待机（尚无有效字幕）或画面正在变化时加速至 50ms 轮询，静止画面保持 100ms 省电
+                        pollDelay = (mad >= 1.2 || string.IsNullOrWhiteSpace(lastOcrDlg))
+                            ? Math.Min(50, intervalMs)
+                            : intervalMs;
 
                         bool arrowHit = arrowRatio >= 0.008;
                         bool uiVisible = !_requireArrowGate || arrowHit;
@@ -975,7 +980,7 @@ public partial class MainWindow : Window
                         });
                     }
 
-                    await Task.Delay(intervalMs, token).ConfigureAwait(false);
+                    await Task.Delay(pollDelay, token).ConfigureAwait(false);
                 }
             }
             catch (OperationCanceledException) { }

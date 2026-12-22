@@ -83,16 +83,21 @@ public sealed class DialogueStateMachine
                 return new PlaybackCommand(PlaybackCommandKind.None);
             }
 
+            // 自适应快速通道：高置信度长句且与次优候选分差显著时，将防抖缩短至 50ms（配合 50ms 轮询即 2 帧确认）
+            // 既杜绝单帧误触/游标污染，又将冷启动与中途接盘延迟压缩 100ms；短句或近似候选仍走完整 SkipDebounceMs 防抖
+            bool fastPath = match.Score >= 0.93 && match.QueryLength >= 6 && match.Margin >= 0.08;
+            int requiredDebounceMs = fastPath ? Math.Min(50, _cfg.SkipDebounceMs) : _cfg.SkipDebounceMs;
+
             if (_pendingLineId != line.Id)
             {
                 _pendingLineId = line.Id;
                 _pendingLineIndex = match.LineIndex;
                 _pendingSinceMs = nowMs;
-                if (_cfg.SkipDebounceMs > 0)
+                if (requiredDebounceMs > 0)
                     return new PlaybackCommand(PlaybackCommandKind.None);
             }
 
-            if (nowMs - _pendingSinceMs < _cfg.SkipDebounceMs)
+            if (nowMs - _pendingSinceMs < requiredDebounceMs)
                 return new PlaybackCommand(PlaybackCommandKind.None);
 
             _activeLineId = line.Id;

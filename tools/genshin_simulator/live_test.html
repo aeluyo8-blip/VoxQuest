@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>VoxQuest 实时识别测试页 — 16:9 对话模拟器</title>
+<title>VoxQuest 永久回归测试台 — 16:9 原神对话模拟器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -18,38 +18,48 @@
     width: 100vw; height: 100vh;
     background: radial-gradient(ellipse at 50% 35%, #2b3a4a 0%, #161e29 55%, #0c1017 100%);
     overflow: hidden;
+    transition: background 0.2s;
   }
   .stage.snow {
-    background: linear-gradient(180deg, #b8c9d9 0%, #8ea4ba 50%, #4b5d70 100%);
+    background: linear-gradient(180deg, #d7e5f2 0%, #b5cbe0 48%, #7d96b0 100%);
   }
+  .stage.blackout { background: #000000 !important; }
+  .stage.whiteout { background: #f8fafc !important; }
   .stage.cloud-blur .hud-layer {
-    filter: blur(0.45px) saturate(0.75);
+    filter: blur(0.55px) saturate(0.72) contrast(0.94);
   }
 
-  /* 顶部测试控制台（避开底部 75%-100% 识别区） */
-  .toolbar {
-    position: absolute; top: 12px; left: 14px; right: 14px; z-index: 20;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    background: rgba(15, 20, 28, 0.82);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 10px;
-    padding: 8px 12px;
-    backdrop-filter: blur(8px);
-    font-size: 12.5px;
+  /* 顶部回归测试控制台（严格限制在顶部 0%-22%，绝不侵入底部 75%-100% 识别区） */
+  .toolbar-wrap {
+    position: absolute; top: 10px; left: 12px; right: 12px; z-index: 30;
+    display: flex; flex-direction: column; gap: 6px;
   }
-  .toolbar button {
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    background: rgba(15, 20, 28, 0.86);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 9px;
+    padding: 6px 10px;
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+  }
+  .toolbar button, .toolbar select {
     background: rgba(255,255,255,0.10);
     color: #f1f5f9;
     border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 6px;
-    padding: 5px 10px;
+    border-radius: 5px;
+    padding: 4px 8px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11.5px;
     transition: background 0.15s;
   }
-  .toolbar button:hover { background: rgba(255,255,255,0.20); }
+  .toolbar select option { background: #111827; color: #f1f5f9; }
+  .toolbar button:hover { background: rgba(255,255,255,0.22); }
   .toolbar button.primary {
     background: #208090; border-color: #2da0b2; font-weight: 600;
+  }
+  .toolbar button.suite-btn {
+    background: #6d28d9; border-color: #8b5cf6; font-weight: 600;
   }
   .toolbar button.active {
     background: #1d7a46; border-color: #34d399;
@@ -58,13 +68,66 @@
     margin-left: auto;
     color: #93c5fd;
     font-family: Consolas, monospace;
-    font-size: 12px;
+    font-size: 11.5px;
   }
+  .suite-banner {
+    display: none;
+    align-items: center; gap: 10px;
+    background: rgba(20, 28, 42, 0.90);
+    border: 1px solid rgba(139, 92, 246, 0.55);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #e2e8f0;
+  }
+  .suite-banner.visible { display: flex; }
+  .suite-tag {
+    background: #7c3aed; color: #fff; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px; font-family: Consolas, monospace;
+  }
+  .suite-expect { color: #86efac; margin-left: auto; font-size: 11.5px; }
+
+  /* 模拟大世界噪音 / 过场文字 / 分支选项（均不影响底部真实字幕规则，仅用于特定测试场景） */
+  .noise-layer {
+    display: none;
+    position: absolute; inset: 0; pointer-events: none; z-index: 10;
+  }
+  .noise-layer.visible { display: block; }
+  .world-quest-hint {
+    position: absolute; left: 26px; top: 34%;
+    background: rgba(0,0,0,0.45); border-left: 3px solid #f59e0b;
+    padding: 8px 12px; font-size: 14px; color: #fef3c7; border-radius: 0 6px 6px 0;
+  }
+  .world-bottom-toast {
+    position: absolute; left: 32%; width: 36%; top: 83%;
+    text-align: center; font-size: 17px; color: rgba(255,255,255,0.85);
+    background: rgba(0,0,0,0.42); padding: 6px 12px; border-radius: 6px;
+  }
+  .choice-panel {
+    display: none;
+    position: absolute; right: 12%; top: 52%; width: 30%; z-index: 15;
+    flex-direction: column; gap: 10px;
+  }
+  .choice-panel.visible { display: flex; }
+  .choice-item {
+    background: rgba(20, 25, 34, 0.88);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 20px; padding: 10px 18px;
+    font-size: 15px; color: #f8fafc;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+  }
+  .cutscene-label {
+    display: none;
+    position: absolute; inset: 0; align-items: center; justify-content: center;
+    font-size: 20px; letter-spacing: 2px; color: rgba(148,163,184,0.6); z-index: 12;
+  }
+  .cutscene-label.visible { display: flex; }
 
   /* 底部渐变遮罩，还原原神对话暗底 */
   .hud-layer {
-    position: absolute; inset: 0; pointer-events: none;
+    position: absolute; inset: 0; pointer-events: none; z-index: 5;
   }
+  .hud-layer.hidden { display: none; }
   .bottom-gradient {
     position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
     background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.68) 45%, rgba(0,0,0,0.88) 100%);
@@ -112,19 +175,57 @@
 </head>
 <body>
 <div class="stage" id="stage">
-  <div class="toolbar">
-    <button onclick="jump(0)">#1 开篇</button>
-    <button class="primary" onclick="jump(111)">#112 兹梅伊（哦！索菲亚…）</button>
-    <button onclick="jump(259)">#260 中段</button>
-    <button onclick="jump(449)">#450 后段</button>
-    <button onclick="nextLine()">下一句 (→)</button>
-    <button id="btnAuto" onclick="toggleAuto()">▶ 自动多场景巡检</button>
-    <button id="btnArrow" onclick="toggleArrow()">隐藏箭头（测无门控）</button>
-    <button id="btnCloud" onclick="toggleCloud()">云游戏画质压缩</button>
-    <button id="btnSnow" onclick="toggleSnow()">亮雪地背景</button>
-    <span class="status" id="status">加载脚本中…</span>
+  <div class="toolbar-wrap">
+    <!-- 第一行：章节切换 + 常规跳转 + 画面开关 -->
+    <div class="toolbar">
+      <select id="chapterSelect" onchange="loadChapter(this.value)">
+        <option value="10283">10283 雪与梦的华尔兹</option>
+        <option value="10284">10284 白与黑的变奏舞</option>
+      </select>
+      <button onclick="jump(0)">#1 开篇</button>
+      <button class="primary" onclick="jump(111)">#112 中途切入</button>
+      <button onclick="jump(259)">#260 中段</button>
+      <button onclick="nextLine()">下一句 (→)</button>
+      <button id="btnArrow" onclick="toggleArrow()">隐藏箭头</button>
+      <button id="btnCloud" onclick="toggleCloud()">云游戏模糊</button>
+      <button id="btnSnow" onclick="toggleSnow()">亮雪地</button>
+      <span class="status" id="status">加载脚本中…</span>
+    </div>
+
+    <!-- 第二行：10 大永久回归测试场景 (S1–S10) -->
+    <div class="toolbar">
+      <button class="suite-btn" id="btnRunSuite" onclick="toggleFullSuite()">▶ 全套回归 (S1–S10)</button>
+      <button onclick="runScenario('S1')">S1 冷启动</button>
+      <button onclick="runScenario('S2')">S2 大世界噪音</button>
+      <button onclick="runScenario('S3')">S3 中途热接盘</button>
+      <button onclick="runScenario('S4')">S4 短句防抖</button>
+      <button onclick="runScenario('S5')">S5 打字机渐显</button>
+      <button onclick="runScenario('S6')">S6 狂点快进</button>
+      <button onclick="runScenario('S7')">S7 分支选项</button>
+      <button onclick="runScenario('S8')">S8 黑白屏免疫</button>
+      <button onclick="runScenario('S9')">S9 亮雪地</button>
+      <button onclick="runScenario('S10')">S10 云游极限</button>
+    </div>
+
+    <div class="suite-banner" id="suiteBanner">
+      <span class="suite-tag" id="suiteTag">S1</span>
+      <span id="suiteDesc">等待启动…</span>
+      <span class="suite-expect" id="suiteExpect"></span>
+    </div>
   </div>
 
+  <!-- 噪音 / 分支 / 过场层 -->
+  <div class="noise-layer" id="noiseLayer">
+    <div class="world-quest-hint">当前目标：前往剧院大厅与奥黛塔汇合（距离 42m）</div>
+    <div class="world-bottom-toast">按 [F] 拾取 冰雾花花朵 × 1 · 队伍切换冷却中</div>
+  </div>
+  <div class="choice-panel" id="choicePanel">
+    <div class="choice-item">💬 没关系，我们一起去看看。</div>
+    <div class="choice-item">💬 先告诉我刚才发生了什么。</div>
+  </div>
+  <div class="cutscene-label" id="cutsceneLabel">LOADING…</div>
+
+  <!-- 原神标准对话 HUD 层 -->
   <div class="hud-layer" id="hud">
     <div class="bottom-gradient"></div>
     <div class="speaker-box" id="speaker"></div>
@@ -136,21 +237,75 @@
 <script>
 let lines = [];
 let idx = 111;
-let autoTimer = null;
-let autoPlan = [111, 112, 113, 259, 449, 0];
-let autoStep = 0;
+let activeTimers = [];
+let suiteRunning = false;
+let currentChapter = '10283';
 
-function render() {
+function clearTimers() {
+  activeTimers.forEach(t => { clearTimeout(t); clearInterval(t); });
+  activeTimers = [];
+}
+
+function schedule(fn, ms) {
+  const id = setTimeout(fn, ms);
+  activeTimers.push(id);
+  return id;
+}
+
+function resetOverlays() {
+  const stage = document.getElementById('stage');
+  stage.classList.remove('blackout', 'whiteout', 'snow', 'cloud-blur');
+  document.getElementById('hud').classList.remove('hidden');
+  document.getElementById('arrow').classList.remove('hidden');
+  document.getElementById('noiseLayer').classList.remove('visible');
+  document.getElementById('choicePanel').classList.remove('visible');
+  document.getElementById('cutsceneLabel').classList.remove('visible');
+  document.getElementById('btnArrow').classList.remove('active');
+  document.getElementById('btnCloud').classList.remove('active');
+  document.getElementById('btnSnow').classList.remove('active');
+}
+
+function setBanner(tag, desc, expect) {
+  const banner = document.getElementById('suiteBanner');
+  banner.classList.add('visible');
+  document.getElementById('suiteTag').textContent = tag;
+  document.getElementById('suiteDesc').textContent = desc;
+  document.getElementById('suiteExpect').textContent = expect ? `预期：${expect}` : '';
+}
+
+function findVoicedIndex(preferIdx, minLen = 8) {
+  if (!lines.length) return 0;
+  for (let i = Math.max(0, preferIdx); i < lines.length; i++) {
+    if (!lines[i].skip && (lines[i].text || '').length >= minLen) return i;
+  }
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].skip) return i;
+  }
+  return 0;
+}
+
+function findShortVoicedIndex() {
+  for (let i = 0; i < lines.length; i++) {
+    const t = (lines[i].text || '').replace(/[^\u4e00-\u9fa5]/g, '');
+    if (!lines[i].skip && t.length > 0 && t.length <= 5) return i;
+  }
+  return findVoicedIndex(0, 1);
+}
+
+function render(customText = null, customSpeaker = null) {
   if (!lines.length) return;
   const line = lines[idx];
-  document.getElementById('speaker').textContent = line.speaker || '';
-  document.getElementById('dialogue').textContent = (line.text || '').replace(/\{NICKNAME\}/g, '旅行者');
-  const skipTag = line.skip ? ' [跳过角色]' : '';
-  document.getElementById('status').textContent = `#${idx + 1}/${lines.length} | ID:${line.id} | ${line.speaker}${skipTag}`;
+  const spk = customSpeaker !== null ? customSpeaker : (line.speaker || '');
+  const raw = customText !== null ? customText : (line.text || '');
+  document.getElementById('speaker').textContent = spk;
+  document.getElementById('dialogue').textContent = raw.replace(/\{NICKNAME\}/g, '旅行者');
+  const skipTag = line.skip ? ' [跳过]' : '';
+  document.getElementById('status').textContent = `[${currentChapter}] #${idx + 1}/${lines.length} | ID:${line.id} | ${line.speaker}${skipTag}`;
 }
 
 function jump(i) {
   if (!lines.length) return;
+  clearTimers();
   idx = Math.max(0, Math.min(lines.length - 1, i));
   render();
 }
@@ -179,23 +334,170 @@ function toggleSnow() {
   document.getElementById('btnSnow').classList.toggle('active', el.classList.contains('snow'));
 }
 
-function toggleAuto() {
-  const btn = document.getElementById('btnAuto');
-  if (autoTimer) {
-    clearInterval(autoTimer);
-    autoTimer = null;
+// 10 个标准化回归测试场景，每个返回总耗时（ms）
+function runScenario(code, onDone) {
+  if (!lines.length) return;
+  clearTimers();
+  resetOverlays();
+  const stage = document.getElementById('stage');
+  const hud = document.getElementById('hud');
+  const finish = (ms) => { if (onDone) schedule(onDone, ms); };
+
+  if (code === 'S1') {
+    setBanner('S1 冷启动', '2.5s 黑屏加载 → 1.5s 大世界待机 → 瞬切首句', '黑屏与待机期 0 误触；首句出现后 <350ms 瞬发');
+    stage.classList.add('blackout');
+    hud.classList.add('hidden');
+    document.getElementById('cutsceneLabel').textContent = 'GAME LOADING…';
+    document.getElementById('cutsceneLabel').classList.add('visible');
+    schedule(() => {
+      stage.classList.remove('blackout');
+      document.getElementById('cutsceneLabel').classList.remove('visible');
+      document.getElementById('noiseLayer').classList.add('visible');
+    }, 2500);
+    schedule(() => {
+      document.getElementById('noiseLayer').classList.remove('visible');
+      hud.classList.remove('hidden');
+      idx = findVoicedIndex(0, 6);
+      render();
+    }, 4000);
+    finish(7500);
+  }
+  else if (code === 'S2') {
+    setBanner('S2 大世界噪音', '无对话 HUD，仅显示任务追踪与底部拾取提示', '全程静默，0 误触发');
+    hud.classList.add('hidden');
+    document.getElementById('noiseLayer').classList.add('visible');
+    finish(4000);
+  }
+  else if (code === 'S3') {
+    setBanner('S3 中途热接盘', '模拟中途开启软件，直接切入 #112 → #260', '全表检索瞬间跳至目标句并正常播音');
+    idx = findVoicedIndex(111, 8);
+    render();
+    schedule(() => {
+      idx = findVoicedIndex(259, 8);
+      render();
+    }, 3200);
+    finish(6500);
+  }
+  else if (code === 'S4') {
+    setBanner('S4 短句防抖', '展示极短台词（≤5字），测试防抖与不误撞其它台词', '遵守防抖阈值且精准匹配当前句');
+    idx = findShortVoicedIndex();
+    render();
+    finish(3800);
+  }
+  else if (code === 'S5') {
+    setBanner('S5 打字机渐显', '35 字/秒逐字弹出完整台词', '半句后提前锁定播放，且全句出完后不重播');
+    idx = findVoicedIndex(10, 18);
+    const full = (lines[idx].text || '').replace(/\{NICKNAME\}/g, '旅行者');
+    let n = 1;
+    render(full.slice(0, 1));
+    const iv = setInterval(() => {
+      n++;
+      render(full.slice(0, n));
+      if (n >= full.length) clearInterval(iv);
+    }, 28);
+    activeTimers.push(iv);
+    finish(Math.max(4500, full.length * 28 + 2000));
+  }
+  else if (code === 'S6') {
+    setBanner('S6 狂点快进', '280ms/句 连续跳过 3 句并停在第 4 句', '20ms 淡出无叠音，最终稳定播放第 4 句');
+    const base = findVoicedIndex(20, 8);
+    const seq = [0, 1, 2, 3].map(k => findVoicedIndex(base + k * 2, 6));
+    seq.forEach((lineIdx, step) => {
+      schedule(() => { idx = lineIdx; render(); }, step * 280);
+    });
+    finish(4200);
+  }
+  else if (code === 'S7') {
+    setBanner('S7 分支选项', '弹出玩家对话选项（无底部箭头）→ 2.5s 后恢复下一句', '选项出现期间静默，选择后立即恢复');
+    hud.classList.add('hidden');
+    document.getElementById('choicePanel').classList.add('visible');
+    schedule(() => {
+      document.getElementById('choicePanel').classList.remove('visible');
+      hud.classList.remove('hidden');
+      idx = findVoicedIndex(60, 8);
+      render();
+    }, 2500);
+    finish(5800);
+  }
+  else if (code === 'S8') {
+    setBanner('S8 黑白屏免疫', '全黑过场 1.5s → 全白加载 1.5s → 恢复对话', '黑白屏阶段无误触，恢复后正常触发');
+    hud.classList.add('hidden');
+    stage.classList.add('blackout');
+    schedule(() => {
+      stage.classList.remove('blackout');
+      stage.classList.add('whiteout');
+    }, 1500);
+    schedule(() => {
+      stage.classList.remove('whiteout');
+      hud.classList.remove('hidden');
+      idx = findVoicedIndex(140, 8);
+      render();
+    }, 3000);
+    finish(6200);
+  }
+  else if (code === 'S9') {
+    setBanner('S9 至冬亮雪地', '高亮度浅蓝白雪地背景 + 白色字幕描边', '白字预处理过滤亮背景，识别不受干扰');
+    toggleSnow();
+    idx = findVoicedIndex(180, 8);
+    render();
+    finish(3800);
+  }
+  else if (code === 'S10') {
+    setBanner('S10 云原神极限', 'H.264 压缩模糊 + 隐藏琥珀箭头 + {NICKNAME} 替换', '关闭箭头门控后仍可稳定触发并匹配');
+    toggleCloud();
+    toggleArrow();
+    const nickIdx = lines.findIndex(l => !l.skip && (l.text || '').includes('{NICKNAME}'));
+    idx = nickIdx >= 0 ? nickIdx : findVoicedIndex(220, 8);
+    render();
+    finish(4200);
+  }
+}
+
+function toggleFullSuite() {
+  const btn = document.getElementById('btnRunSuite');
+  if (suiteRunning) {
+    suiteRunning = false;
+    clearTimers();
     btn.classList.remove('active');
-    btn.textContent = '▶ 自动多场景巡检';
+    btn.textContent = '▶ 全套回归 (S1–S10)';
+    setBanner('已停止', '回归测试已手动中止', '');
     return;
   }
-  autoStep = 0;
-  jump(autoPlan[autoStep]);
+  suiteRunning = true;
   btn.classList.add('active');
-  btn.textContent = '⏹ 停止巡检';
-  autoTimer = setInterval(() => {
-    autoStep = (autoStep + 1) % autoPlan.length;
-    jump(autoPlan[autoStep]);
-  }, 3500);
+  btn.textContent = '⏹ 停止回归套件';
+  const order = ['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10'];
+  let pos = 0;
+  const step = () => {
+    if (!suiteRunning) return;
+    if (pos >= order.length) {
+      suiteRunning = false;
+      btn.classList.remove('active');
+      btn.textContent = '▶ 全套回归 (S1–S10)';
+      setBanner('DONE', 'S1–S10 全套回归场景执行完毕', '请核对 VoxQuest 实时日志与播音记录');
+      return;
+    }
+    const code = order[pos++];
+    runScenario(code, step);
+  };
+  step();
+}
+
+function loadChapter(chapId) {
+  currentChapter = chapId;
+  clearTimers();
+  resetOverlays();
+  document.getElementById('status').textContent = `加载章节 ${chapId} 中…`;
+  return fetch(`/workspace/chapter_${chapId}_full_script.json`)
+    .then(r => r.json())
+    .then(data => {
+      lines = data.lines || [];
+      idx = Math.min(111, Math.max(0, lines.length - 1));
+      render();
+    })
+    .catch(err => {
+      document.getElementById('status').textContent = `加载 ${chapId} 失败: ${err}`;
+    });
 }
 
 window.addEventListener('keydown', (e) => {
@@ -203,20 +505,18 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(idx - 1); }
 });
 
-fetch('/workspace/chapter_10283_full_script.json')
-  .then(r => r.json())
-  .then(data => {
-    lines = data.lines || [];
-    const params = new URLSearchParams(location.search);
-    const startIdx = parseInt(params.get('idx') || '111', 10);
-    jump(isNaN(startIdx) ? 111 : startIdx);
-    if (params.get('noarrow') === '1') toggleArrow();
-    if (params.get('cloud') === '1') toggleCloud();
-    if (params.get('auto') === '1') toggleAuto();
-  })
-  .catch(err => {
-    document.getElementById('status').textContent = '加载失败: ' + err;
-  });
+const params = new URLSearchParams(location.search);
+const initChap = params.get('chapter') || '10283';
+document.getElementById('chapterSelect').value = initChap;
+loadChapter(initChap).then(() => {
+  const startIdx = parseInt(params.get('idx') || '111', 10);
+  if (!isNaN(startIdx)) jump(startIdx);
+  if (params.get('noarrow') === '1') toggleArrow();
+  if (params.get('cloud') === '1') toggleCloud();
+  if (params.get('snow') === '1') toggleSnow();
+  if (params.get('suite') === '1') toggleFullSuite();
+  else if (params.get('scenario')) runScenario(params.get('scenario').toUpperCase());
+});
 </script>
 </body>
 </html>

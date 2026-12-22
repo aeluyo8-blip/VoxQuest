@@ -4,7 +4,7 @@ using QuestDub.Core.Models;
 
 namespace QuestDub.Core.Matching;
 
-public sealed record MatchResult(DialogueLine Line, int LineIndex, double Score, bool IsLocalWindow);
+public sealed record MatchResult(DialogueLine Line, int LineIndex, double Score, bool IsLocalWindow, double Margin = 1.0, int QueryLength = 0);
 
 public sealed partial class DialogueMatcher
 {
@@ -50,7 +50,7 @@ public sealed partial class DialogueMatcher
         var stripped = PlaceholderRegex().Replace(HtmlTagRegex().Replace(raw, string.Empty), string.Empty);
         var sb = new StringBuilder(stripped.Length);
         foreach (char c in stripped)
-            if (char.IsLetterOrDigit(c)) sb.Append(char.ToLowerInvariant(c));
+            if (char.IsLetterOrDigit(c)) sb.Append(FoldOcrConfusable(char.ToLowerInvariant(c)));
         return sb.ToString();
     }
 
@@ -61,9 +61,27 @@ public sealed partial class DialogueMatcher
         s = PlaceholderRegex().Replace(s, string.Empty);
         var sb = new StringBuilder(s.Length);
         foreach (char c in s)
-            if (c == NickSentinel || char.IsLetterOrDigit(c)) sb.Append(c == NickSentinel ? c : char.ToLowerInvariant(c));
+            if (c == NickSentinel || char.IsLetterOrDigit(c))
+                sb.Append(c == NickSentinel ? c : FoldOcrConfusable(char.ToLowerInvariant(c)));
         return sb.ToString();
     }
+
+    /// <summary>
+    /// 折叠 Windows.Media.Ocr (zh-Hans-CN) 在云游戏 H.264 压缩下高频混淆的形近字。
+    /// </summary>
+    private static char FoldOcrConfusable(char c) => c switch
+    {
+        '己' or '巳' => '已',
+        '末' => '未',
+        '曰' => '日',
+        '囗' or '〇' => '口',
+        '入' => '人',
+        '士' => '土',
+        '千' or '于' => '干',
+        '太' => '大',
+        '卖' => '买',
+        _ => c
+    };
 
     public MatchResult? Match(string ocrDialogue, string? ocrSpeaker = null)
     {
@@ -120,6 +138,7 @@ public sealed partial class DialogueMatcher
     private MatchResult? FindBest(IEnumerable<int> indices, string query, string normSpk, bool isLocal)
     {
         MatchResult? best = null;
+        double secondScore = 0.0;
         int bestDist = int.MaxValue;
         foreach (int i in indices)
         {
@@ -129,17 +148,28 @@ public sealed partial class DialogueMatcher
                 continue;
 
             double score = ComputeSimilarity(query.AsSpan(), target.AsSpan());
-            if (!string.IsNullOrEmpty(normSpk) && _normSpeakers[i] == normSpk)
-                score = Math.Min(1.0, score + 0.04);
+            if (!string.IsNullOrEmpty(normSpk) && !string.IsNullOrEmpty(_normSpeakers[i]))
+            {
+                if (_normSpeakers[i] == normSpk)
+                    score = Math.Min(1.0, score + 0.05);
+                else if (normSpk.Length >= 2 && PrefixSimilarity(normSpk.AsSpan(), _normSpeakers[i].AsSpan()) >= 0.66)
+                    score = Math.Min(1.0, score + 0.03);
+            }
 
             int dist = i >= _cursorIndex ? (i - _cursorIndex) : (100000 + Math.Abs(i - _cursorIndex));
             if (best is null || score > best.Score + 1e-6 || (Math.Abs(score - best.Score) <= 1e-6 && dist < bestDist))
             {
-                best = new MatchResult(_lines[i], i, score, isLocal);
+                if (best is not null && best.Line.Id != _lines[i].Id)
+                    secondScore = Math.Max(secondScore, best.Score);
+                best = new MatchResult(_lines[i], i, score, isLocal, 1.0, query.Length);
                 bestDist = dist;
             }
+            else if (best is not null && _lines[i].Id != best.Line.Id)
+            {
+                secondScore = Math.Max(secondScore, score);
+            }
         }
-        return best;
+        return best is null ? null : best with { Margin = Math.Max(0.0, best.Score - secondScore) };
     }
 
     private static double ComputeSimilarity(ReadOnlySpan<char> query, ReadOnlySpan<char> target)

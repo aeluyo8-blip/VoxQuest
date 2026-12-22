@@ -90,4 +90,28 @@ public class DialogueMatcherTests
         Assert.NotNull(m);
         Assert.Equal("瓦西里", m.Line.Speaker);
     }
+
+    [Fact]
+    public void FastPathAndChapter10284_ConfirmIn50msWithoutSingleFrameGlitch()
+    {
+        var matcher = new DialogueMatcher(BuildMiniScript());
+        var sm = new DialogueStateMachine(matcher, new MatchingConfig { SkipDebounceMs = 150, FadeOutMs = 20 });
+
+        // 0ms 首帧不立即触发（防单帧噪声污染），50ms 连续第二帧高置信度长句快速通道瞬时确认
+        Assert.Equal(PlaybackCommandKind.None, sm.OnFrame(true, "这片街区可不是外入随便乱逛", "索菲亚", 0).Kind);
+        var fastHit = sm.OnFrame(true, "这片街区可不是外入随便乱逛", "索菲亚", 55);
+        Assert.Equal(PlaybackCommandKind.PlayLine, fastHit.Kind);
+        Assert.Equal("1", fastHit.Line?.Id);
+
+        // 验证 10284《白与黑的变奏舞》真实脚本可正常加载并支持中途第 100+ 句热接盘全表检索
+        var path10284 = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "workspace", "chapter_10284_full_script.json"));
+        if (!File.Exists(path10284)) return;
+        var script10284 = JsonSerializer.Deserialize<QuestScript>(File.ReadAllText(path10284));
+        Assert.NotNull(script10284);
+        Assert.Equal(644, script10284.Lines.Count);
+        var midLine = script10284.Lines.Skip(100).First(l => !l.Skip && l.Text.Length >= 15 && !l.Text.Contains("{NICKNAME}"));
+        var m10284 = new DialogueMatcher(script10284).Match(midLine.Text, midLine.Speaker);
+        Assert.NotNull(m10284);
+        Assert.Equal(midLine.Id, m10284.Line.Id);
+    }
 }
