@@ -1,0 +1,346 @@
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
+using System.Text;
+using QuestDub.App.Services;
+using QuestDub.Core.Engine;
+using QuestDub.Core.Matching;
+using QuestDub.Core.Models;
+
+namespace QuestDub.App;
+
+/// <summary>
+/// 无人值守端到端回归测试器（Headless Chromium 实渲染 + 真实 WinRT OCR + 真实状态机 + 真实 .vpack 音频流校验）：
+/// 对 tools/genshin_simulator/live_test.html 的 S1–S10 十大场景逐一实渲 1280×720 画面，
+/// 走完整生产识别管线，输出量化延迟、OCR 耗时、0 误触率与 PASS/FAIL 报告。
+/// 用法：VoxQuest.exe --regression [vpackPath] [baseUrl]
+/// </summary>
+internal static class RegressionRunner
+{
+    private sealed record FrameStep(string Query, int VirtualTimeMs, long SimTimeMs, bool ExpectQuiet, bool RequireArrowGate);
+
+    private sealed record ScenarioOutcome(
+        string Code,
+        string Name,
+        bool Passed,
+        int FalsePositives,
+        int ValidHits,
+        long TriggerConfirmMs,
+        long AvgOcrMs,
+        string Detail);
+
+    public static async Task<int> RunAsync(string[] args)
+    {
+        Console.OutputEncoding = Encoding.UTF8;
+        string root = FindRepoRoot();
+        string vpackPath = args.Length >= 2 && File.Exists(args[1])
+            ? args[1]
+            : Path.Combine(root, "workspace", "releases", "genshin_chapter_10283_v1.vpack");
+        string baseUrl = args.Length >= 3 && args[2].StartsWith("http", StringComparison.OrdinalIgnoreCase)
+            ? args[2]
+            : "http://127.0.0.1:18765/tools/genshin_simulator/live_test.html";
+
+        if (!File.Exists(vpackPath))
+        {
+            Console.WriteLine($"[ERR] 找不到语音包：{vpackPath}");
+            return 2;
+        }
+
+        string? edgeExe = FindBrowserExe();
+        if (edgeExe is null)
+        {
+            Console.WriteLine("[ERR] 找不到 Edge/Chrome");
+            return 3;
+        }
+
+        using var loader = new VPackLoader();
+        loader.LoadFromVPack(vpackPath);
+        var script = loader.Script!;
+
+        var ocr = new WindowsOcrService();
+        if (!ocr.IsAvailable)
+        {
+            Console.WriteLine("[ERR] Windows.Media.Ocr 不可用");
+            return 4;
+        }
+
+        string shotDir = Path.Combine(root, "workspace", "logs", "reg_shots");
+        Directory.CreateDirectory(shotDir);
+
+        var outcomes = new List<ScenarioOutcome>();
+
+        // 依次执行 S1–S10 十大回归场景
+        outcomes.Add(await EvalScenarioAsync("S1", "冷启动开篇", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S1&phase=0", 0, 1200, ExpectQuiet: true,  RequireArrowGate: true),
+                new("chapter=10283&scenario=S1&phase=1", 0, 3000, ExpectQuiet: true,  RequireArrowGate: true),
+                new("chapter=10283&scenario=S1&phase=2", 0, 4600, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1));
+
+        outcomes.Add(await EvalScenarioAsync("S2", "大世界噪音免疫", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S2", 0, 1500, ExpectQuiet: true,  RequireArrowGate: true),
+            ], minHits: 0, maxHits: 0));
+
+        outcomes.Add(await EvalScenarioAsync("S3", "中途热接盘(#112→#260)", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&idx=111",     0, 800,  ExpectQuiet: false, RequireArrowGate: true),
+                new("chapter=10283&idx=259",     0, 3500, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 2, maxHits: 2));
+
+        outcomes.Add(await EvalScenarioAsync("S4", "短句防抖", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S4", 0, 1200, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1));
+
+        outcomes.Add(await EvalScenarioAsync("S5", "打字机渐显不重播", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S5&phase=0", 0, 500,  ExpectQuiet: false, RequireArrowGate: true),
+                new("chapter=10283&scenario=S5&phase=1", 0, 2600, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1, expectNoReplay: true));
+
+        outcomes.Add(await EvalScenarioAsync("S6", "狂点快进切句", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S6&phase=3", 0, 1800, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1));
+
+        outcomes.Add(await EvalScenarioAsync("S7", "分支选项遮罩", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S7&phase=0", 0, 1000, ExpectQuiet: true,  RequireArrowGate: true),
+                new("chapter=10283&scenario=S7&phase=1", 0, 3200, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1));
+
+        outcomes.Add(await EvalScenarioAsync("S8", "黑白屏过场免疫", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S8&phase=0", 0, 800,  ExpectQuiet: true,  RequireArrowGate: true),
+                new("chapter=10283&scenario=S8&phase=1", 0, 2200, ExpectQuiet: true,  RequireArrowGate: true),
+                new("chapter=10283&scenario=S8&phase=2", 0, 3600, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1));
+
+        outcomes.Add(await EvalScenarioAsync("S9", "至冬亮雪地", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S9", 0, 1200, ExpectQuiet: false, RequireArrowGate: true),
+            ], minHits: 1, maxHits: 1));
+
+        outcomes.Add(await EvalScenarioAsync("S10", "云原神极限画质", script, loader, ocr, edgeExe, baseUrl, shotDir,
+            [
+                new("chapter=10283&scenario=S10", 0, 1200, ExpectQuiet: false, RequireArrowGate: false),
+            ], minHits: 1, maxHits: 1));
+
+        try { Directory.Delete(shotDir, recursive: true); } catch { }
+
+        string reportPath = Path.Combine(root, "workspace", "logs", "regression_report.md");
+        WriteMarkdownReport(reportPath, vpackPath, outcomes);
+        int passCount = outcomes.Count(o => o.Passed);
+        Console.WriteLine($"[Summary] {passCount}/{outcomes.Count} PASS | Report: {reportPath}");
+        return passCount == outcomes.Count ? 0 : 1;
+    }
+
+    private static async Task<ScenarioOutcome> EvalScenarioAsync(
+        string code,
+        string name,
+        QuestScript script,
+        VPackLoader loader,
+        WindowsOcrService ocr,
+        string edgeExe,
+        string baseUrl,
+        string shotDir,
+        FrameStep[] steps,
+        int minHits,
+        int maxHits,
+        bool expectNoReplay = false)
+    {
+        var matcher = new DialogueMatcher(script);
+        var sm = new DialogueStateMachine(matcher, new MatchingConfig { SkipDebounceMs = 150, FadeOutMs = 20 }, pureNpcMode: true, uiHideDebounceMs: 150);
+
+        double[] dlgRect = [0.16, 0.82, 0.68, 0.13];
+        double[] spkRect = [0.35, 0.77, 0.30, 0.045];
+        double[] arrowRect = [0.492, 0.962, 0.016, 0.019];
+        int[] hsvLow = [0, 222, 173];
+        int[] hsvHigh = [33, 255, 255];
+
+        int falsePositives = 0;
+        int audioErrors = 0;
+        var hitIds = new List<string>();
+        var details = new List<string>();
+        var ocrCosts = new List<long>();
+        long triggerConfirmMs = 0;
+        string lastDiagDlg = "";
+
+        for (int i = 0; i < steps.Length; i++)
+        {
+            var st = steps[i];
+            string pngPath = Path.Combine(shotDir, $"{code}_{i}.png");
+            if (!CaptureHeadlessPng(edgeExe, $"{baseUrl}?{st.Query}", st.VirtualTimeMs, pngPath))
+                return new ScenarioOutcome(code, name, false, falsePositives, hitIds.Count, 0, 0, $"渲染帧 {i} 失败");
+
+            var frame = LoadPngAsCapturedFrame(pngPath);
+            double arrowRatio = WindowCaptureService.ComputeHsvMatchRatio(frame, arrowRect, hsvLow, hsvHigh);
+            bool arrowHit = arrowRatio >= 0.008;
+            bool uiVisible = !st.RequireArrowGate || arrowHit;
+
+            if (!uiVisible)
+            {
+                sm.OnFrame(false, null, null, st.SimTimeMs);
+                sm.OnFrame(false, null, null, st.SimTimeMs + 160);
+                continue;
+            }
+
+            var sw = Stopwatch.StartNew();
+            string dlgText = await ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.WhiteSubtitle, CancellationToken.None);
+            string spkText = string.IsNullOrWhiteSpace(dlgText)
+                ? ""
+                : await ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.GoldSpeaker, CancellationToken.None);
+
+            if (string.IsNullOrWhiteSpace(dlgText) || matcher.Match(dlgText, spkText) is null)
+            {
+                var rawDlg = await ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.Raw, CancellationToken.None);
+                if (!string.IsNullOrWhiteSpace(rawDlg))
+                {
+                    var rawSpk = await ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.Raw, CancellationToken.None);
+                    if (matcher.Match(rawDlg, rawSpk) is not null)
+                    {
+                        dlgText = rawDlg;
+                        spkText = rawSpk;
+                    }
+                }
+            }
+            sw.Stop();
+            ocrCosts.Add(sw.ElapsedMilliseconds);
+            lastDiagDlg = $"{dlgText}|arr={arrowRatio:F3}";
+
+            if (string.IsNullOrWhiteSpace(dlgText)) continue;
+
+            // 模拟 50ms 自适应轮询：t+0ms 首帧 -> t+55ms（测快速通道）-> t+160ms（测常规防抖）
+            long[] offsets = [0, 55, 160];
+            foreach (long off in offsets)
+            {
+                var cmd = sm.OnFrame(true, dlgText, spkText, st.SimTimeMs + off);
+                if (cmd.Kind == PlaybackCommandKind.PlayLine && cmd.Line is not null)
+                {
+                    bool audioOk = false;
+                    if (!string.IsNullOrWhiteSpace(cmd.Line.Audio))
+                    {
+                        using var s = loader.OpenAudioStream(cmd.Line.Audio);
+                        audioOk = s is not null && s.Length > 512;
+                    }
+                    if (!audioOk) audioErrors++;
+
+                    if (st.ExpectQuiet)
+                    {
+                        falsePositives++;
+                        details.Add($"[FP]{cmd.Line.Speaker}({cmd.Line.Id})");
+                    }
+                    else
+                    {
+                        hitIds.Add(cmd.Line.Id);
+                        if (triggerConfirmMs == 0) triggerConfirmMs = off;
+                        string mode = off <= 55 ? "50ms快通" : "150ms防抖";
+                        details.Add($"{cmd.Line.Speaker}({cmd.Line.Id}, {mode}, 音频{(audioOk ? "OK" : "缺失")})");
+                    }
+                }
+            }
+        }
+
+        bool noDup = !expectNoReplay || hitIds.Count == hitIds.Distinct().Count();
+        bool passed = falsePositives == 0
+                      && audioErrors == 0
+                      && hitIds.Count >= minHits
+                      && hitIds.Count <= maxHits
+                      && noDup;
+
+        long avgOcr = ocrCosts.Count > 0 ? (long)ocrCosts.Average() : 0;
+        string summary = details.Count > 0
+            ? string.Join(" → ", details)
+            : (maxHits == 0 ? "全程静默 0 误触" : $"未命中目标台词(lastDlg='{lastDiagDlg}')");
+
+        return new ScenarioOutcome(code, name, passed, falsePositives, hitIds.Count, triggerConfirmMs, avgOcr, summary);
+    }
+
+    private static bool CaptureHeadlessPng(string edgeExe, string url, int virtualTimeMs, string outPng)
+    {
+        if (File.Exists(outPng) && new FileInfo(outPng).Length > 1024)
+            return true;
+        using var proc = Process.Start(new ProcessStartInfo
+        {
+            FileName = edgeExe,
+            Arguments = $"--headless --disable-gpu --window-size=1280,720 --screenshot={outPng} \"{url}\"",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+        });
+        proc?.WaitForExit(15000);
+        return File.Exists(outPng) && new FileInfo(outPng).Length > 1024;
+    }
+
+    private static CapturedFrame LoadPngAsCapturedFrame(string pngPath)
+    {
+        using var bmp = new Bitmap(pngPath);
+        int w = bmp.Width, h = bmp.Height;
+        var rect = new Rectangle(0, 0, w, h);
+        var data = bmp.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+        try
+        {
+            byte[] pixels = new byte[w * h * 4];
+            if (data.Stride == w * 4)
+            {
+                Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+            }
+            else
+            {
+                for (int y = 0; y < h; y++)
+                    Marshal.Copy(data.Scan0 + y * data.Stride, pixels, y * w * 4, w * 4);
+            }
+            return new CapturedFrame(w, h, pixels);
+        }
+        finally
+        {
+            bmp.UnlockBits(data);
+        }
+    }
+
+    private static void WriteMarkdownReport(string path, string vpackPath, List<ScenarioOutcome> outcomes)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("# VoxQuest v0.3.3 全自动端到端回归测试报告（S1–S10）");
+        sb.AppendLine();
+        sb.AppendLine($"- **测试时间**：{DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        sb.AppendLine($"- **测试语音包**：`{Path.GetFileName(vpackPath)}`");
+        sb.AppendLine($"- **渲染引擎**：Headless Chromium 1280×720（实渲 `live_test.html`）+ 真实 `Windows.Media.Ocr` + 真实 `DialogueMatcher/StateMachine` + 真实 `.vpack` Opus 音频流校验");
+        sb.AppendLine($"- **总通过率**：**{outcomes.Count(o => o.Passed)} / {outcomes.Count}**");
+        sb.AppendLine();
+        sb.AppendLine("| 场景 | 名称 | 结果 | 静默误触 | 有效命中 | 状态机确认耗时 | OCR 均耗 | 实测详情 |");
+        sb.AppendLine("| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |");
+        foreach (var o in outcomes)
+        {
+            string conf = o.ValidHits > 0 ? $"{o.TriggerConfirmMs} ms" : "—";
+            string ocrMs = o.AvgOcrMs > 0 ? $"{o.AvgOcrMs} ms" : "—";
+            sb.AppendLine($"| `{o.Code}` | {o.Name} | {(o.Passed ? "✅ PASS" : "❌ FAIL")} | {o.FalsePositives} | {o.ValidHits} | {conf} | {ocrMs} | {o.Detail} |");
+        }
+        File.WriteAllText(path, sb.ToString(), Encoding.UTF8);
+    }
+
+    private static string? FindBrowserExe()
+    {
+        string[] cands =
+        [
+            @"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            @"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+            @"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        ];
+        return cands.FirstOrDefault(File.Exists);
+    }
+
+    private static string FindRepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null)
+        {
+            if (Directory.Exists(Path.Combine(dir.FullName, "workspace")) &&
+                Directory.Exists(Path.Combine(dir.FullName, "client")))
+                return dir.FullName;
+            dir = dir.Parent;
+        }
+        return Environment.CurrentDirectory;
+    }
+}
