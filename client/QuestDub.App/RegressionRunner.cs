@@ -128,6 +128,8 @@ internal static class RegressionRunner
                 new("chapter=10283&scenario=S10", 0, 1200, ExpectQuiet: false, RequireArrowGate: false),
             ], minHits: 1, maxHits: 1));
 
+        outcomes.Add(EvalPlaybackSpeedScenario(script, loader));
+
         try { Directory.Delete(shotDir, recursive: true); } catch { }
 
         string reportPath = Path.Combine(root, "workspace", "logs", "regression_report.md");
@@ -299,10 +301,114 @@ internal static class RegressionRunner
         }
     }
 
+    private static ScenarioOutcome EvalPlaybackSpeedScenario(QuestScript script, VPackLoader loader)
+    {
+        // 选取一条长度 >= 20 字的真实 Opus 台词，校验 9 档倍速（0.5x~3.0x）的时长比、能量、无 NaN、不变调与配置持久化
+        var line = script.Lines.FirstOrDefault(l => !l.Skip && !string.IsNullOrWhiteSpace(l.Audio) && l.Text.Length >= 20)
+                   ?? script.Lines.FirstOrDefault(l => !l.Skip && !string.IsNullOrWhiteSpace(l.Audio));
+        if (line is null)
+            return new ScenarioOutcome("S11", "倍速播放(0.5x~3.0x)", false, 0, 0, 0, 0, "找不到可用音频台词");
+
+        using var ms = new MemoryStream();
+        using (var s = loader.OpenAudioStream(line.Audio!))
+        {
+            if (s is null)
+                return new ScenarioOutcome("S11", "倍速播放(0.5x~3.0x)", false, 0, 0, 0, 0, $"音频流打开失败: {line.Id}");
+            s.CopyTo(ms);
+        }
+
+        float[] baseStereo = AudioPlayerService.DecodeOpusToStereo48k(ms.ToArray());
+        if (baseStereo.Length < 48000)
+            return new ScenarioOutcome("S11", "倍速播放(0.5x~3.0x)", false, 0, 0, 0, 0, $"解码长度过短: {baseStereo.Length}");
+
+        double baseSec = baseStereo.Length / 2.0 / 48000.0;
+        double baseZcr = ComputeZeroCrossingRate(baseStereo);
+        double baseRms = ComputeRms(baseStereo);
+
+        float[] presets = [0.50f, 0.75f, 1.00f, 1.15f, 1.25f, 1.50f, 2.00f, 2.50f, 3.00f];
+        var failures = new List<string>();
+        var samples = new List<string>();
+        long totalMs = 0;
+
+        using var player = new AudioPlayerService();
+        foreach (float spd in presets)
+        {
+            player.PlaybackSpeed = spd;
+            if (Math.Abs(player.PlaybackSpeed - spd) > 0.001f)
+                failures.Add($"属性未生效({spd}x)");
+
+            var sw = Stopwatch.StartNew();
+            float[] stretched = AudioTimeStretcher.StretchStereo(baseStereo, spd);
+            sw.Stop();
+            totalMs += sw.ElapsedMilliseconds;
+
+            double outSec = stretched.Length / 2.0 / 48000.0;
+            double expectedSec = baseSec / spd;
+            double durErr = Math.Abs(outSec - expectedSec) / Math.Max(0.1, expectedSec);
+            double outRms = ComputeRms(stretched);
+            double outZcr = ComputeZeroCrossingRate(stretched);
+            double zcrRatio = baseZcr > 1e-6 ? outZcr / baseZcr : 1.0;
+
+            bool hasBad = false;
+            for (int i = 0; i < stretched.Length; i++)
+            {
+                if (float.IsNaN(stretched[i]) || float.IsInfinity(stretched[i]) || Math.Abs(stretched[i]) > 1.001f)
+                {
+                    hasBad = true;
+                    break;
+                }
+            }
+
+            if (hasBad) failures.Add($"{spd:0.##}x含异常采样");
+            if (durErr > 0.08) failures.Add($"{spd:0.##}x时长偏差{durErr:P1}({outSec:F2}s vs {expectedSec:F2}s)");
+            if (outRms < baseRms * 0.45) failures.Add($"{spd:0.##}x音量异常衰减");
+            // 变速不变调校验：若朴素重采样，2x/3x 的过零率会暴涨 200%/300%；WSOLA 应保持在 0.75~1.30 附近
+            if (zcrRatio < 0.70 || zcrRatio > 1.35) failures.Add($"{spd:0.##}x音调偏移(ZCR比={zcrRatio:F2})");
+
+            if (spd is 0.50f or 1.00f or 1.15f or 2.00f or 3.00f)
+                samples.Add($"{spd:0.##}x→{outSec:F2}s({sw.ElapsedMilliseconds}ms)");
+        }
+
+        // 校验 AppConfig 持久化 round-trip
+        var cfg = new AppConfig { PlaybackSpeed = 1.25 };
+        string cfgJson = System.Text.Json.JsonSerializer.Serialize(cfg);
+        var restored = System.Text.Json.JsonSerializer.Deserialize<AppConfig>(cfgJson);
+        if (restored is null || Math.Abs(restored.PlaybackSpeed - 1.25) > 0.001)
+            failures.Add("AppConfig倍速序列化失败");
+
+        bool passed = failures.Count == 0;
+        long avgMs = totalMs / presets.Length;
+        string detail = passed
+            ? $"原长{baseSec:F2}s | 9档全过 | {string.Join(" / ", samples)} | 音调稳(WSOLA) | 配置持久化OK"
+            : string.Join("; ", failures);
+        return new ScenarioOutcome("S11", "倍速播放(0.5x~3.0x)", passed, 0, passed ? presets.Length : 0, avgMs, 0, detail);
+    }
+
+    private static double ComputeRms(float[] stereo)
+    {
+        double sum = 0;
+        int n = stereo.Length / 2;
+        for (int i = 0; i < stereo.Length; i += 2)
+            sum += (double)stereo[i] * stereo[i];
+        return Math.Sqrt(sum / Math.Max(1, n));
+    }
+
+    private static double ComputeZeroCrossingRate(float[] stereo)
+    {
+        int crossings = 0;
+        int n = stereo.Length / 2;
+        for (int i = 2; i < stereo.Length; i += 2)
+        {
+            if ((stereo[i - 2] >= 0 && stereo[i] < 0) || (stereo[i - 2] < 0 && stereo[i] >= 0))
+                crossings++;
+        }
+        return (double)crossings / Math.Max(1, n);
+    }
+
     private static void WriteMarkdownReport(string path, string vpackPath, List<ScenarioOutcome> outcomes)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# VoxQuest v0.3.3 全自动端到端回归测试报告（S1–S10）");
+        sb.AppendLine("# VoxQuest v0.3.4 全自动端到端回归测试报告（S1–S11）");
         sb.AppendLine();
         sb.AppendLine($"- **测试时间**：{DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         sb.AppendLine($"- **测试语音包**：`{Path.GetFileName(vpackPath)}`");

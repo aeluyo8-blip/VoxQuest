@@ -187,7 +187,7 @@ public sealed class AudioPlayerService : IDisposable
         }
     }
 
-    private static float[] DecodeOpusToStereo48k(byte[] opusBytes)
+    internal static float[] DecodeOpusToStereo48k(byte[] opusBytes)
     {
         int channels = DetectOpusChannels(opusBytes);
         using var ms = new MemoryStream(opusBytes, writable: false);
