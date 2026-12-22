@@ -20,33 +20,65 @@ public sealed class DialogueStateMachine
     private readonly DialogueMatcher _matcher;
     private readonly MatchingConfig _cfg;
     private readonly int _uiHideDebounceMs;
+    private readonly int _sessionLeaseMs;
 
     private string? _activeLineId;
     private string? _pendingLineId;
     private int _pendingLineIndex = -1;
     private long _pendingSinceMs;
     private long _uiHiddenSinceMs = -1;
+    private long _sessionIdleSinceMs = -1;
     private bool _pureNpcMode = true;
 
-    public DialogueStateMachine(DialogueMatcher matcher, MatchingConfig? config = null, bool pureNpcMode = true, int uiHideDebounceMs = 150)
+    public DialogueStateMachine(
+        DialogueMatcher matcher,
+        MatchingConfig? config = null,
+        bool pureNpcMode = true,
+        int uiHideDebounceMs = 150,
+        int sessionLeaseMs = 5000)
     {
         _matcher = matcher;
         _cfg = config ?? new MatchingConfig();
         _pureNpcMode = pureNpcMode;
         _uiHideDebounceMs = uiHideDebounceMs;
+        _sessionLeaseMs = Math.Max(0, sessionLeaseMs);
     }
 
     public string? ActiveLineId { get { lock (_gate) return _activeLineId; } }
     public bool PureNpcMode { get { lock (_gate) return _pureNpcMode; } set { lock (_gate) _pureNpcMode = value; } }
 
     public PlaybackCommand OnFrame(bool dialogueUiVisible, string? ocrDialogue, string? ocrSpeaker, long nowMs)
+        => OnFrameCore(dialogueUiVisible, ocrDialogue, ocrSpeaker, nowMs, precomputedMatch: null, hasPrecomputedMatch: false);
+
+    public PlaybackCommand OnFrame(bool dialogueUiVisible, string? ocrDialogue, string? ocrSpeaker, long nowMs, MatchResult? precomputedMatch)
+        => OnFrameCore(dialogueUiVisible, ocrDialogue, ocrSpeaker, nowMs, precomputedMatch, hasPrecomputedMatch: true);
+
+    private PlaybackCommand OnFrameCore(
+        bool dialogueUiVisible,
+        string? ocrDialogue,
+        string? ocrSpeaker,
+        long nowMs,
+        MatchResult? precomputedMatch,
+        bool hasPrecomputedMatch)
     {
         lock (_gate)
         {
             if (!dialogueUiVisible)
             {
                 _pendingLineId = null;
-                if (_activeLineId is null) return new PlaybackCommand(PlaybackCommandKind.None);
+                if (_activeLineId is null)
+                {
+                    if (_matcher.CursorIndex >= 0 && _sessionLeaseMs > 0)
+                    {
+                        if (_sessionIdleSinceMs < 0) _sessionIdleSinceMs = nowMs;
+                        else if (nowMs - _sessionIdleSinceMs >= _sessionLeaseMs)
+                        {
+                            _matcher.ResetCursor();
+                            _sessionIdleSinceMs = -1;
+                        }
+                    }
+                    return new PlaybackCommand(PlaybackCommandKind.None);
+                }
 
                 if (_uiHiddenSinceMs < 0)
                 {
@@ -58,23 +90,28 @@ public sealed class DialogueStateMachine
 
                 _activeLineId = null;
                 _uiHiddenSinceMs = -1;
+                _sessionIdleSinceMs = nowMs;
                 return new PlaybackCommand(PlaybackCommandKind.FadeOutAndStop, null, _cfg.FadeOutMs);
             }
 
             _uiHiddenSinceMs = -1;
 
-            if (string.IsNullOrWhiteSpace(ocrDialogue))
+            if (!hasPrecomputedMatch && string.IsNullOrWhiteSpace(ocrDialogue))
             {
                 _pendingLineId = null;
+                AdvanceIdleLeaseLocked(nowMs);
                 return new PlaybackCommand(PlaybackCommandKind.None);
             }
 
-            var match = _matcher.Match(ocrDialogue, ocrSpeaker);
+            var match = hasPrecomputedMatch ? precomputedMatch : _matcher.Match(ocrDialogue!, ocrSpeaker);
             if (match is null)
             {
                 _pendingLineId = null;
+                AdvanceIdleLeaseLocked(nowMs);
                 return new PlaybackCommand(PlaybackCommandKind.None);
             }
+
+            _sessionIdleSinceMs = -1;
 
             var line = match.Line;
             if (line.Id == _activeLineId)
@@ -83,10 +120,16 @@ public sealed class DialogueStateMachine
                 return new PlaybackCommand(PlaybackCommandKind.None);
             }
 
-            // 自适应快速通道：高置信度长句且与次优候选分差显著时，将防抖缩短至 50ms（配合 50ms 轮询即 2 帧确认）
-            // 既杜绝单帧误触/游标污染，又将冷启动与中途接盘延迟压缩 100ms；短句或近似候选仍走完整 SkipDebounceMs 防抖
-            bool fastPath = match.Score >= 0.93 && match.QueryLength >= 6 && match.Margin >= 0.08;
-            int requiredDebounceMs = fastPath ? Math.Min(50, _cfg.SkipDebounceMs) : _cfg.SkipDebounceMs;
+            // 自适应防抖：单字语气词强制走完整防抖；紧邻预期下一句的高置信长句走 40ms 快通；其余高置信长句走 50ms 快通
+            int requiredDebounceMs;
+            if (match.IsSingleCharMatch)
+                requiredDebounceMs = _cfg.SkipDebounceMs;
+            else if (match.IsExpectedNext && match.Score >= 0.93 && match.QueryLength >= 6 && match.Margin >= 0.08)
+                requiredDebounceMs = Math.Min(40, _cfg.SkipDebounceMs);
+            else if (match.Score >= 0.93 && match.QueryLength >= 6 && match.Margin >= 0.08)
+                requiredDebounceMs = Math.Min(50, _cfg.SkipDebounceMs);
+            else
+                requiredDebounceMs = _cfg.SkipDebounceMs;
 
             if (_pendingLineId != line.Id)
             {
@@ -109,6 +152,21 @@ public sealed class DialogueStateMachine
                 return new PlaybackCommand(PlaybackCommandKind.FadeOutAndStop, line, _cfg.FadeOutMs);
 
             return new PlaybackCommand(PlaybackCommandKind.PlayLine, line, _cfg.FadeOutMs);
+        }
+    }
+
+    private void AdvanceIdleLeaseLocked(long nowMs)
+    {
+        if (_matcher.CursorIndex < 0 || _sessionLeaseMs <= 0) return;
+        if (_sessionIdleSinceMs < 0)
+        {
+            _sessionIdleSinceMs = nowMs;
+        }
+        else if (nowMs - _sessionIdleSinceMs >= _sessionLeaseMs)
+        {
+            _matcher.ResetCursor();
+            _activeLineId = null;
+            _sessionIdleSinceMs = -1;
         }
     }
 }

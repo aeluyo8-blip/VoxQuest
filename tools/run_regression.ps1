@@ -81,7 +81,7 @@ try {
     foreach ($s in $Shots) {
         $outPng = Join-Path $ShotDir $s.File
         $url = "$BaseUrl`?$($s.Query)"
-        $proc = Start-Process -FilePath $BrowserExe -ArgumentList "--headless", "--disable-gpu", "--hide-scrollbars", "--window-size=1280,720", "--screenshot=$outPng", $url -NoNewWindow -PassThru -Wait
+        $proc = Start-Process -FilePath $BrowserExe -ArgumentList "--headless", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=1200", "--window-size=1280,720", "--screenshot=$outPng", $url -NoNewWindow -PassThru -Wait
         if (-not (Test-Path $outPng) -or (Get-Item $outPng).Length -lt 1024) {
             throw "Failed to render frame $($s.File) from $url"
         }

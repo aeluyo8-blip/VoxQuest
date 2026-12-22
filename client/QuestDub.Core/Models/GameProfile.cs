@@ -33,6 +33,7 @@ public sealed class GateConfig
 
 public sealed class RegionConfig
 {
+    [JsonPropertyName("enabled")] public bool Enabled { get; set; } = true;
     [JsonPropertyName("rect")] public double[] Rect { get; set; } = [0, 0, 0, 0];
     [JsonPropertyName("preprocess")] public string? Preprocess { get; set; }
     [JsonPropertyName("diff_mad_threshold")] public double DiffMadThreshold { get; set; } = 2.5;

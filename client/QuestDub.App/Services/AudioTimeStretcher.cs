@@ -49,10 +49,14 @@ public static class AudioTimeStretcher
         return outStereo;
     }
 
-    private static float[] StretchMono(float[] input, float speed)
+    public static float[] StretchMono(float[] input, float speed)
     {
+        if (input.Length < WindowFrames * 2) return input;
+        float clamped = Math.Clamp(speed, 0.25f, 3.0f);
+        if (Math.Abs(clamped - 1.0f) < 0.01f) return input;
+
         int inLen = input.Length;
-        int outLen = Math.Max(WindowFrames, (int)Math.Ceiling(inLen / speed) + WindowFrames);
+        int outLen = Math.Max(WindowFrames, (int)Math.Ceiling(inLen / clamped) + WindowFrames);
         var output = new float[outLen];
 
         // 第一帧直接写入起始窗口
@@ -61,7 +65,7 @@ public static class AudioTimeStretcher
             output[i] += input[i] * HannWindow[i];
 
         int outPos = SynthesisHop;
-        double idealInPos = SynthesisHop * speed;
+        double idealInPos = SynthesisHop * clamped;
         int prevRefPos = SynthesisHop; // 上一帧自然延续的位置（用于波形相似度对齐）
 
         while (outPos + WindowFrames <= outLen)
@@ -83,12 +87,14 @@ public static class AudioTimeStretcher
 
             prevRefPos = bestIn + SynthesisHop;
             outPos += SynthesisHop;
-            idealInPos += SynthesisHop * speed;
+            idealInPos += SynthesisHop * clamped;
         }
 
         int finalLen = Math.Min(outLen, outPos + SynthesisHop);
         if (finalLen < output.Length)
             Array.Resize(ref output, finalLen);
+        for (int i = 0; i < output.Length; i++)
+            output[i] = Math.Clamp(output[i], -1f, 1f);
         return output;
     }
 

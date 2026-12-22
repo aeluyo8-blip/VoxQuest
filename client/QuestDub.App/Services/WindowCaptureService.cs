@@ -45,7 +45,7 @@ public sealed class WindowCaptureService : IDisposable
 
     public void Dispose() => StopSession();
 
-    public List<WindowTarget> EnumerateVisibleWindows()
+    public List<WindowTarget> EnumerateVisibleWindows(IReadOnlySet<string>? preferredProcessNames = null)
     {
         var list = new List<WindowTarget>();
         EnumWindows((hwnd, _) =>
@@ -73,6 +73,7 @@ public sealed class WindowCaptureService : IDisposable
 
         return list
             .OrderByDescending(w =>
+                (preferredProcessNames is not null && preferredProcessNames.Contains(w.ProcessName)) ||
                 w.Title.Contains("模拟器", StringComparison.OrdinalIgnoreCase) ||
                 w.Title.Contains("QuestDub", StringComparison.OrdinalIgnoreCase) ||
                 w.ProcessName.Contains("YuanShen", StringComparison.OrdinalIgnoreCase) ||

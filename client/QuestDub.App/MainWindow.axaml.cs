@@ -13,6 +13,7 @@ using QuestDub.App.Services;
 using QuestDub.Core.Engine;
 using QuestDub.Core.Matching;
 using QuestDub.Core.Models;
+using QuestDub.Core.Profiles;
 
 namespace QuestDub.App;
 
@@ -74,11 +75,14 @@ public partial class MainWindow : Window
     ];
     private bool _suppressSpeedSelection;
 
+    private ProfileRegistry _profiles = new();
     private GameProfile _profile = new();
     private string? _selectedPackId;
     private string _activeTab = "player";
     private bool _diagOpen;
     private bool _isClosed;
+    private long _playSeq;
+    private CancellationTokenSource? _prefetchCts;
 
     // 自动检测游戏窗口
     private WindowTarget? _detectedWindow;
@@ -130,19 +134,52 @@ public partial class MainWindow : Window
     {
         try
         {
-            string localProfile = Path.Combine(AppContext.BaseDirectory, "profiles", "hoyoverse.genshin_impact.json");
-            if (File.Exists(localProfile))
+            string localProfilesDir = Path.Combine(AppContext.BaseDirectory, "profiles");
+            if (Directory.Exists(localProfilesDir))
             {
-                _profile = JsonSerializer.Deserialize<GameProfile>(File.ReadAllText(localProfile)) ?? new GameProfile();
-                return;
+                var reg = ProfileRegistry.LoadFromDirectory(localProfilesDir);
+                if (reg.Profiles.Count > 0)
+                {
+                    _profiles = reg;
+                    _profile = _profiles.Resolve(null);
+                    return;
+                }
             }
             string? repo = FindRepoRoot();
-            if (repo is null) return;
-            string p = Path.Combine(repo, "profiles", "hoyoverse.genshin_impact.json");
-            if (File.Exists(p))
-                _profile = JsonSerializer.Deserialize<GameProfile>(File.ReadAllText(p)) ?? new GameProfile();
+            if (repo is not null)
+            {
+                string repoProfilesDir = Path.Combine(repo, "profiles");
+                var reg = ProfileRegistry.LoadFromDirectory(repoProfilesDir);
+                if (reg.Profiles.Count > 0)
+                {
+                    _profiles = reg;
+                    _profile = _profiles.Resolve(null);
+                    return;
+                }
+            }
         }
         catch { }
+        _profile = _profiles.Resolve(null);
+    }
+
+    private void SyncActiveProfileFromEnabledPacks()
+    {
+        string? gameId = _library.Packs.FirstOrDefault(p => p.Enabled)?.Manifest.GameId
+                         ?? _library.Packs.FirstOrDefault(p => p.Manifest.PackId == _selectedPackId)?.Manifest.GameId
+                         ?? _library.Packs.FirstOrDefault()?.Manifest.GameId;
+        var next = _profiles.Resolve(gameId);
+        if (!string.Equals(_profile.GameId, next.GameId, StringComparison.OrdinalIgnoreCase))
+        {
+            bool wasRunning = _captureCts is not null;
+            _profile = next;
+            string display = next.DisplayName.TryGetValue("zh-CN", out var zh) ? zh : next.GameId;
+            AddLiveLog($"已自动切换游戏识别配置：《{display}》（{next.GameId}）。", "highlight");
+            if (wasRunning)
+            {
+                StopDubbing();
+                AddLiveLog("游戏识别配置已变更，已自动暂停配音，请重新点击「开始配音」以生效新配置。", "warn");
+            }
+        }
     }
 
     private void InitPlaybackSpeedUi(float savedSpeed)
@@ -526,6 +563,7 @@ public partial class MainWindow : Window
         }
         RenderPlayerView();
         RenderLibraryView();
+        SyncActiveProfileFromEnabledPacks();
         if (_activeTab == "workshop" && lastImportedId is not null)
         {
             _wsUseLocal = false;
@@ -547,6 +585,7 @@ public partial class MainWindow : Window
         }
         RenderPlayerView();
         RenderLibraryView();
+        SyncActiveProfileFromEnabledPacks();
     }
 
     // ==================== 玩家首页 & 语音包库渲染 ====================
@@ -588,6 +627,7 @@ public partial class MainWindow : Window
                 if (!pack.Enabled && _library.Packs.All(x => !x.Enabled) && _captureCts is not null)
                     StopDubbing();
                 _library.SaveConfig();
+                SyncActiveProfileFromEnabledPacks();
                 UpdateMainCtaState();
             };
 
@@ -752,10 +792,14 @@ public partial class MainWindow : Window
             btnDel.Click += (_, _) =>
             {
                 if (_captureCts is not null && pack.Enabled) StopDubbing();
+                var oldPrefetch = Interlocked.Exchange(ref _prefetchCts, null);
+                try { oldPrefetch?.Cancel(); } catch { }
+                _audio.Cache.InvalidatePack(pack.Manifest.PackId);
                 _library.UninstallPack(pack.Manifest.PackId);
                 AddLiveLog($"已卸载语音包《{pack.Manifest.Title}》。", "warn");
                 RenderPlayerView();
                 RenderLibraryView();
+                SyncActiveProfileFromEnabledPacks();
             };
 
             actions.Children.Add(btnToggle);
@@ -810,11 +854,8 @@ public partial class MainWindow : Window
             {
                 try
                 {
-                    var wins = _capture.EnumerateVisibleWindows();
-                    var profileProcs = new HashSet<string>(
-                        (_profile.ProcessNames ?? new List<string>())
-                            .Select(n => n.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? n[..^4] : n),
-                        StringComparer.OrdinalIgnoreCase);
+                    var profileProcs = _profiles.GetAllProcessNames();
+                    var wins = _capture.EnumerateVisibleWindows(profileProcs);
 
                     WindowTarget? found = wins.FirstOrDefault(w =>
                         !w.ProcessName.Equals("VoxQuest", StringComparison.OrdinalIgnoreCase) &&
@@ -883,7 +924,7 @@ public partial class MainWindow : Window
 
     private void RefreshManualWindowList()
     {
-        var wins = _capture.EnumerateVisibleWindows();
+        var wins = _capture.EnumerateVisibleWindows(_profiles.GetAllProcessNames());
         CmbManualWindows.ItemsSource = wins;
     }
 
@@ -915,13 +956,21 @@ public partial class MainWindow : Window
         _isMutedByBlur = false;
         _blurMissStreak = 0;
 
+        SyncActiveProfileFromEnabledPacks();
         UpdateMainCtaState();
         AddLiveLog($"开始自动配音：已激活 {enabledPacks.Count} 个支线语音包，正在等待对话…", "highlight");
 
         int intervalMs = Math.Clamp(_profile.Capture.PollIntervalMs, 50, 500);
-        double[] dlgRect = _profile.Regions.TryGetValue("dialogue", out var dr) ? dr.Rect : [0.16, 0.82, 0.68, 0.13];
-        double[] spkRect = _profile.Regions.TryGetValue("speaker", out var sr) ? sr.Rect : [0.35, 0.77, 0.30, 0.045];
-        double[] arrowRect = _profile.Gates.TryGetValue("bottom_arrow_hsv", out var ag) ? ag.Rect : [0.492, 0.962, 0.016, 0.019];
+        bool hasDlgRegion = _profile.Regions.TryGetValue("dialogue", out var dr) && dr.Enabled && dr.Rect.Length >= 4;
+        double[] dlgRect = hasDlgRegion ? dr!.Rect : [0.16, 0.82, 0.68, 0.13];
+        OcrPreprocessMode dlgMode = OcrPreprocessModeParser.Parse(dr?.Preprocess, OcrPreprocessMode.WhiteSubtitle);
+
+        bool hasSpeakerRegion = _profile.Regions.TryGetValue("speaker", out var sr) && sr.Enabled && sr.Rect.Length >= 4;
+        double[] spkRect = hasSpeakerRegion ? sr!.Rect : Array.Empty<double>();
+        OcrPreprocessMode spkMode = OcrPreprocessModeParser.Parse(sr?.Preprocess, OcrPreprocessMode.GoldSpeaker);
+
+        bool hasArrowGate = _profile.Gates.TryGetValue("bottom_arrow_hsv", out var ag) && ag.Rect.Length >= 4;
+        double[] arrowRect = hasArrowGate ? ag!.Rect : Array.Empty<double>();
         int[] hsvLow = ag?.HsvLower?.ToArray() ?? [0, 222, 173];
         int[] hsvHigh = ag?.HsvUpper?.ToArray() ?? [33, 255, 255];
 
@@ -972,14 +1021,16 @@ public partial class MainWindow : Window
                     {
                         long nowMs = _clock.ElapsedMilliseconds;
                         double mad = WindowCaptureService.ComputeRoiMad(prevFrame, frame, dlgRect);
-                        double arrowRatio = WindowCaptureService.ComputeHsvMatchRatio(frame, arrowRect, hsvLow, hsvHigh);
+                        double arrowRatio = hasArrowGate
+                            ? WindowCaptureService.ComputeHsvMatchRatio(frame, arrowRect, hsvLow, hsvHigh)
+                            : 0.0;
                         prevFrame = frame;
                         // 冷启动待机（尚无有效字幕）或画面正在变化时加速至 50ms 轮询，静止画面保持 100ms 省电
                         pollDelay = (mad >= 1.2 || string.IsNullOrWhiteSpace(lastOcrDlg))
                             ? Math.Min(50, intervalMs)
                             : intervalMs;
 
-                        bool arrowHit = arrowRatio >= 0.008;
+                        bool arrowHit = !hasArrowGate || arrowRatio >= 0.008;
                         bool uiVisible = !_requireArrowGate || arrowHit;
                         (LoadedPack? Pack, PlaybackCommand Cmd) decision = (null, new PlaybackCommand(PlaybackCommandKind.None));
 
@@ -992,22 +1043,30 @@ public partial class MainWindow : Window
                             else if (mad >= 1.2 || nowMs - lastOcrAtMs >= 350)
                             {
                                 var sw = Stopwatch.StartNew();
-                                string dlgText = await _ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.WhiteSubtitle, token).ConfigureAwait(false);
-                                string spkText = string.IsNullOrWhiteSpace(dlgText)
-                                    ? ""
-                                    : await _ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.GoldSpeaker, token).ConfigureAwait(false);
+                                var dlgTask = _ocr.RecognizeRoiAsync(frame, dlgRect, dlgMode, token);
+                                Task<string>? spkTask = hasSpeakerRegion
+                                    ? _ocr.RecognizeRoiAsync(frame, spkRect, spkMode, token)
+                                    : null;
+                                string dlgText = await dlgTask.ConfigureAwait(false);
+                                string spkText = spkTask is not null
+                                    ? await spkTask.ConfigureAwait(false)
+                                    : "";
 
-                                if (string.IsNullOrWhiteSpace(dlgText) || !AnyPackMatches(dlgText, spkText))
+                                if ((string.IsNullOrWhiteSpace(dlgText) || !AnyPackMatches(dlgText, spkText)) &&
+                                    dlgMode != OcrPreprocessMode.Raw)
                                 {
-                                    var rawDlg = await _ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.Raw, token).ConfigureAwait(false);
-                                    if (!string.IsNullOrWhiteSpace(rawDlg))
+                                    var rawDlgTask = _ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.Raw, token);
+                                    Task<string>? rawSpkTask = hasSpeakerRegion
+                                        ? _ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.Raw, token)
+                                        : null;
+                                    var rawDlg = await rawDlgTask.ConfigureAwait(false);
+                                    var rawSpk = rawSpkTask is not null
+                                        ? await rawSpkTask.ConfigureAwait(false)
+                                        : "";
+                                    if (!string.IsNullOrWhiteSpace(rawDlg) && AnyPackMatches(rawDlg, rawSpk))
                                     {
-                                        var rawSpk = await _ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.Raw, token).ConfigureAwait(false);
-                                        if (AnyPackMatches(rawDlg, rawSpk))
-                                        {
-                                            dlgText = rawDlg;
-                                            spkText = rawSpk;
-                                        }
+                                        dlgText = rawDlg;
+                                        spkText = rawSpk;
                                     }
                                 }
                                 sw.Stop();
@@ -1018,6 +1077,8 @@ public partial class MainWindow : Window
 
                                 if (!string.IsNullOrWhiteSpace(dlgText))
                                     decision = RouteFrameAcrossPacks(true, dlgText, spkText, _clock.ElapsedMilliseconds);
+                                else
+                                    decision = RouteFrameAcrossPacks(false, null, null, _clock.ElapsedMilliseconds);
                             }
                             else if (!string.IsNullOrWhiteSpace(lastOcrDlg))
                             {
@@ -1034,7 +1095,9 @@ public partial class MainWindow : Window
                         {
                             if (token.IsCancellationRequested || _isClosed) return;
                             TxtDiagFrame.Text = $"抓屏：{_capture.ActiveBackend} | 分辨率：{frame.Width}x{frame.Height} | MAD：{mad:F2}";
-                            TxtDiagGate.Text = $"底部琥珀箭头门控 (#ffb703)：{(arrowHit ? "PASS" : "未命中")} ({arrowRatio * 100:F2}%)";
+                            TxtDiagGate.Text = hasArrowGate
+                                ? $"底部琥珀箭头门控 (#ffb703)：{(arrowHit ? "PASS" : "未命中")} ({arrowRatio * 100:F2}%)"
+                                : "底部箭头门控：当前游戏配置未启用（自动跳过）";
                             TxtDiagOcr.Text = string.IsNullOrWhiteSpace(showDlg)
                                 ? $"实时识别 ({showCost}ms)：（无有效字幕）"
                                 : $"实时识别 ({showCost}ms)：[{showSpk}] {Truncate(showDlg, 42)}";
@@ -1045,6 +1108,7 @@ public partial class MainWindow : Window
                             }
                             else if (capDecision.Cmd.Kind == PlaybackCommandKind.FadeOutAndStop)
                             {
+                                Interlocked.Increment(ref _playSeq);
                                 _audio.FadeOutAndStop(capDecision.Cmd.FadeOutMs);
                             }
                         });
@@ -1066,6 +1130,10 @@ public partial class MainWindow : Window
 
     private void StopDubbing()
     {
+        Interlocked.Increment(ref _playSeq);
+        var oldPrefetch = Interlocked.Exchange(ref _prefetchCts, null);
+        try { oldPrefetch?.Cancel(); } catch { }
+
         var cts = _captureCts;
         if (cts is null) return;
         _captureCts = null;
@@ -1073,6 +1141,7 @@ public partial class MainWindow : Window
         try { cts.Dispose(); } catch { }
         _capture.StopSession();
         _audio.FadeOutAndStop(_profile.Matching.FadeOutMs);
+        _audio.Cache.Clear();
         if (!_isClosed)
         {
             UpdateMainCtaState();
@@ -1101,16 +1170,19 @@ public partial class MainWindow : Window
 
         if (!uiVisible)
         {
+            // 推进全部活跃包的空闲态（确保所有包的 5 秒会话租约都能按时归零游标）
+            (LoadedPack? Pack, PlaybackCommand Cmd) stopCmd = (null, new PlaybackCommand(PlaybackCommandKind.None));
             foreach (var p in activePacks)
             {
                 var c = p.StateMachine!.OnFrame(false, null, null, nowMs);
-                if (c.Kind == PlaybackCommandKind.FadeOutAndStop)
-                    return (p, c);
+                if (c.Kind == PlaybackCommandKind.FadeOutAndStop && stopCmd.Cmd.Kind == PlaybackCommandKind.None)
+                    stopCmd = (p, c);
             }
-            return (null, new PlaybackCommand(PlaybackCommandKind.None));
+            return stopCmd;
         }
 
         LoadedPack? bestPack = null;
+        MatchResult? bestMatch = null;
         double bestScore = -1;
         bool stickyActive = _stickyPackId is not null && nowMs <= _stickyUntilMs;
 
@@ -1123,13 +1195,25 @@ public partial class MainWindow : Window
             {
                 bestScore = score;
                 bestPack = p;
+                bestMatch = m;
             }
         }
 
-        if (bestPack is null)
+        if (bestPack is null || bestMatch is null)
+        {
+            foreach (var p in activePacks)
+                p.StateMachine!.OnFrame(true, dlg, spk, nowMs, null);
             return (null, new PlaybackCommand(PlaybackCommandKind.None));
+        }
 
-        var cmd = bestPack.StateMachine!.OnFrame(true, dlg, spk, nowMs);
+        // 非胜出活跃包推进未命中帧，清空其残余 pending 并推进 5 秒租约
+        foreach (var p in activePacks)
+        {
+            if (!ReferenceEquals(p, bestPack))
+                p.StateMachine!.OnFrame(true, dlg, spk, nowMs, null);
+        }
+
+        var cmd = bestPack.StateMachine!.OnFrame(true, dlg, spk, nowMs, bestMatch);
         if (cmd.Kind == PlaybackCommandKind.PlayLine)
         {
             _stickyPackId = bestPack.Manifest.PackId;
@@ -1140,17 +1224,118 @@ public partial class MainWindow : Window
 
     private void PlayLineFromPack(LoadedPack pack, DialogueLine line, int fadeOutMs)
     {
-        byte[]? bytes = _library.ReadAudioBytes(pack, line);
-        if (bytes is not null)
+        long seq = Interlocked.Increment(ref _playSeq);
+        float speed = _audio.PlaybackSpeed;
+        var key = new AudioCacheKey(pack.Manifest.PackId, line.Id);
+
+        // 快路径：命中 L1/L2 前瞻预热缓存，UI 线程零解码、零 WSOLA 瞬间发声
+        if (_audio.Cache.TryGetReadyMono48k(key, speed, out float[] readyMono))
         {
-            string ext = PackLibraryService.ResolveAudioRelativePath(pack, line) ?? ".opus";
-            _audio.PlayAudioBytes(bytes, ext, fadeOutMs);
+            _audio.PlayMono48k(readyMono, fadeOutMs);
             AddLiveLog($"正在播放「{pack.Manifest.Title}」：{line.Speaker}「{Truncate(line.Text, 24)}」", "highlight");
+            TriggerLookaheadPrefetch(pack, speed, seq);
+            return;
         }
-        else if (!line.Skip)
+
+        // 慢路径：脱离 UI 线程异步解码与变速，附带单调序号防乱序覆盖
+        _ = Task.Run(() =>
         {
-            AddLiveLog($"已匹配 {line.Speaker}（该句暂无音频文件）", "warn");
+            try
+            {
+                if (seq != Volatile.Read(ref _playSeq) || _isClosed) return;
+
+                if (!_audio.Cache.TryGetRawMono48k(key, out float[] rawMono))
+                {
+                    byte[]? bytes = _library.ReadAudioBytes(pack, line);
+                    if (bytes is null || bytes.Length < 16)
+                    {
+                        if (!line.Skip && !_isClosed && seq == Volatile.Read(ref _playSeq))
+                        {
+                            Dispatcher.UIThread.Post(() =>
+                            {
+                                if (!_isClosed && seq == Volatile.Read(ref _playSeq))
+                                    AddLiveLog($"已匹配 {line.Speaker}（该句暂无音频文件）", "warn");
+                            });
+                        }
+                        return;
+                    }
+                    string ext = PackLibraryService.ResolveAudioRelativePath(pack, line) ?? ".opus";
+                    rawMono = AudioPlayerService.DecodeToMono48k(bytes, ext);
+                    if (rawMono.Length == 0) return;
+                    _audio.Cache.PutL1(key, rawMono);
+                }
+
+                if (seq != Volatile.Read(ref _playSeq) || _isClosed) return;
+
+                float[] playMono = rawMono;
+                if (Math.Abs(speed - 1.0f) >= 0.01f)
+                {
+                    playMono = AudioTimeStretcher.StretchMono(rawMono, speed);
+                    _audio.Cache.PutL2(key, speed, playMono);
+                }
+
+                if (seq != Volatile.Read(ref _playSeq) || _isClosed) return;
+
+                _audio.PlayMono48k(playMono, fadeOutMs);
+                TriggerLookaheadPrefetch(pack, speed, seq);
+
+                Dispatcher.UIThread.Post(() =>
+                {
+                    if (!_isClosed && seq == Volatile.Read(ref _playSeq))
+                        AddLiveLog($"正在播放「{pack.Manifest.Title}」：{line.Speaker}「{Truncate(line.Text, 24)}」", "highlight");
+                });
+            }
+            catch { }
+        });
+    }
+
+    private void TriggerLookaheadPrefetch(LoadedPack pack, float speed, long expectedSeq)
+    {
+        if (_isClosed || _captureCts is null || expectedSeq != Volatile.Read(ref _playSeq))
+            return;
+
+        var matcher = pack.Matcher;
+        if (matcher is null) return;
+
+        var indices = matcher.GetPrefetchCandidateIndices(4);
+        if (indices.Count == 0) return;
+
+        var candidates = new List<DialogueLine>(indices.Count);
+        foreach (int idx in indices)
+        {
+            var l = matcher.GetLineAt(idx);
+            if (l is not null && !l.Skip && !string.IsNullOrWhiteSpace(l.Audio))
+                candidates.Add(l);
         }
+        if (candidates.Count == 0) return;
+
+        var newCts = new CancellationTokenSource();
+        var oldCts = Interlocked.Exchange(ref _prefetchCts, newCts);
+        try { oldCts?.Cancel(); } catch { }
+
+        if (_isClosed || _captureCts is null || expectedSeq != Volatile.Read(ref _playSeq))
+        {
+            if (ReferenceEquals(Interlocked.CompareExchange(ref _prefetchCts, null, newCts), newCts))
+                newCts.Cancel();
+            newCts.Dispose();
+            return;
+        }
+
+        _ = _audio.Cache.PrefetchAsync(
+            pack.Manifest.PackId,
+            candidates,
+            l =>
+            {
+                var b = _library.ReadAudioBytes(pack, l);
+                if (b is null) return null;
+                string ext = PackLibraryService.ResolveAudioRelativePath(pack, l) ?? ".opus";
+                return (b, ext);
+            },
+            speed,
+            newCts.Token).ContinueWith(_ =>
+            {
+                try { newCts.Dispose(); } catch { }
+            }, TaskScheduler.Default);
     }
 
     private void AddLiveLog(string message, string kind = "normal")

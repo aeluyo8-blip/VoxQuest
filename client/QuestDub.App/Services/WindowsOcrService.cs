@@ -57,7 +57,8 @@ public sealed partial class WindowsOcrService : IOcrEngine
         int srcStride = frame.Width * 4;
         byte[]? nearDark = null;
 
-        if (mode != OcrPreprocessMode.Raw)
+        bool needsHalo = mode is OcrPreprocessMode.WhiteSubtitle or OcrPreprocessMode.GoldSpeaker;
+        if (needsHalo)
         {
             // O(W*H) 分离滑窗计算：每个像素 2px 紧邻域内是否存在暗色描边/阴影（lum <= 85）
             const int radius = 2;
@@ -144,6 +145,11 @@ public sealed partial class WindowsOcrService : IOcrEngine
                     byte v = (hasHalo && (isGold || isWhite)) ? (byte)0 : (byte)255;
                     ob = og = orr = v;
                 }
+                else if (mode is OcrPreprocessMode.WhiteOnDark or OcrPreprocessMode.DarkOnLight)
+                {
+                    byte v = BinarizePixelSimple(r, g, b, mode);
+                    ob = og = orr = v;
+                }
                 else
                 {
                     ob = b; og = g; orr = r;
@@ -177,6 +183,19 @@ public sealed partial class WindowsOcrService : IOcrEngine
         if (result is null || string.IsNullOrWhiteSpace(result.Text)) return "";
 
         return CleanCjkSpaces(result.Text);
+    }
+
+    internal static byte BinarizePixelSimple(byte r, byte g, byte b, OcrPreprocessMode mode)
+    {
+        int lum = (b + (g << 1) + r) >> 2;
+        int max = Math.Max(r, Math.Max(g, b));
+        int min = Math.Min(r, Math.Min(g, b));
+        return mode switch
+        {
+            OcrPreprocessMode.WhiteOnDark => (lum >= 175 && (max - min) <= 60) ? (byte)0 : (byte)255,
+            OcrPreprocessMode.DarkOnLight => (lum <= 110 && (max - min) <= 65) ? (byte)0 : (byte)255,
+            _ => (byte)255
+        };
     }
 
     private static string CleanCjkSpaces(string raw)

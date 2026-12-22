@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "game_id": "hoyoverse.star_rail",
+  "display_name": {
+    "zh-CN": "崩坏：星穹铁道",
+    "en": "Honkai: Star Rail"
+  },
+  "process_names": ["StarRail.exe"],
+  "reference_resolution": [1920, 1080],
+  "dpi_scaling": "height_relative",
+  "capture": {
+    "preferred_backend": "wgc",
+    "fallback_backend": "dwm",
+    "poll_interval_ms": 100
+  },
+  "gates": {},
+  "regions": {
+    "speaker": {
+      "enabled": true,
+      "rect": [0.35, 0.77, 0.30, 0.045],
+      "preprocess": "gold_or_white_halo"
+    },
+    "dialogue": {
+      "enabled": true,
+      "rect": [0.15, 0.82, 0.70, 0.13],
+      "preprocess": "stroke_halo_white",
+      "diff_mad_threshold": 2.0
+    }
+  },
+  "matching": {
+    "min_prefix_chars": 5,
+    "min_prefix_ratio": 0.80,
+    "lookahead_window": 12,
+    "skip_debounce_ms": 150,
+    "fade_out_ms": 20
+  }
+}

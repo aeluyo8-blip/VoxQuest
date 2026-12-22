@@ -27,6 +27,8 @@ public sealed class AudioPlayerService : IDisposable
     private volatile float _playbackSpeed = 1.0f;
     private bool _disposed;
 
+    public AudioPrefetchCache Cache { get; } = new();
+
     public float Volume
     {
         get => _volume;
@@ -45,7 +47,12 @@ public sealed class AudioPlayerService : IDisposable
     public float PlaybackSpeed
     {
         get => _playbackSpeed;
-        set => _playbackSpeed = Math.Clamp(value, 0.25f, 3.0f);
+        set
+        {
+            float clamped = Math.Clamp(value, 0.25f, 3.0f);
+            _playbackSpeed = clamped;
+            Cache.OnSpeedChanged(clamped);
+        }
     }
 
     public void PlayWavFile(string path, int fadeOutMs = 20)
@@ -62,22 +69,23 @@ public sealed class AudioPlayerService : IDisposable
         catch { /* 忽略正在写入尚未就绪的文件 */ }
     }
 
+    public void PlayMono48k(float[] mono48k, int fadeOutMs = 20)
+    {
+        if (mono48k.Length == 0 || _disposed) return;
+        EnqueueTrack(mono48k, fadeOutMs);
+    }
+
     public void PlayAudioBytes(byte[] bytes, string fileNameOrExt, int fadeOutMs = 20)
     {
         if (bytes.Length < 16 || _disposed) return;
         try
         {
-            float[] stereo48k = fileNameOrExt.EndsWith(".opus", StringComparison.OrdinalIgnoreCase) ||
-                                fileNameOrExt.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) ||
-                                (bytes.Length >= 4 && bytes[0] == (byte)'O' && bytes[1] == (byte)'g' && bytes[2] == (byte)'g' && bytes[3] == (byte)'S')
-                ? DecodeOpusToStereo48k(bytes)
-                : DecodeWavToStereo48k(bytes);
-
-            if (stereo48k.Length == 0) return;
+            float[] mono48k = DecodeToMono48k(bytes, fileNameOrExt);
+            if (mono48k.Length == 0) return;
             float speed = _playbackSpeed;
             if (Math.Abs(speed - 1.0f) >= 0.01f)
-                stereo48k = AudioTimeStretcher.StretchStereo(stereo48k, speed);
-            EnqueueTrack(stereo48k, fadeOutMs);
+                mono48k = AudioTimeStretcher.StretchMono(mono48k, speed);
+            EnqueueTrack(mono48k, fadeOutMs);
         }
         catch { /* 损坏音频安全忽略 */ }
     }
@@ -88,14 +96,12 @@ public sealed class AudioPlayerService : IDisposable
     public void PlayTestTone()
     {
         int frames = BusSampleRate / 6; // ~166ms
-        var buf = new float[frames * BusChannels];
+        var buf = new float[frames];
         for (int i = 0; i < frames; i++)
         {
             double t = (double)i / BusSampleRate;
             double env = Math.Sin(Math.PI * i / frames);
-            float s = (float)(0.28 * env * Math.Sin(2.0 * Math.PI * 523.25 * t));
-            buf[i * 2] = s;
-            buf[i * 2 + 1] = s;
+            buf[i] = (float)(0.28 * env * Math.Sin(2.0 * Math.PI * 523.25 * t));
         }
         EnqueueTrack(buf, 15);
     }
@@ -114,7 +120,7 @@ public sealed class AudioPlayerService : IDisposable
         }
     }
 
-    private void EnqueueTrack(float[] stereo48k, int fadeOutMs)
+    private void EnqueueTrack(float[] mono48k, int fadeOutMs)
     {
         lock (_gate)
         {
@@ -135,7 +141,7 @@ public sealed class AudioPlayerService : IDisposable
                 _activeTrack = null;
             }
 
-            var track = new VoiceTrackProvider(stereo48k, _volume);
+            var track = new VoiceTrackProvider(mono48k, _volume);
             _activeTrack = track;
             _mixer.AddMixerInput(track);
 
@@ -187,13 +193,33 @@ public sealed class AudioPlayerService : IDisposable
         }
     }
 
+    internal static float[] DecodeToMono48k(byte[] bytes, string fileNameOrExt)
+    {
+        bool isOpus = fileNameOrExt.EndsWith(".opus", StringComparison.OrdinalIgnoreCase) ||
+                      fileNameOrExt.EndsWith(".ogg", StringComparison.OrdinalIgnoreCase) ||
+                      (bytes.Length >= 4 && bytes[0] == (byte)'O' && bytes[1] == (byte)'g' && bytes[2] == (byte)'g' && bytes[3] == (byte)'S');
+        return isOpus ? DecodeOpusToMono48k(bytes) : DecodeWavToMono48k(bytes);
+    }
+
     internal static float[] DecodeOpusToStereo48k(byte[] opusBytes)
+    {
+        float[] mono = DecodeOpusToMono48k(opusBytes);
+        var stereo = new float[mono.Length * 2];
+        for (int i = 0; i < mono.Length; i++)
+        {
+            stereo[i * 2] = mono[i];
+            stereo[i * 2 + 1] = mono[i];
+        }
+        return stereo;
+    }
+
+    internal static float[] DecodeOpusToMono48k(byte[] opusBytes)
     {
         int channels = DetectOpusChannels(opusBytes);
         using var ms = new MemoryStream(opusBytes, writable: false);
         IOpusDecoder decoder = OpusCodecFactory.CreateDecoder(BusSampleRate, channels);
         var ogg = new OpusOggReadStream(decoder, ms);
-        var samples = new List<float>(BusSampleRate * BusChannels);
+        var samples = new List<float>(BusSampleRate);
 
         try
         {
@@ -205,16 +231,12 @@ public sealed class AudioPlayerService : IDisposable
                 if (channels == 1)
                 {
                     for (int i = 0; i < pcm.Length; i++)
-                    {
-                        float f = pcm[i] / 32768f;
-                        samples.Add(f);
-                        samples.Add(f);
-                    }
+                        samples.Add(pcm[i] / 32768f);
                 }
                 else
                 {
-                    for (int i = 0; i < pcm.Length; i++)
-                        samples.Add(pcm[i] / 32768f);
+                    for (int i = 0; i + 1 < pcm.Length; i += 2)
+                        samples.Add((pcm[i] + pcm[i + 1]) / 65536f);
                 }
             }
         }
@@ -241,21 +263,21 @@ public sealed class AudioPlayerService : IDisposable
         return 1;
     }
 
-    private static float[] DecodeWavToStereo48k(byte[] wavBytes)
+    private static float[] DecodeWavToMono48k(byte[] wavBytes)
     {
         using var ms = new MemoryStream(wavBytes, writable: false);
         using var reader = new WaveFileReader(ms);
         ISampleProvider provider = reader.ToSampleProvider();
 
-        if (provider.WaveFormat.Channels == 1)
-            provider = new MonoToStereoSampleProvider(provider);
+        if (provider.WaveFormat.Channels == 2)
+            provider = new StereoToMonoSampleProvider(provider);
         else if (provider.WaveFormat.Channels > 2)
-            provider = new MultiplexingSampleProvider(new[] { provider }, 2);
+            provider = new MultiplexingSampleProvider(new[] { provider }, 1);
 
         if (provider.WaveFormat.SampleRate != BusSampleRate)
             provider = new WdlResamplingSampleProvider(provider, BusSampleRate);
 
-        var list = new List<float>(BusSampleRate * BusChannels);
+        var list = new List<float>(BusSampleRate);
         var chunk = new float[8192];
         int read;
         while ((read = provider.Read(chunk, 0, chunk.Length)) > 0)
@@ -271,6 +293,7 @@ public sealed class AudioPlayerService : IDisposable
         {
             if (_disposed) return;
             _disposed = true;
+            Cache.Clear();
             _activeTrack?.ForceKill();
             _fadingTrack?.ForceKill();
             _activeTrack = null;
@@ -284,19 +307,19 @@ public sealed class AudioPlayerService : IDisposable
 
     private sealed class VoiceTrackProvider : ISampleProvider
     {
-        private readonly float[] _data;
-        private int _pos;
+        private readonly float[] _monoData;
+        private int _framePos;
         private volatile bool _killed;
         private volatile bool _fading;
-        private int _fadeTotal;
-        private int _fadeRemaining;
+        private int _fadeTotalFrames;
+        private int _fadeRemainingFrames;
         public volatile float Gain;
 
         public WaveFormat WaveFormat => BusFormat;
 
-        public VoiceTrackProvider(float[] stereo48kData, float gain)
+        public VoiceTrackProvider(float[] mono48kData, float gain)
         {
-            _data = stereo48kData;
+            _monoData = mono48kData;
             Gain = gain;
         }
 
@@ -308,8 +331,8 @@ public sealed class AudioPlayerService : IDisposable
                 _killed = true;
                 return;
             }
-            _fadeTotal = Math.Max(2, BusSampleRate * fadeMs / 1000 * BusChannels);
-            _fadeRemaining = _fadeTotal;
+            _fadeTotalFrames = Math.Max(1, BusSampleRate * fadeMs / 1000);
+            _fadeRemainingFrames = _fadeTotalFrames;
             _fading = true;
         }
 
@@ -317,33 +340,42 @@ public sealed class AudioPlayerService : IDisposable
 
         public int Read(float[] buffer, int offset, int count)
         {
-            if (_killed || _pos >= _data.Length) return 0;
+            if (_killed || _framePos >= _monoData.Length) return 0;
 
-            int available = _data.Length - _pos;
-            int toCopy = Math.Min(count, available);
+            int requestedFrames = count / BusChannels;
+            int availableFrames = _monoData.Length - _framePos;
+            int framesToCopy = Math.Min(requestedFrames, availableFrames);
             float g = Gain;
 
             if (!_fading)
             {
-                for (int i = 0; i < toCopy; i++)
-                    buffer[offset + i] = _data[_pos++] * g;
-                return toCopy;
+                for (int i = 0; i < framesToCopy; i++)
+                {
+                    float s = _monoData[_framePos++] * g;
+                    int dst = offset + i * BusChannels;
+                    buffer[dst] = s;
+                    buffer[dst + 1] = s;
+                }
+                return framesToCopy * BusChannels;
             }
 
-            int written = 0;
-            for (int i = 0; i < toCopy; i++)
+            int framesWritten = 0;
+            for (int i = 0; i < framesToCopy; i++)
             {
-                if (_fadeRemaining <= 0)
+                if (_fadeRemainingFrames <= 0)
                 {
                     _killed = true;
                     break;
                 }
-                float fade = (float)_fadeRemaining / _fadeTotal;
-                buffer[offset + i] = _data[_pos++] * g * fade;
-                _fadeRemaining--;
-                written++;
+                float fade = (float)_fadeRemainingFrames / _fadeTotalFrames;
+                float s = _monoData[_framePos++] * g * fade;
+                int dst = offset + i * BusChannels;
+                buffer[dst] = s;
+                buffer[dst + 1] = s;
+                _fadeRemainingFrames--;
+                framesWritten++;
             }
-            return written;
+            return framesWritten * BusChannels;
         }
     }
 }
