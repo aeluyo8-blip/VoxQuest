@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "registry_name": "VoxQuest Community Voicepack Registry",
+  "updated_at": "2026-12-22T00:00:00Z",
+  "profiles": [
+    {
+      "game_id": "hoyoverse.genshin_impact",
+      "version": "1.0.0",
+      "url": "",
+      "sha256": ""
+    }
+  ],
+  "packs": [
+    {
+      "pack_id": "hoyoverse.genshin_impact.ch10283.zh-cn.qwen3",
+      "game_id": "hoyoverse.genshin_impact",
+      "game_display_name": "原神 · 至冬 7.0",
+      "chapter_id": 10283,
+      "title": "卑劣者的穷街陋巷",
+      "language": "zh-CN",
+      "version": "1.0.0",
+      "status": "ready",
+      "author": "VoxQuest",
+      "tts_engine": "Qwen3-TTS-12Hz-1.7B",
+      "voice_policy": "npc_only_original_voices",
+      "stats": {
+        "total_lines": 673,
+        "voiced_lines": 472,
+        "speakers": 23
+      },
+      "size_bytes": 15257355,
+      "size_display": "14.55 MB",
+      "url": "",
+      "sha256": "730244a6fd7374a3a085f731b947343827ea6ea7b3631ba8c46a960bad3ebd35"
+    },
+    {
+      "pack_id": "hoyoverse.genshin_impact.series10277_10280.zh-cn.qwen3",
+      "game_id": "hoyoverse.genshin_impact",
+      "game_display_name": "原神 · 至冬 7.0",
+      "chapter_id": 10277,
+      "series_chapters": [10277, 10278, 10279, 10280],
+      "title": "晶流与石箱的古歌谣（全四章）",
+      "language": "zh-CN",
+      "version": "0.1.0",
+      "status": "in_progress",
+      "author": "VoxQuest",
+      "tts_engine": "Qwen3-TTS-12Hz-1.7B",
+      "voice_policy": "npc_only_original_voices",
+      "stats": {
+        "total_lines": 1837,
+        "voiced_lines": 1125,
+        "speakers": 17
+      },
+      "size_bytes": 0,
+      "size_display": "",
+      "url": "",
+      "sha256": ""
+    }
+  ]
+}

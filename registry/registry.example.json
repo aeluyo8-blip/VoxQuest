@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "registry_name": "Community Genshin Quest Dub Registry (Example)",
+  "updated_at": "2026-12-21T00:00:00Z",
+  "profiles": [
+    {
+      "game_id": "hoyoverse.genshin_impact",
+      "version": "1.0.0",
+      "url": "https://raw.githubusercontent.com/<org>/<repo>/main/profiles/hoyoverse.genshin_impact.json",
+      "sha256": ""
+    }
+  ],
+  "packs": [
+    {
+      "pack_id": "hoyoverse.genshin_impact.quest_77142.zh-CN",
+      "game_id": "hoyoverse.genshin_impact",
+      "quest_title": "卑劣者的穷街陋巷 · 烧去仓房与马棚",
+      "language": "zh-CN",
+      "version": "0.1.0",
+      "tts_engine": "Qwen3-TTS-12Hz-1.7B",
+      "voice_policy": "npc_only_original_voices",
+      "size_bytes": 0,
+      "url": "https://github.com/<org>/<repo>/releases/download/v0.1.0/quest_77142_zh-CN.vpack",
+      "sha256": ""
+    }
+  ]
+}

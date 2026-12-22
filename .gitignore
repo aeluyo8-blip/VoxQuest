@@ -1,6 +1,9 @@
 # Build & .NET outputs
 **/bin/
 **/obj/
+publish/
+release_stage/
+dist/
 *.user
 *.suo
 *.pdb
@@ -9,17 +12,19 @@
 .venv*/
 __pycache__/
 *.pyc
+torchinductor_*/
 workspace/hf_cache/
 workspace/ms_cache/
 
-# Heavy generated audio, release packages & temporary UI audit screenshots
+# Heavy generated audio, release packages, raw quest dumps & temporary test assets
 workspace/build_*/
 workspace/audition/
 workspace/releases/*.zip
 workspace/releases/*.vpack
 workspace/releases/VoxQuest-*/
-workspace/ui_audit/*.png
-workspace/ui_audit/*_diag.txt
+workspace/ui_audit/
+workspace/ocr_bench/*.png
+workspace/quest_*_raw.json
 workspace/logs/
 *.wav
 *.ogg

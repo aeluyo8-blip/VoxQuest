@@ -1,0 +1,50 @@
+name: 语音包共创投稿 / Voicepack Submission
+description: 将你制作的 .vpack 离线语音包收录进 VOICEPACKS.md 社区目录
+title: "[Voicepack] "
+labels: ["voicepack"]
+body:
+  - type: checkboxes
+    attributes:
+      label: 合规与质量自检（必选）
+      options:
+        - label: 全部角色均为 100% 原创或合法授权音色，未克隆任何官方 CV 或未授权真人声音
+          required: true
+        - label: 面向无官方配音的纯 NPC 支线，派蒙/自机角色已标记 skip
+          required: true
+        - label: 已通过 python tools/vpack_validate.py 校验（errors 为空、missing_audio 为 0）
+          required: true
+  - type: input
+    attributes:
+      label: 游戏与章节 / 任务 ID
+      placeholder: 例如 原神 · 至冬 7.0 / 10283
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 语音包名称与 pack_id
+      placeholder: 例如 《卑劣者的穷街陋巷》 / hoyoverse.genshin_impact.ch10283.zh-cn.qwen3
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 规模、体积与 TTS 引擎
+      placeholder: 例如 472 句 / 23 位纯 NPC / 14.55 MB / Qwen3-TTS-12Hz-1.7B
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 下载链接（GitHub Release 或稳定网盘直链）
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 文件 SHA-256 校验值
+      placeholder: 64 位十六进制 SHA-256
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: vpack_validate.py 校验输出与补充说明
+    validations:
+      required: false

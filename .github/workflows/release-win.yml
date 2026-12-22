@@ -1,0 +1,86 @@
+name: Release Windows Client
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Run unit tests
+        run: dotnet test client/QuestDub.Tests/QuestDub.Tests.csproj -c Release --nologo
+
+      - name: Publish self-contained win-x64 build
+        run: |
+          dotnet publish client/QuestDub.App/QuestDub.App.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -o publish/VoxQuest
+
+      - name: Assemble portable release bundle
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "dev-$($env:GITHUB_SHA.Substring(0,7))" }
+          $stage = "release_stage/VoxQuest-$tag-win-x64"
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item "publish/VoxQuest/*" $stage -Recurse -Force
+          Copy-Item "profiles" "$stage/profiles" -Recurse -Force
+          New-Item -ItemType Directory -Path "$stage/voicepacks" -Force | Out-Null
+
+          @"
+          VoxQuest 声途 $tag — 绿色免安装版（内置 .NET 9 运行时）
+          ======================================================
+
+          【3 步上手】
+          1. 双击运行 VoxQuest.exe。
+          2. 从仓库 VOICEPACKS.md 下载任意 .vpack 语音包，直接拖入 VoxQuest 窗口（或放入 voicepacks 文件夹）。
+          3. 打开游戏并点击左下角「开始配音」，进入无配音支线对话即可自动识别并播放！
+
+          提示：若 Windows SmartScreen 弹出「已保护你的电脑」，点击「更多信息」→「仍要运行」即可。
+          "@ | Set-Content -Path "$stage/使用说明.txt" -Encoding UTF8
+
+          New-Item -ItemType Directory -Path "dist" -Force | Out-Null
+          $zipPath = "dist/VoxQuest-$tag-win-x64.zip"
+          Compress-Archive -Path "$stage/*" -DestinationPath $zipPath -Force
+          $hash = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLower()
+          "$hash  VoxQuest-$tag-win-x64.zip" | Set-Content -Path "dist/checksums.txt" -Encoding UTF8
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoxQuest-win-x64
+          path: dist/*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/VoxQuest-*.zip
+            dist/checksums.txt
+          body: |
+            ### 📥 普通玩家下载指引
+            1. 下载下方 **`VoxQuest-${{ github.ref_name }}-win-x64.zip`**（已内置 .NET 9 运行时，**请勿下载 `Source code (zip)`**）。
+            2. 解压至常规目录（如 `D:\Tools\VoxQuest\`），双击 `VoxQuest.exe` 运行。
+            3. 将从 [VOICEPACKS.md](https://github.com/${{ github.repository }}/blob/main/VOICEPACKS.md) 下载的 `.vpack` 语音包直接拖入窗口即可使用。
+
+            > 如遇 Windows SmartScreen 提示「已保护你的电脑」，请点击 **更多信息 → 仍要运行**。
