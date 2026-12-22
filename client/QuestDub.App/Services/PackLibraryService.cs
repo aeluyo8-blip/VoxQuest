@@ -13,6 +13,7 @@ public sealed class AppConfig
 {
     [JsonPropertyName("theme")] public string Theme { get; set; } = "Light";
     [JsonPropertyName("volume")] public double Volume { get; set; } = 0.9;
+    [JsonPropertyName("playback_speed")] public double PlaybackSpeed { get; set; } = 1.0;
     [JsonPropertyName("pure_npc")] public bool PureNpc { get; set; } = true;
     [JsonPropertyName("auto_mute")] public bool AutoMuteOnBlur { get; set; } = false;
     [JsonPropertyName("creator_mode")] public bool CreatorMode { get; set; }

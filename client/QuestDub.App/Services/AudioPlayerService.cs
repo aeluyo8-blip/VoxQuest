@@ -24,6 +24,7 @@ public sealed class AudioPlayerService : IDisposable
     private VoiceTrackProvider? _activeTrack;
     private VoiceTrackProvider? _fadingTrack;
     private volatile float _volume = 0.9f;
+    private volatile float _playbackSpeed = 1.0f;
     private bool _disposed;
 
     public float Volume
@@ -36,6 +37,15 @@ public sealed class AudioPlayerService : IDisposable
             var active = _activeTrack;
             if (active is not null) active.Gain = clamped;
         }
+    }
+
+    /// <summary>
+    /// 播放倍速（0.25x ~ 3.0x，WSOLA 变速不变调，1.0x 直通零开销）。
+    /// </summary>
+    public float PlaybackSpeed
+    {
+        get => _playbackSpeed;
+        set => _playbackSpeed = Math.Clamp(value, 0.25f, 3.0f);
     }
 
     public void PlayWavFile(string path, int fadeOutMs = 20)
@@ -64,6 +74,9 @@ public sealed class AudioPlayerService : IDisposable
                 : DecodeWavToStereo48k(bytes);
 
             if (stereo48k.Length == 0) return;
+            float speed = _playbackSpeed;
+            if (Math.Abs(speed - 1.0f) >= 0.01f)
+                stereo48k = AudioTimeStretcher.StretchStereo(stereo48k, speed);
             EnqueueTrack(stereo48k, fadeOutMs);
         }
         catch { /* 损坏音频安全忽略 */ }

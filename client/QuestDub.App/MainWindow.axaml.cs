@@ -46,6 +46,11 @@ public sealed record WsSpeakerItem(string Name, int Voiced, int Total, int Rewor
     }
 }
 
+public sealed record SpeedPresetOption(float Speed, string Label)
+{
+    public override string ToString() => Label;
+}
+
 public partial class MainWindow : Window
 {
     private readonly PackLibraryService _library = new();
@@ -54,6 +59,20 @@ public partial class MainWindow : Window
     private readonly WindowCaptureService _capture = new();
     private readonly IOcrEngine _ocr = new WindowsOcrService();
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+
+    private static readonly SpeedPresetOption[] SpeedPresets =
+    [
+        new(0.50f, "0.5x 慢速"),
+        new(0.75f, "0.75x 稍慢"),
+        new(1.00f, "1.0x 原速"),
+        new(1.15f, "1.15x 自动推荐"),
+        new(1.25f, "1.25x 稍快"),
+        new(1.50f, "1.5x 快速"),
+        new(2.00f, "2.0x 二倍速"),
+        new(2.50f, "2.5x 极速"),
+        new(3.00f, "3.0x 三倍速"),
+    ];
+    private bool _suppressSpeedSelection;
 
     private GameProfile _profile = new();
     private string? _selectedPackId;
@@ -126,15 +145,53 @@ public partial class MainWindow : Window
         catch { }
     }
 
+    private void InitPlaybackSpeedUi(float savedSpeed)
+    {
+        _suppressSpeedSelection = true;
+        try
+        {
+            CmbPlaybackSpeed.ItemsSource = SpeedPresets;
+            int bestIdx = 2; // 默认 1.0x
+            float bestDiff = float.MaxValue;
+            for (int i = 0; i < SpeedPresets.Length; i++)
+            {
+                float d = Math.Abs(SpeedPresets[i].Speed - savedSpeed);
+                if (d < bestDiff)
+                {
+                    bestDiff = d;
+                    bestIdx = i;
+                }
+            }
+            CmbPlaybackSpeed.SelectedIndex = bestIdx;
+            _audio.PlaybackSpeed = SpeedPresets[bestIdx].Speed;
+        }
+        finally
+        {
+            _suppressSpeedSelection = false;
+        }
+    }
+
+    private void ApplyPlaybackSpeed(float speed, bool logChange)
+    {
+        float clamped = Math.Clamp(speed, 0.25f, 3.0f);
+        _audio.PlaybackSpeed = clamped;
+        _library.Config.PlaybackSpeed = clamped;
+        _library.SaveConfig();
+        if (logChange)
+            AddLiveLog($"播放倍速已调整为 {clamped:0.##}x（变速不变调）", "highlight");
+    }
+
     private void ApplySavedConfig()
     {
         var cfg = _library.Config;
         _pureNpc = cfg.PureNpc;
         _autoMuteOnBlur = cfg.AutoMuteOnBlur;
         _audio.Volume = (float)Math.Clamp(cfg.Volume, 0.0, 1.0);
+        _audio.PlaybackSpeed = (float)Math.Clamp(cfg.PlaybackSpeed <= 0 ? 1.0 : cfg.PlaybackSpeed, 0.25, 3.0);
 
         SldVolume.Value = _audio.Volume;
         TxtVolumePct.Text = $"{Math.Round(_audio.Volume * 100):F0}%";
+        InitPlaybackSpeedUi(_audio.PlaybackSpeed);
         SwPureNpc.IsChecked = _pureNpc;
         SwAutoMute.IsChecked = _autoMuteOnBlur;
         SwCreatorMode.IsChecked = cfg.CreatorMode;
@@ -215,6 +272,19 @@ public partial class MainWindow : Window
             _library.SaveConfig();
         };
         BtnTestTone.Click += (_, _) => _audio.PlayTestTone();
+
+        CmbPlaybackSpeed.SelectionChanged += (_, _) =>
+        {
+            if (_suppressSpeedSelection) return;
+            if (CmbPlaybackSpeed.SelectedItem is SpeedPresetOption opt)
+                ApplyPlaybackSpeed(opt.Speed, logChange: true);
+        };
+        BtnSpeedCycle.Click += (_, _) =>
+        {
+            int idx = CmbPlaybackSpeed.SelectedIndex;
+            int nextIdx = (idx + 1) % SpeedPresets.Length;
+            CmbPlaybackSpeed.SelectedIndex = nextIdx;
+        };
 
         SwPureNpc.IsCheckedChanged += (_, _) =>
         {
