@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Genshin Quest Dub — 16:9 实机对话模拟器 & 剧本审阅台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0f1117;color:#e6e8ef;font-family:"Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:#161923;border-bottom:1px solid #262b3d;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px;color:#f6d379}
+.tabs{display:flex;gap:8px}
+.btn{background:#23283a;color:#e6e8ef;border:1px solid #353d57;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+.btn:hover{background:#2f3650}
+.btn.active{background:#d4a648;color:#12141c;border-color:#f0c975;font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px;background:#131620;border-bottom:1px solid #222738;font-size:13px}
+select,input[type="text"]{background:#1d2231;color:#e6e8ef;border:1px solid #353d57;padding:5px 9px;border-radius:5px;font-size:13px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:14px}
+#sim-view{width:100%;max-width:1280px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.stage-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#101522;border-radius:8px;overflow:hidden;border:1px solid #2d344b;user-select:none;cursor:pointer}
+.stage-wrap.bg-snow{background:linear-gradient(180deg,#b8cde0 0%,#dce8f3 48%,#a6bed4 78%,#6d859c 100%)}
+.stage-wrap.bg-tavern{background:radial-gradient(circle at 50% 35%,#3a2a20 0%,#1d1614 60%,#0e0b0a 100%)}
+.stage-wrap.bg-black{background:#000}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bottom-scrim{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(8,10,16,.86) 0%,rgba(8,10,16,.55) 55%,rgba(8,10,16,0) 100%);pointer-events:none;transition:opacity .15s}
+.anchor-top-left{position:absolute;left:5.2%;top:3.2%;min-width:4.5%;height:3.2%;display:flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:rgba(15,18,28,.65);border:1px solid rgba(255,255,255,.22);color:#f5f2e9;font-size:clamp(11px,1.15vw,15px)}
+.speaker-box{position:absolute;left:35%;top:77%;width:30%;height:4.5%;display:flex;align-items:center;justify-content:center;color:#f6c94c;font-weight:700;font-size:clamp(14px,1.55vw,24px);text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.8)}
+.speaker-line{position:absolute;left:26%;top:81.4%;width:48%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent)}
+.dialogue-box{position:absolute;left:16%;top:82.4%;width:68%;height:12.6%;display:flex;align-items:flex-start;justify-content:center;text-align:center;color:#fff;font-size:clamp(13px,1.45vw,22px);line-height:1.55;padding:4px 12px;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.9),1px 1px 0 rgba(0,0,0,.85)}
+.arrow-hsv{position:absolute;left:49.2%;top:96.2%;width:1.6%;height:1.9%;display:flex;align-items:center;justify-content:center}
+.arrow-tri{width:75%;height:70%;background:#ffb703;clip-path:polygon(0 0,100% 0,50% 100%);animation:bob 1s infinite ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(-1px);opacity:.95}50%{transform:translateY(1px);opacity:.65}}
+.ui-hidden .anchor-top-left,.ui-hidden .speaker-box,.ui-hidden .speaker-line,.ui-hidden .dialogue-box,.ui-hidden .arrow-hsv,.ui-hidden .bottom-scrim{opacity:0;pointer-events:none}
+.combat-noise{position:absolute;inset:0;pointer-events:none;display:none}
+.ui-hidden .combat-noise{display:block}
+.dmg{position:absolute;font-weight:800;color:#9ee8ff;text-shadow:0 2px 6px rgba(0,0,0,.8);font-size:22px}
+.roi-overlay{position:absolute;inset:0;pointer-events:none;display:none}
+.show-roi .roi-overlay{display:block}
+.roi-rect{position:absolute;border:2px dashed #22c55e;background:rgba(34,197,94,.08)}
+.roi-rect span{position:absolute;top:-18px;left:0;background:#16a34a;color:#fff;font-size:11px;padding:1px 5px;border-radius:3px;white-space:nowrap}
+.meta-bar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#161923;border:1px solid #262b3d;border-radius:8px;padding:10px 14px;font-size:13px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#262d42;color:#b8c4e0;margin-right:6px}
+.badge.skip{background:#3b2626;color:#fca5a5}
+.badge.act{background:#2d2546;color:#d8b4fe}
+#review-view{width:100%;max-width:1280px;display:none;flex-direction:column;gap:16px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.spk-card{background:#161923;border:1px solid #262b3d;border-radius:8px;padding:12px}
+.spk-card h4{color:#f6d379;margin-bottom:6px;display:flex;justify-content:space-between;font-size:14px}
+.spk-card p{font-size:12.5px;color:#c9d1e4;line-height:1.5;margin-bottom:6px}
+.spk-card .seed{font-size:12px;color:#94a3b8;background:#10131b;padding:6px 8px;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#161923;border-radius:8px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid #242a3b;text-align:left;vertical-align:top}
+th{background:#1c2130;color:#f6d379;position:sticky;top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Genshin Quest Dub · 16:9 实机对话模拟器 & 剧本审阅台</div>
+  <div class="tabs">
+    <button class="btn active" id="tab-sim">16:9 模拟实机画面</button>
+    <button class="btn" id="tab-review">23 角色设定 & 剧本审阅台</button>
+  </div>
+</header>
+<div class="toolbar">
+  <label>段落：<select id="quest-select"><option value="all">整章（673 句）</option><option value="77142">第一段：烧去仓房与马棚</option><option value="77143">第二段：无仁义的争执</option></select></label>
+  <label>背景压测：<select id="bg-select"><option value="bg-snow">至冬雪原（高亮+飘雪干扰）</option><option value="bg-tavern">暗黑酒馆（低光标准）</option><option value="bg-black">黑屏转场</option></select></label>
+  <label>打字机：<select id="speed-select"><option value="28">正常（28ms/字）</option><option value="65">慢速（65ms/字）</option><option value="0">瞬间全显</option></select></label>
+  <button class="btn" id="btn-prev">← 上一句</button>
+  <button class="btn" id="btn-next">下一句 →</button>
+  <button class="btn" id="btn-auto">自动播放 (A)</button>
+  <button class="btn" id="btn-hide">无对话干扰 (H)</button>
+  <button class="btn" id="btn-roi">ROI 框 (R)</button>
+  <button class="btn" id="btn-full">全屏 16:9 (F)</button>
+  <span id="status-txt" style="margin-left:auto;color:#94a3b8;">加载剧本中…</span>
+</div>
+<main>
+  <section id="sim-view">
+    <div class="stage-wrap bg-snow" id="stage">
+      <canvas id="fx"></canvas>
+      <div class="combat-noise">
+        <div class="dmg" style="left:44%;top:36%;">18420 冻结</div>
+        <div class="dmg" style="left:58%;top:48%;color:#fde047;">24910 暴击</div>
+        <div class="dmg" style="left:28%;top:84%;color:#cbd5e1;font-size:15px;">[无对话状态：模拟跑图/战斗干扰，验证客户端绝不误触发]</div>
+      </div>
+      <div class="bottom-scrim"></div>
+      <div class="anchor-top-left" id="anchor-label">▶ 自动播放</div>
+      <div class="speaker-box" id="speaker-el">索菲亚</div>
+      <div class="speaker-line"></div>
+      <div class="dialogue-box" id="dialogue-el">加载中…</div>
+      <div class="arrow-hsv"><div class="arrow-tri"></div></div>
+      <div class="roi-overlay">
+        <div class="roi-rect" style="left:5.2%;top:3.2%;width:9.5%;height:3.2%;"><span>gate: top_left</span></div>
+        <div class="roi-rect" style="left:35%;top:77%;width:30%;height:4.5%;border-color:#f59e0b;"><span>region: speaker</span></div>
+        <div class="roi-rect" style="left:16%;top:82%;width:68%;height:13%;border-color:#38bdf8;"><span>region: dialogue (OCR)</span></div>
+        <div class="roi-rect" style="left:49.2%;top:96.2%;width:1.6%;height:1.9%;border-color:#ef4444;"><span>gate: arrow</span></div>
+      </div>
+    </div>
+    <div class="meta-bar">
+      <div id="line-meta">点击画面或按 Space：完成打字 / 切下一句</div>
+      <div id="acting-meta"></div>
+    </div>
+  </section>
+  <section id="review-view">
+    <h3 style="color:#f6d379;">NPC 音色设定总览（共 <span id="spk-count">0</span> 人）</h3>
+    <div class="card-grid" id="spk-grid"></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <h3 style="color:#f6d379;">台词与导演提示清单</h3>
+      <select id="filter-spk"><option value="">全部角色</option></select>
+      <label><input type="checkbox" id="only-acting" /> 仅看带表演提示的句子</label>
+      <input type="text" id="search-box" placeholder="搜索台词关键词…" />
+    </div>
+    <div style="max-height:520px;overflow:auto;border:1px solid #262b3d;border-radius:8px;">
+      <table><thead><tr><th>#</th><th>任务</th><th>角色</th><th>TTS 朗读文本</th><th>表演提示</th><th>跳转</th></tr></thead><tbody id="line-tbody"></tbody></table>
+    </div>
+  </section>
+</main>
+<script>
+
+let AUDITION_MAP={};
+fetch('../../workspace/audition/manifest.json').then(r=>r.ok?r.json():null).then(m=>{
+  if(!m||!m.items) return;
+  for(const it of m.items){ (AUDITION_MAP[it.line_id]=AUDITION_MAP[it.line_id]||[]).push(it); }
+  if(DATA) { buildReview(); }
+}).catch(()=>{});
+let DATA=null,LINES=[],idx=0,typeTimer=null,autoTimer=null,isTyping=false,autoPlay=false;
+const $=id=>document.getElementById(id);
+const stage=$("stage"),spkEl=$("speaker-el"),dlgEl=$("dialogue-el"),metaEl=$("line-meta"),actEl=$("acting-meta"),statusEl=$("status-txt");
+
+function renderLine(i){
+  if(!LINES.length) return;
+  idx=Math.max(0,Math.min(i,LINES.length-1));
+  const L=LINES[idx];
+  clearInterval(typeTimer); clearTimeout(autoTimer);
+  const displayTxt=(L.text||"").replaceAll("{NICKNAME}","旅行者");
+  spkEl.textContent=L.speaker||"";
+  statusEl.textContent=`${idx+1} / ${LINES.length} · ${L.quest_title||""}`;
+  metaEl.innerHTML=`<span class="badge">${L.quest_title||""}</span><span class="badge">ID: ${L.id}</span>${L.skip?'<span class="badge skip">跳过配音（派蒙/旅人）</span>':'<span class="badge">NPC 待配音</span>'}`;
+  actEl.innerHTML=L.acting_prompt?`<span class="badge act">表演提示：${L.acting_prompt}</span>`:"";
+  const spd=parseInt($("speed-select").value,10);
+  if(spd===0){ dlgEl.textContent=displayTxt; isTyping=false; scheduleAuto(); return; }
+  dlgEl.textContent=""; isTyping=true; let pos=0;
+  typeTimer=setInterval(()=>{
+    pos++; dlgEl.textContent=displayTxt.slice(0,pos);
+    if(pos>=displayTxt.length){ clearInterval(typeTimer); isTyping=false; scheduleAuto(); }
+  },spd);
+}
+function finishOrNext(){
+  if(!LINES.length) return;
+  if(isTyping){ clearInterval(typeTimer); isTyping=false; dlgEl.textContent=(LINES[idx].text||"").replaceAll("{NICKNAME}","旅行者"); scheduleAuto(); }
+  else if(idx<LINES.length-1){ renderLine(idx+1); }
+}
+function scheduleAuto(){
+  clearTimeout(autoTimer);
+  if(autoPlay && idx<LINES.length-1){
+    const wait=Math.max(1800, Math.min(5500, (LINES[idx].text||"").length*95));
+    autoTimer=setTimeout(()=>renderLine(idx+1), wait);
+  }
+}
+function applyQuestFilter(){
+  const q=$("quest-select").value;
+  LINES=q==="all"?DATA.lines:DATA.lines.filter(l=>String(l.quest_id)===q);
+  renderLine(0);
+}
+function buildReview(){
+  const grid=$("spk-grid"),sel=$("filter-spk");
+  const spks=Object.entries(DATA.speakers).filter(([,v])=>!v.skip);
+  $("spk-count").textContent=spks.length;
+  grid.innerHTML=spks.map(([name,v])=>`<div class="spk-card"><h4><span>${name}</span><span>${v.line_count} 句</span></h4><p>${v.voice_design_prompt||"（未填写）"}</p><div class="seed">种子试读：${v.seed_text||""}</div>${(Object.values(AUDITION_MAP).flat().filter(x=>x.kind==="seed"&&x.speaker===name).map(x=>`<audio controls style="width:100%;height:30px;margin-top:6px" src="../../${x.file}"></audio>`).join(""))}</div>`).join("");
+  sel.innerHTML='<option value="">全部角色</option>'+Object.keys(DATA.speakers).map(n=>`<option value="${n}">${n} (${DATA.speakers[n].line_count})</option>`).join("");
+  renderTable();
+}
+function renderTable(){
+  const spk=$("filter-spk").value,onlyAct=$("only-acting").checked,kw=$("search-box").value.trim();
+  const rows=DATA.lines.filter(l=>(!spk||l.speaker===spk)&&(!onlyAct||l.acting_prompt)&&(!kw||(l.tts_text||l.text).includes(kw)));
+  $("line-tbody").innerHTML=rows.slice(0,300).map((l,n)=>`<tr><td>${n+1}</td><td>${l.quest_title||""}</td><td style="color:#f6d379;white-space:nowrap">${l.speaker}</td><td>${l.tts_text||l.text}</td><td style="color:#d8b4fe">${l.acting_prompt||""}</td><td><button class="btn" onclick="jumpTo('${l.id}')">模拟画面</button>${(AUDITION_MAP[l.id]||[]).map(x=>`<audio controls style="width:170px;height:28px;margin-top:4px" src="../../${x.file}"></audio>`).join("")}</td></tr>`).join("");
+}
+window.jumpTo=id=>{
+  $("quest-select").value="all"; LINES=DATA.lines;
+  const k=LINES.findIndex(l=>l.id===id);
+  $("tab-sim").click(); renderLine(k>=0?k:0);
+};
+// 飘雪粒子（高亮 OCR 压力测试背景）
+const cv=$("fx"),ctx=cv.getContext("2d");
+const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.0006+Math.random()*.0015,dx:(Math.random()-.5)*.0006}));
+function tick(){
+  if(stage.classList.contains("bg-snow")){
+    if(cv.width!==stage.clientWidth||cv.height!==stage.clientHeight){cv.width=stage.clientWidth;cv.height=stage.clientHeight;}
+    ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.78)";
+    for(const f of flakes){ f.y+=f.s; f.x+=f.dx; if(f.y>1){f.y=0;f.x=Math.random();} ctx.beginPath(); ctx.arc(f.x*cv.width,f.y*cv.height,f.r,0,6.28); ctx.fill(); }
+  } else { ctx.clearRect(0,0,cv.width,cv.height); }
+  requestAnimationFrame(tick);
+}
+tick();
+
+stage.addEventListener("click",finishOrNext);
+$("btn-prev").onclick=()=>renderLine(idx-1);
+$("btn-next").onclick=finishOrNext;
+$("quest-select").onchange=applyQuestFilter;
+$("bg-select").onchange=e=>{stage.classList.remove("bg-snow","bg-tavern","bg-black");stage.classList.add(e.target.value);};
+$("btn-auto").onclick=()=>{autoPlay=!autoPlay;$("btn-auto").classList.toggle("active",autoPlay);$("anchor-label").textContent=autoPlay?"⏸ 暂停":"▶ 自动播放";if(autoPlay)scheduleAuto();else clearTimeout(autoTimer);};
+$("btn-hide").onclick=()=>{stage.classList.toggle("ui-hidden");$("btn-hide").classList.toggle("active");};
+$("btn-roi").onclick=()=>{stage.classList.toggle("show-roi");$("btn-roi").classList.toggle("active");};
+$("btn-full").onclick=()=>{if(!document.fullscreenElement)stage.requestFullscreen();else document.exitFullscreen();};
+$("tab-sim").onclick=()=>{$("sim-view").style.display="flex";$("review-view").style.display="none";$("tab-sim").classList.add("active");$("tab-review").classList.remove("active");};
+$("tab-review").onclick=()=>{$("sim-view").style.display="none";$("review-view").style.display="flex";$("tab-review").classList.add("active");$("tab-sim").classList.remove("active");};
+$("filter-spk").onchange=renderTable; $("only-acting").onchange=renderTable; $("search-box").oninput=renderTable;
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(e.code==="Space"){e.preventDefault();finishOrNext();}
+  else if(e.code==="ArrowRight")renderLine(idx+1);
+  else if(e.code==="ArrowLeft")renderLine(idx-1);
+  else if(e.key==="h"||e.key==="H")$("btn-hide").click();
+  else if(e.key==="r"||e.key==="R")$("btn-roi").click();
+  else if(e.key==="a"||e.key==="A")$("btn-auto").click();
+  else if(e.key==="f"||e.key==="F")$("btn-full").click();
+});
+fetch("../../workspace/chapter_10283_full_script.json").then(r=>r.json()).then(d=>{DATA=d;LINES=d.lines;buildReview();renderLine(0);}).catch(err=>{dlgEl.textContent="请通过 python tools/genshin_simulator/serve.py 启动以加载剧本 JSON ("+err+")";});
+</script>
+</body>
+</html>

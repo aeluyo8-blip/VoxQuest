@@ -1,0 +1,4045 @@
+{
+  "schema_version": "1.0",
+  "game_id": "hoyoverse.genshin_impact",
+  "chapter_id": 10283,
+  "quest_id": 77142,
+  "title": "烧去仓房与马棚",
+  "description": "走在路上，见到了至冬帮派的成员在欺负至冬的市民，虽然出手帮忙解决了纠纷，但是在这场小小的纠纷背后似乎还隐藏着更复杂的情况。",
+  "language": "zh-CN",
+  "stats": {
+    "total_lines": 260,
+    "npc_voiced_lines": 162,
+    "skipped_lines": 98,
+    "total_chars_to_synth": 3459
+  },
+  "speakers": {
+    "派蒙": {
+      "line_count": 62,
+      "skip": true,
+      "voice_design_prompt": "",
+      "seed_text": ""
+    },
+    "索菲亚": {
+      "line_count": 45,
+      "skip": false,
+      "voice_design_prompt": "清亮爽朗的年轻女性声音，带着几分侠气与微小的骄傲，语速轻快干脆，吐字清晰有力，富有正义感与活力。",
+      "seed_text": "你好，我是索菲亚，是践行正义的卢契烬帮的成员。别担心，这片街区的麻烦就交给我们来解决吧！"
+    },
+    "旅人": {
+      "line_count": 36,
+      "skip": true,
+      "voice_design_prompt": "",
+      "seed_text": ""
+    },
+    "兹梅伊": {
+      "line_count": 31,
+      "skip": false,
+      "voice_design_prompt": "沉稳宽厚的中年男性声音，音色温和磁性，语速从容不迫，透着帮派领路人的气度与涵养，偶尔带有爽朗的笑意。",
+      "seed_text": "各位远道而来辛苦了，我谨代表至冬堡受苦的市民们向二位致谢，请坐下来慢慢聊吧。"
+    },
+    "林德诺维奇": {
+      "line_count": 26,
+      "skip": false,
+      "voice_design_prompt": "低沉微哑的成年男性反派声音，语气傲慢冷酷、充满不耐烦与压迫感，带着市侩功利和居高临下的嘲讽。",
+      "seed_text": "我最后再说一次，别多管闲事！欠债还钱天经地义，人一旦失去信用，就什么都不是了。"
+    },
+    "洛里": {
+      "line_count": 14,
+      "skip": false,
+      "voice_design_prompt": "粗粝暴躁的兽怪打手男声，嗓音沙哑凶狠，充满狂野的戾气与挑衅感，爆发力强，语调凶恶。",
+      "seed_text": "嘿，没地方可跑了吧，小蟊贼！敢动小阁下的货，真是不知好歹，给我受死吧！"
+    },
+    "西斯里": {
+      "line_count": 10,
+      "skip": false,
+      "voice_design_prompt": "清亮诚恳的青年男性声音，略带一丝紧张与青涩，但语气倔强坚定、绝不退缩，富有同情心和礼貌。",
+      "seed_text": "这是我们的地盘，白纸黑字写着不准欺辱妇孺的规矩，就算会被揍，我也绝对不会让开！"
+    },
+    "马尔法": {
+      "line_count": 9,
+      "skip": false,
+      "voice_design_prompt": "稚嫩软糯的小女孩童声，大约八九岁，声音清脆微弱，带着胆怯、委屈和恳求的哭腔，纯真懂事。",
+      "seed_text": "求求你们了，再宽限三天吧，我和奶奶每天都很努力在做娃娃，一定能凑齐这个月的钱的。"
+    },
+    "伊琳娜": {
+      "line_count": 5,
+      "skip": false,
+      "voice_design_prompt": "清冷干练的成年女性声音，冷静克制、严肃认真，语速平稳，吐字利落，带着公事公办的冷硬气场。",
+      "seed_text": "按帮派的律法行事，容不得半点马虎。任务没有完成，反而引起了对方警觉，这是事实。"
+    },
+    "消瘦的兽怪工人": {
+      "line_count": 5,
+      "skip": false,
+      "voice_design_prompt": "沙哑疲惫的底层男工声音，有气无力、略显干瘦沧桑，语速偏慢，带着熬夜后的困倦、牢骚与讨好。",
+      "seed_text": "都已经放在站台上了，我亲自盯着的，绝不会出岔子，几天几夜没合眼，今天回去我可得大睡一觉。"
+    },
+    "伊绍古": {
+      "line_count": 3,
+      "skip": false,
+      "voice_design_prompt": "尖锐急促的成年男性帮派分子声音，警惕性高，大声呼喝告警时情绪激动、穿透力强。",
+      "seed_text": "谁在那边？！有人动了货！快来人啊，小的们赶紧往上爬，别让他们带着东西跑了！"
+    },
+    "梅斯里森": {
+      "line_count": 2,
+      "skip": false,
+      "voice_design_prompt": "粗犷恼火的中年男性小头目声音，嗓门洪亮，语气焦躁粗鲁，习惯发号施令。",
+      "seed_text": "可恶，那家伙往车顶上跑了！你们先在这儿守着，我去把那个不见踪影的家伙揪出来！"
+    },
+    "索德罕": {
+      "line_count": 2,
+      "skip": false,
+      "voice_design_prompt": "随性爽朗的普通成年男性声音，接地气、熟络自然，像街头爱喝酒唠嗑的老朋友。",
+      "seed_text": "喂，晚上收工了去喝一杯吗？咱们都多久没去酒馆里痛痛快快聊聊天了。"
+    },
+    "叶欣提": {
+      "line_count": 2,
+      "skip": false,
+      "voice_design_prompt": "温和但略显疲惫无奈的成年男性声音，语速稍慢，带着工作压力下的叹气和欲言又止。",
+      "seed_text": "别提了，晚上还有一堆活要干，最近帮派里事儿太多了，可能过阵子才能稍微消停点吧。"
+    },
+    "？？？": {
+      "line_count": 2,
+      "skip": false,
+      "voice_design_prompt": "沉稳舒缓的电影旁白男声，音色柔和有质感，语速平缓，娓娓道来，适合场景转场叙述。",
+      "seed_text": "你感到脚下的车厢微微震动了一下，窗外的风雪开始向后退去，列车缓缓驶出了站台。"
+    },
+    "基诺夫": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "干脆利落的年轻男性下属声音，简短有力，服从感强。",
+      "seed_text": "明白，头儿，我这就带人去办，保证不出任何纰漏。"
+    },
+    "惊慌失措的乘客": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "语调偏高、急促慌张的普通女性声音，充满焦急与不知所措。",
+      "seed_text": "糟了糟了，车马上就要开了，我们是不是走错站台方向了呀！"
+    },
+    "疲惫的乘客": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "低沉缓慢、睡眼惺忪的普通男性声音，语气迷茫疲惫。",
+      "seed_text": "等等，别跑那么快，我怎么觉得这边好像不是去出口的方向。"
+    },
+    "运输局安全员": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "洪亮标准、沉着镇定的成年男性安保播报声音，吐字清晰有秩序感。",
+      "seed_text": "各位女士们先生们，请不要拥挤，保持冷静，按照工作人员的指引有序通行。"
+    },
+    "强壮的兽怪工人": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "浑厚粗犷、中气十足的大嗓门壮汉男声，豪爽直率。",
+      "seed_text": "睡什么睡，忙活了一整天，走，先去灌上一大杯烈酒暖暖身子再说！"
+    },
+    "「伊兹梅洛」守卫": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "低沉冷漠、不近人情的男性守卫声音，简洁威严，带着驱赶的警告意味。",
+      "seed_text": "前方重地，闲人免进，不想惹麻烦的话就立刻原路返回。"
+    }
+  },
+  "lines": [
+    {
+      "id": "771420101",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "伊绍古",
+      "is_black_screen": false,
+      "raw_text": "谁在那？！",
+      "text": "谁在那？！",
+      "match_key": "谁在那",
+      "next_ids": [
+        "771420102"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420102",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "伊绍古",
+      "is_black_screen": false,
+      "raw_text": "——有人动了货！快来人啊！",
+      "text": "——有人动了货！快来人啊！",
+      "match_key": "有人动了货快来人啊",
+      "next_ids": [
+        "771420103"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420103",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#哇！他们发现我们了！{NICKNAME}，快跑呀！",
+      "text": "哇！他们发现我们了！{NICKNAME}，快跑呀！",
+      "match_key": "哇他们发现我们了快跑呀",
+      "next_ids": [
+        "771420104"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420104",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "两边都来人，怎么办…",
+      "text": "两边都来人，怎么办…",
+      "match_key": "两边都来人怎么办",
+      "next_ids": [
+        "771420105"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420105",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "上车顶吧！",
+      "text": "上车顶吧！",
+      "match_key": "上车顶吧",
+      "next_ids": [
+        "771420106"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420106",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "梅斯里森",
+      "is_black_screen": false,
+      "raw_text": "可恶，那黄毛往车顶上跑了！",
+      "text": "可恶，那黄毛往车顶上跑了！",
+      "match_key": "可恶那黄毛往车顶上跑了",
+      "next_ids": [
+        "771420107"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420107",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "该死的人类蟊贼。「小阁下」说得没错，所有人类都跟「卢契烬」一样无耻。",
+      "text": "该死的人类蟊贼。「小阁下」说得没错，所有人类都跟「卢契烬」一样无耻。",
+      "match_key": "该死的人类蟊贼小阁下说得没错所有人类都跟卢契烬一样无耻",
+      "next_ids": [
+        "771420108"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420108",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "嘿，没地方可以跑了吧，小蟊贼…受死吧！",
+      "text": "嘿，没地方可以跑了吧，小蟊贼…受死吧！",
+      "match_key": "嘿没地方可以跑了吧小蟊贼受死吧",
+      "next_ids": [
+        "771420109"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420109",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "来吧！人类崽子。",
+      "text": "来吧！人类崽子。",
+      "match_key": "来吧人类崽子",
+      "next_ids": [
+        "771420110"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420110",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "敢动「小阁下」的货，真是不知好歹！",
+      "text": "敢动「小阁下」的货，真是不知好歹！",
+      "match_key": "敢动小阁下的货真是不知好歹",
+      "next_ids": [
+        "771420111"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420111",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "该死…",
+      "text": "该死…",
+      "match_key": "该死",
+      "next_ids": [
+        "771420112"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420112",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "你还挺厉害的…",
+      "text": "你还挺厉害的…",
+      "match_key": "你还挺厉害的",
+      "next_ids": [
+        "771420115"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420113",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "好…快…",
+      "text": "好…快…",
+      "match_key": "好快",
+      "next_ids": [
+        "771420114"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420114",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "「小阁下」，啊，这下…全完了…",
+      "text": "「小阁下」，啊，这下…全完了…",
+      "match_key": "小阁下啊这下全完了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420115",
+      "step_id": 7714201,
+      "step_title": "",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "呵…就只有这种程度吗…",
+      "text": "呵…就只有这种程度吗…",
+      "match_key": "呵就只有这种程度吗",
+      "next_ids": [
+        "771420113"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420201",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "西斯里，你们越界了，这不是你们该管的事情。",
+      "text": "西斯里，你们越界了，这不是你们该管的事情。",
+      "match_key": "西斯里你们越界了这不是你们该管的事情",
+      "next_ids": [
+        "771420202"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420202",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "给我让开！",
+      "text": "给我让开！",
+      "match_key": "给我让开",
+      "next_ids": [
+        "771420203"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420203",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "这是「卢契烬」的地盘，自然归我们「卢契烬」的人管。",
+      "text": "这是「卢契烬」的地盘，自然归我们「卢契烬」的人管。",
+      "match_key": "这是卢契烬的地盘自然归我们卢契烬的人管",
+      "next_ids": [
+        "771420204"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420204",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "你忘了吗，帮派的「律」中，白纸黑字写着「祸不及家人，不准欺辱妇孺」的规矩，难道你们「伊兹梅洛」忘了吗？",
+      "text": "你忘了吗，帮派的「律」中，白纸黑字写着「祸不及家人，不准欺辱妇孺」的规矩，难道你们「伊兹梅洛」忘了吗？",
+      "match_key": "你忘了吗帮派的律中白纸黑字写着祸不及家人不准欺辱妇孺的规矩难道你们伊兹梅洛忘了吗",
+      "next_ids": [
+        "771420205"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420205",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "这么说，你是执意要阻拦我了？",
+      "text": "这么说，你是执意要阻拦我了？",
+      "match_key": "这么说你是执意要阻拦我了",
+      "next_ids": [
+        "771420206"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420206",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "出什么事了？",
+      "text": "出什么事了？",
+      "match_key": "出什么事了",
+      "next_ids": [
+        "771420207"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420207",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "好像是两伙人起了矛盾？",
+      "text": "好像是两伙人起了矛盾？",
+      "match_key": "好像是两伙人起了矛盾",
+      "next_ids": [
+        "771420208"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420208",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "我最后再说一次，西斯里。你们最好别多管闲事，「老阁下」也曾教导过：「欠债还钱，天经地义！」",
+      "text": "我最后再说一次，西斯里。你们最好别多管闲事，「老阁下」也曾教导过：「欠债还钱，天经地义！」",
+      "match_key": "我最后再说一次西斯里你们最好别多管闲事老阁下也曾教导过欠债还钱天经地义",
+      "next_ids": [
+        "771420209"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420209",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "求求你们了…再宽限几天，再宽限几天吧。我爸爸已经被你们抓到伐木场还债去了…妈妈也因为伤病无法工作。",
+      "text": "求求你们了…再宽限几天，再宽限几天吧。我爸爸已经被你们抓到伐木场还债去了…妈妈也因为伤病无法工作。",
+      "match_key": "求求你们了再宽限几天再宽限几天吧我爸爸已经被你们抓到伐木场还债去了妈妈也因为伤病无法工作",
+      "next_ids": [
+        "771420210"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420210",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "家里只有我奶奶…和我了。我…我不是故意不还钱的！爸爸欠的钱，我和奶奶有努力在卖娃娃来还！",
+      "text": "家里只有我奶奶…和我了。我…我不是故意不还钱的！爸爸欠的钱，我和奶奶有努力在卖娃娃来还！",
+      "match_key": "家里只有我奶奶和我了我我不是故意不还钱的爸爸欠的钱我和奶奶有努力在卖娃娃来还",
+      "next_ids": [
+        "771420211"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420211",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "很快…很快的。我和奶奶一天可以做七个娃娃，我们只需要您再宽限四天…不，三天，三天就能凑齐这个月该还的钱了！",
+      "text": "很快…很快的。我和奶奶一天可以做七个娃娃，我们只需要您再宽限四天…不，三天，三天就能凑齐这个月该还的钱了！",
+      "match_key": "很快很快的我和奶奶一天可以做七个娃娃我们只需要您再宽限四天不三天三天就能凑齐这个月该还的钱了",
+      "next_ids": [
+        "771420212"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420212",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "三天…又是三天，上个欠债的人也说三天后能还我们钱。可是他当晚就被我们在地下赌场抓住了。",
+      "text": "三天…又是三天，上个欠债的人也说三天后能还我们钱。可是他当晚就被我们在地下赌场抓住了。",
+      "match_key": "三天又是三天上个欠债的人也说三天后能还我们钱可是他当晚就被我们在地下赌场抓住了",
+      "next_ids": [
+        "771420213"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420213",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "每个欠债的人从来都不想想自己为什么会沦落到这个地步…人啊，一旦失去信用，就会逐渐变成垃圾！",
+      "text": "每个欠债的人从来都不想想自己为什么会沦落到这个地步…人啊，一旦失去信用，就会逐渐变成垃圾！",
+      "match_key": "每个欠债的人从来都不想想自己为什么会沦落到这个地步人啊一旦失去信用就会逐渐变成垃圾",
+      "next_ids": [
+        "771420214"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420214",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "呜…明明是你们提前来…",
+      "text": "呜…明明是你们提前来…",
+      "match_key": "呜明明是你们提前来",
+      "next_ids": [
+        "771420215"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420215",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "喂！欺负小女孩算是什么本事！",
+      "text": "喂！欺负小女孩算是什么本事！",
+      "match_key": "喂欺负小女孩算是什么本事",
+      "next_ids": [
+        "771420215-player"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420216",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "不许对孩子威逼利诱…",
+      "text": "不许对孩子威逼利诱…",
+      "match_key": "不许对孩子威逼利诱",
+      "next_ids": [
+        "771420218"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420217",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "这看上去可不像正常催债…",
+      "text": "这看上去可不像正常催债…",
+      "match_key": "这看上去可不像正常催债",
+      "next_ids": [
+        "771420218"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420218",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "你这金毛和这个小孩风仙又是哪冒出来的…先是「卢契烬」的人，再是你们这些「正义人士」…",
+      "text": "你这金毛和这个小孩风仙又是哪冒出来的…先是「卢契烬」的人，再是你们这些「正义人士」…",
+      "match_key": "你这金毛和这个小孩风仙又是哪冒出来的先是卢契烬的人再是你们这些正义人士",
+      "next_ids": [
+        "771420219"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420219",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "早知道这差事这么磨人，我就该去跟洛里那小子换换工作。",
+      "text": "早知道这差事这么磨人，我就该去跟洛里那小子换换工作。",
+      "match_key": "早知道这差事这么磨人我就该去跟洛里那小子换换工作",
+      "next_ids": [
+        "771420220"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420220",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "喂！别说那么多废话了，那些被要债的人总是在重复那些一样的卖惨话术，我早就听腻了。",
+      "text": "喂！别说那么多废话了，那些被要债的人总是在重复那些一样的卖惨话术，我早就听腻了。",
+      "match_key": "喂别说那么多废话了那些被要债的人总是在重复那些一样的卖惨话术我早就听腻了",
+      "next_ids": [
+        "771420221"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420221",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "西斯里，你真的要为这个小女孩出头？难道你忘了吗，上次你被我们兄弟揍成了那副蠢样…哈哈…",
+      "text": "西斯里，你真的要为这个小女孩出头？难道你忘了吗，上次你被我们兄弟揍成了那副蠢样…哈哈…",
+      "match_key": "西斯里你真的要为这个小女孩出头难道你忘了吗上次你被我们兄弟揍成了那副蠢样哈哈",
+      "next_ids": [
+        "771420222"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420223",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "你要出头，那就按照「律」来，出剑吧！",
+      "text": "你要出头，那就按照「律」来，出剑吧！",
+      "match_key": "你要出头那就按照律来出剑吧",
+      "next_ids": [
+        "771420224"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420224",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "我…就算会被揍，我也不会…",
+      "text": "我…就算会被揍，我也不会…",
+      "match_key": "我就算会被揍我也不会",
+      "next_ids": [
+        "771420224-player"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420225",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "不如让我来吧！",
+      "text": "不如让我来吧！",
+      "match_key": "不如让我来吧",
+      "next_ids": [
+        "771420227"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420226",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我也可以「出剑」吗？",
+      "text": "我也可以「出剑」吗？",
+      "match_key": "我也可以出剑吗",
+      "next_ids": [
+        "771420227"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420227",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "其实你不用出手…",
+      "text": "其实你不用出手…",
+      "match_key": "其实你不用出手",
+      "next_ids": [
+        "771420228"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420228",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#没事没事，交给{NICKNAME}吧，欺负小女孩的家伙有什么可怕的！",
+      "text": "没事没事，交给{NICKNAME}吧，欺负小女孩的家伙有什么可怕的！",
+      "match_key": "没事没事交给吧欺负小女孩的家伙有什么可怕的",
+      "next_ids": [
+        "771420229"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420229",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "呵，不知好歹的家伙…本来「律」只是用来处理帮派之中的纷争…不过既然有人愿意出头当这个代理人，倒也不是不行。",
+      "text": "呵，不知好歹的家伙…本来「律」只是用来处理帮派之中的纷争…不过既然有人愿意出头当这个代理人，倒也不是不行。",
+      "match_key": "呵不知好歹的家伙本来律只是用来处理帮派之中的纷争不过既然有人愿意出头当这个代理人倒也不是不行",
+      "next_ids": [
+        "771420230"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420230",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "来吧，金毛，出招吧！看看你有没有与勇气相配的实力！",
+      "text": "来吧，金毛，出招吧！看看你有没有与勇气相配的实力！",
+      "match_key": "来吧金毛出招吧看看你有没有与勇气相配的实力",
+      "next_ids": [
+        "771420231"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420231",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "有什么规矩吗？",
+      "text": "有什么规矩吗？",
+      "match_key": "有什么规矩吗",
+      "next_ids": [
+        "771420232"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420232",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "「出剑」，就是双方不依靠别物，就凭借手中的武器来决斗。",
+      "text": "「出剑」，就是双方不依靠别物，就凭借手中的武器来决斗。",
+      "match_key": "出剑就是双方不依靠别物就凭借手中的武器来决斗",
+      "next_ids": [
+        "771420233"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420233",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "我们曾受过「老阁下」的教导，专注于自身，就靠刀刃相接的勇气分出高下！",
+      "text": "我们曾受过「老阁下」的教导，专注于自身，就靠刀刃相接的勇气分出高下！",
+      "match_key": "我们曾受过老阁下的教导专注于自身就靠刀刃相接的勇气分出高下",
+      "next_ids": [
+        "771420234"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420234",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "原来如此，那请交给我吧。",
+      "text": "原来如此，那请交给我吧。",
+      "match_key": "原来如此那请交给我吧",
+      "next_ids": [
+        "771420235"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420235",
+      "step_id": 7714202,
+      "step_title": "看看正在争吵的人群",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "哼，你看上去要比西斯里那个家伙有种多了。看好，小心，我要出招了！",
+      "text": "哼，你看上去要比西斯里那个家伙有种多了。看好，小心，我要出招了！",
+      "match_key": "哼你看上去要比西斯里那个家伙有种多了看好小心我要出招了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420301",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "呵…让我看看你的本事！",
+      "text": "呵…让我看看你的本事！",
+      "match_key": "呵让我看看你的本事",
+      "next_ids": [
+        "771420302"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420302",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "啧，不过如此。",
+      "text": "啧，不过如此。",
+      "match_key": "啧不过如此",
+      "next_ids": [
+        "771420303"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420303",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "有两下子…再来！",
+      "text": "有两下子…再来！",
+      "match_key": "有两下子再来",
+      "next_ids": [
+        "771420304"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420304",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "该死，是我疏忽了。",
+      "text": "该死，是我疏忽了。",
+      "match_key": "该死是我疏忽了",
+      "next_ids": [
+        "771420305"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420305",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "厉害，好快的点剑…",
+      "text": "厉害，好快的点剑…",
+      "match_key": "厉害好快的点剑",
+      "next_ids": [
+        "771420306"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420306",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "好剑术…这次是我败了。",
+      "text": "好剑术…这次是我败了。",
+      "match_key": "好剑术这次是我败了",
+      "next_ids": [
+        "771420307"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420307",
+      "step_id": 7714203,
+      "step_title": "与帮派成员决斗",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "看来你的「武艺」配不上你的勇气啊…",
+      "text": "看来你的「武艺」配不上你的勇气啊…",
+      "match_key": "看来你的武艺配不上你的勇气啊",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420401",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "该死…哪来的金毛…还真有两下子。",
+      "text": "该死…哪来的金毛…还真有两下子。",
+      "match_key": "该死哪来的金毛还真有两下子",
+      "next_ids": [
+        "771420402"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420402",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "林德诺维奇…按「律」…",
+      "text": "林德诺维奇…按「律」…",
+      "match_key": "林德诺维奇按律",
+      "next_ids": [
+        "771420403"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420403",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "我当然知道，按「律」，输了就是输了，我会宽限两天。不过两天之后，我会再来…",
+      "text": "我当然知道，按「律」，输了就是输了，我会宽限两天。不过两天之后，我会再来…",
+      "match_key": "我当然知道按律输了就是输了我会宽限两天不过两天之后我会再来",
+      "next_ids": [
+        "771420404"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420404",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "林德诺维奇",
+      "is_black_screen": false,
+      "raw_text": "小女孩，别以为你能逃得掉！",
+      "text": "小女孩，别以为你能逃得掉！",
+      "match_key": "小女孩别以为你能逃得掉",
+      "next_ids": [
+        "771420405"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420405",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "呜…",
+      "text": "呜…",
+      "match_key": "呜",
+      "next_ids": [
+        "771420406"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420406",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "没事的，马尔法，会没事的，我向你保证…",
+      "text": "没事的，马尔法，会没事的，我向你保证…",
+      "match_key": "没事的马尔法会没事的我向你保证",
+      "next_ids": [
+        "771420407"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420407",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "啊，对了，感谢二位出手相助！要不是你们愿意出手，连这一次的难关都过不了…",
+      "text": "啊，对了，感谢二位出手相助！要不是你们愿意出手，连这一次的难关都过不了…",
+      "match_key": "啊对了感谢二位出手相助要不是你们愿意出手连这一次的难关都过不了",
+      "next_ids": [
+        "771420408"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420408",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "我名西斯里，是「卢契烬」的成员。不知二位尊姓大名？",
+      "text": "我名西斯里，是「卢契烬」的成员。不知二位尊姓大名？",
+      "match_key": "我名西斯里是卢契烬的成员不知二位尊姓大名",
+      "next_ids": [
+        "771420409"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420409",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#我是派蒙！{M#他}{F#她}是{NICKNAME}！",
+      "text": "我是派蒙！他是{NICKNAME}！",
+      "match_key": "我是派蒙是",
+      "next_ids": [
+        "771420410"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420410",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "#那…那个。我…我是马尔法，{M#大哥哥}{F#大姐姐}，谢谢你！",
+      "text": "那…那个。我…我是马尔法，大哥哥，谢谢你！",
+      "match_key": "那那个我我是马尔法谢谢你",
+      "next_ids": [
+        "771420411"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420411",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "没事啦！说起来，刚才那个人到底是谁啊？那个什么林什么奇的家伙…",
+      "text": "没事啦！说起来，刚才那个人到底是谁啊？那个什么林什么奇的家伙…",
+      "match_key": "没事啦说起来刚才那个人到底是谁啊那个什么林什么奇的家伙",
+      "next_ids": [
+        "771420412"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420412",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "他是爸爸的债主，爸爸因为赌钱，欠了他们好多钱，都被他们抓走了…",
+      "text": "他是爸爸的债主，爸爸因为赌钱，欠了他们好多钱，都被他们抓走了…",
+      "match_key": "他是爸爸的债主爸爸因为赌钱欠了他们好多钱都被他们抓走了",
+      "next_ids": [
+        "771420413"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420413",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "他们都是「伊兹梅洛」的人…",
+      "text": "他们都是「伊兹梅洛」的人…",
+      "match_key": "他们都是伊兹梅洛的人",
+      "next_ids": [
+        "771420414"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420414",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "「伊兹梅洛」是…",
+      "text": "「伊兹梅洛」是…",
+      "match_key": "伊兹梅洛是",
+      "next_ids": [
+        "771420415"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420415",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "「伊兹梅洛」是至冬诸多帮派中的一支，是最大的不过也是最烂的一支就是了。",
+      "text": "「伊兹梅洛」是至冬诸多帮派中的一支，是最大的不过也是最烂的一支就是了。",
+      "match_key": "伊兹梅洛是至冬诸多帮派中的一支是最大的不过也是最烂的一支就是了",
+      "next_ids": [
+        "771420416"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420416",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "他们的首领「小阁下」…最近动作可不小。",
+      "text": "他们的首领「小阁下」…最近动作可不小。",
+      "match_key": "他们的首领小阁下最近动作可不小",
+      "next_ids": [
+        "771420417"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420417",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "帮派对摩拉的胃口大增，甚至连向妇孺强制收债…这种事都做出来了。",
+      "text": "帮派对摩拉的胃口大增，甚至连向妇孺强制收债…这种事都做出来了。",
+      "match_key": "帮派对摩拉的胃口大增甚至连向妇孺强制收债这种事都做出来了",
+      "next_ids": [
+        "771420418"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420418",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "实在令人感到愤怒。",
+      "text": "实在令人感到愤怒。",
+      "match_key": "实在令人感到愤怒",
+      "next_ids": [
+        "771420419"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420419",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "啊！差点忘记介绍自己了。你好，我是索菲亚·帕夫洛夫娜·扎伊采夫，乃是践行「正义」的「卢契烬」帮的妖精。",
+      "text": "啊！差点忘记介绍自己了。你好，我是索菲亚·帕夫洛夫娜·扎伊采夫，乃是践行「正义」的「卢契烬」帮的妖精。",
+      "match_key": "啊差点忘记介绍自己了你好我是索菲亚帕夫洛夫娜扎伊采夫乃是践行正义的卢契烬帮的妖精",
+      "next_ids": [
+        "771420420"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420420",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#您的身手和传说中一样不赖，{NICKNAME}。",
+      "text": "您的身手和传说中一样不赖，{NICKNAME}。",
+      "match_key": "您的身手和传说中一样不赖",
+      "next_ids": [
+        "771420421"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420421",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我很出名哦…",
+      "text": "我很出名哦…",
+      "match_key": "我很出名哦",
+      "next_ids": [
+        "771420422"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420422",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "「外乡旅者」，我们都…多多少少听说过您的事迹。",
+      "text": "「外乡旅者」，我们都…多多少少听说过您的事迹。",
+      "match_key": "外乡旅者我们都多多少少听说过您的事迹",
+      "next_ids": [
+        "771420423"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420423",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "总之，最近越来越多马尔法这样的人，被「伊兹梅洛」逼迫，来向我们「卢契烬」求助…可是来求助的人络绎不绝…",
+      "text": "总之，最近越来越多马尔法这样的人，被「伊兹梅洛」逼迫，来向我们「卢契烬」求助…可是来求助的人络绎不绝…",
+      "match_key": "总之最近越来越多马尔法这样的人被伊兹梅洛逼迫来向我们卢契烬求助可是来求助的人络绎不绝",
+      "next_ids": [
+        "771420424"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420424",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "我们「卢契烬」虽然心怀正义…",
+      "text": "我们「卢契烬」虽然心怀正义…",
+      "match_key": "我们卢契烬虽然心怀正义",
+      "next_ids": [
+        "771420425"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420425",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "西斯里",
+      "is_black_screen": false,
+      "raw_text": "也没法帮所有人把债还上…",
+      "text": "也没法帮所有人把债还上…",
+      "match_key": "也没法帮所有人把债还上",
+      "next_ids": [
+        "771420426"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420426",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "毕竟大多数时候，正义都不太值钱呢。",
+      "text": "毕竟大多数时候，正义都不太值钱呢。",
+      "match_key": "毕竟大多数时候正义都不太值钱呢",
+      "next_ids": [
+        "771420427"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420427",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "没、没有关系的，他们如果两天后再来，那个时候我和奶奶一定能够有…有还得上他们的钱！",
+      "text": "没、没有关系的，他们如果两天后再来，那个时候我和奶奶一定能够有…有还得上他们的钱！",
+      "match_key": "没没有关系的他们如果两天后再来那个时候我和奶奶一定能够有有还得上他们的钱",
+      "next_ids": [
+        "771420428"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420428",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "这次能还，下次呢？借的摩拉利滚利…你们现在连债务的利息都快还不上了…",
+      "text": "这次能还，下次呢？借的摩拉利滚利…你们现在连债务的利息都快还不上了…",
+      "match_key": "这次能还下次呢借的摩拉利滚利你们现在连债务的利息都快还不上了",
+      "next_ids": [
+        "771420429"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420429",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "马尔法",
+      "is_black_screen": false,
+      "raw_text": "呜…",
+      "text": "呜…",
+      "match_key": "呜",
+      "next_ids": [
+        "771420430"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420430",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哇，那些「伊兹梅洛」的家伙怎么这么坏！",
+      "text": "哇，那些「伊兹梅洛」的家伙怎么这么坏！",
+      "match_key": "哇那些伊兹梅洛的家伙怎么这么坏",
+      "next_ids": [
+        "771420431"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420431",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "至冬的诸多帮派，原本是为了保护市民们而建立的…「伊兹梅洛」此举已经破坏了最初定下的「律」。",
+      "text": "至冬的诸多帮派，原本是为了保护市民们而建立的…「伊兹梅洛」此举已经破坏了最初定下的「律」。",
+      "match_key": "至冬的诸多帮派原本是为了保护市民们而建立的伊兹梅洛此举已经破坏了最初定下的律",
+      "next_ids": [
+        "771420432"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420432",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "他们已经变成了趴在市民们身上吸血的毒虫…",
+      "text": "他们已经变成了趴在市民们身上吸血的毒虫…",
+      "match_key": "他们已经变成了趴在市民们身上吸血的毒虫",
+      "next_ids": [
+        "771420433"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420433",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "只可惜…我们「卢契烬」势力太小，没法和「伊兹梅洛」相抗衡，不然，一定能够阻止他们胡作非为…",
+      "text": "只可惜…我们「卢契烬」势力太小，没法和「伊兹梅洛」相抗衡，不然，一定能够阻止他们胡作非为…",
+      "match_key": "只可惜我们卢契烬势力太小没法和伊兹梅洛相抗衡不然一定能够阻止他们胡作非为",
+      "next_ids": [
+        "771420434"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420434",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#可恶，{NICKNAME}，这群家伙真是坏到没边了！我们帮帮他们吧！",
+      "text": "可恶，{NICKNAME}，这群家伙真是坏到没边了！我们帮帮他们吧！",
+      "match_key": "可恶这群家伙真是坏到没边了我们帮帮他们吧",
+      "next_ids": [
+        "771420434-player"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420435",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "可是，听上去很麻烦吔…",
+      "text": "可是，听上去很麻烦吔…",
+      "match_key": "可是听上去很麻烦吔",
+      "next_ids": [
+        "771420436"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420436",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "如果您能提供帮助的话，我们这边也略微准备了一些薄礼…",
+      "text": "如果您能提供帮助的话，我们这边也略微准备了一些薄礼…",
+      "match_key": "如果您能提供帮助的话我们这边也略微准备了一些薄礼",
+      "next_ids": [
+        "771420437"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420437",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "噢噢…",
+      "text": "噢噢…",
+      "match_key": "噢噢",
+      "next_ids": [
+        "771420438"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420438",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "当然了，薄礼只是一种谦辞，应该还是有…令人满足的重量的吧。",
+      "text": "当然了，薄礼只是一种谦辞，应该还是有…令人满足的重量的吧。",
+      "match_key": "当然了薄礼只是一种谦辞应该还是有令人满足的重量的吧",
+      "next_ids": [
+        "771420439"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420440",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "好啦好啦，看在薄礼的份上…",
+      "text": "好啦好啦，看在薄礼的份上…",
+      "match_key": "好啦好啦看在薄礼的份上",
+      "next_ids": [
+        "771420441"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420441",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "嘿嘿…",
+      "text": "嘿嘿…",
+      "match_key": "嘿嘿",
+      "next_ids": [
+        "771420447"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420442",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "倒也不是不行…",
+      "text": "倒也不是不行…",
+      "match_key": "倒也不是不行",
+      "next_ids": [
+        "771420443"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420443",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…您剑法一流，又有万夫莫当的勇气。如果有您的帮助，阻止「伊兹梅洛」的成功率又多了几分。",
+      "text": "…您剑法一流，又有万夫莫当的勇气。如果有您的帮助，阻止「伊兹梅洛」的成功率又多了几分。",
+      "match_key": "您剑法一流又有万夫莫当的勇气如果有您的帮助阻止伊兹梅洛的成功率又多了几分",
+      "next_ids": [
+        "771420444"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420444",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "放心，我们不会白白让您出手相助的，帮派中也有帮派的规矩，「律」中写了，不可让出手相助者空手而归。",
+      "text": "放心，我们不会白白让您出手相助的，帮派中也有帮派的规矩，「律」中写了，不可让出手相助者空手而归。",
+      "match_key": "放心我们不会白白让您出手相助的帮派中也有帮派的规矩律中写了不可让出手相助者空手而归",
+      "next_ids": [
+        "771420445"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420445",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哦，我们帮忙，还有报酬拿！",
+      "text": "哦，我们帮忙，还有报酬拿！",
+      "match_key": "哦我们帮忙还有报酬拿",
+      "next_ids": [
+        "771420446"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420446",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "正是如此。",
+      "text": "正是如此。",
+      "match_key": "正是如此",
+      "next_ids": [
+        "771420447"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420447",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "好了，现在请您随我来吧。也许，我们的头领会想同您说几句话。",
+      "text": "好了，现在请您随我来吧。也许，我们的头领会想同您说几句话。",
+      "match_key": "好了现在请您随我来吧也许我们的头领会想同您说几句话",
+      "next_ids": [
+        "771420448"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420448",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "头领…",
+      "text": "头领…",
+      "match_key": "头领",
+      "next_ids": [
+        "771420449"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420449",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "是的，兹梅伊先生见到您应该会很高兴。",
+      "text": "是的，兹梅伊先生见到您应该会很高兴。",
+      "match_key": "是的兹梅伊先生见到您应该会很高兴",
+      "next_ids": [
+        "771420450"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420450",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "虽然至冬在许久以前，是妖精统领的国度，帮派中大多数也都是妖精…但自至冬由女皇执掌以后，更青睐的是人类…",
+      "text": "虽然至冬在许久以前，是妖精统领的国度，帮派中大多数也都是妖精…但自至冬由女皇执掌以后，更青睐的是人类…",
+      "match_key": "虽然至冬在许久以前是妖精统领的国度帮派中大多数也都是妖精但自至冬由女皇执掌以后更青睐的是人类",
+      "next_ids": [
+        "771420451"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420451",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "兹梅伊先生，身为人类，与现在掌权的大人们沟通，总是比我们这些妖精便利一些…",
+      "text": "兹梅伊先生，身为人类，与现在掌权的大人们沟通，总是比我们这些妖精便利一些…",
+      "match_key": "兹梅伊先生身为人类与现在掌权的大人们沟通总是比我们这些妖精便利一些",
+      "next_ids": [
+        "771420452"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420452",
+      "step_id": 7714204,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "现在他估计也正为「伊兹梅洛」的事烦恼呢，随我来吧！",
+      "text": "现在他估计也正为「伊兹梅洛」的事烦恼呢，随我来吧！",
+      "match_key": "现在他估计也正为伊兹梅洛的事烦恼呢随我来吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420501",
+      "step_id": 7714205,
+      "step_title": "前往「卢契烬」的据点",
+      "speaker": "索德罕",
+      "is_black_screen": false,
+      "raw_text": "喂，叶欣提，晚上去喝酒吗？",
+      "text": "喂，叶欣提，晚上去喝酒吗？",
+      "match_key": "喂叶欣提晚上去喝酒吗",
+      "next_ids": [
+        "771420502"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420502",
+      "step_id": 7714205,
+      "step_title": "前往「卢契烬」的据点",
+      "speaker": "叶欣提",
+      "is_black_screen": false,
+      "raw_text": "别提了，晚上有工作。可能过了最近应该能好点吧…",
+      "text": "别提了，晚上有工作。可能过了最近应该能好点吧…",
+      "match_key": "别提了晚上有工作可能过了最近应该能好点吧",
+      "next_ids": [
+        "771420503"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420503",
+      "step_id": 7714205,
+      "step_title": "前往「卢契烬」的据点",
+      "speaker": "索德罕",
+      "is_black_screen": false,
+      "raw_text": "你又有什么工作？我们都多久没去格瓦斯尼克了。",
+      "text": "你又有什么工作？我们都多久没去格瓦斯尼克了。",
+      "match_key": "你又有什么工作我们都多久没去格瓦斯尼克了",
+      "next_ids": [
+        "771420504"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420504",
+      "step_id": 7714205,
+      "step_title": "前往「卢契烬」的据点",
+      "speaker": "叶欣提",
+      "is_black_screen": false,
+      "raw_text": "你也不是不知道…最近帮派里…唉…",
+      "text": "你也不是不知道…最近帮派里…唉…",
+      "match_key": "你也不是不知道最近帮派里唉",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420601",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哦！索菲亚，你回来了…马尔法现在情况怎么样。",
+      "text": "哦！索菲亚，你回来了…马尔法现在情况怎么样。",
+      "match_key": "哦索菲亚你回来了马尔法现在情况怎么样",
+      "next_ids": [
+        "771420602"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420602",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#没出事…多亏有这两位的帮助，兹梅伊，这位是{NICKNAME}，这位是派蒙。",
+      "text": "没出事…多亏有这两位的帮助，兹梅伊，这位是{NICKNAME}，这位是派蒙。",
+      "match_key": "没出事多亏有这两位的帮助兹梅伊这位是这位是派蒙",
+      "next_ids": [
+        "771420603"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420603",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "啊，原来两位就是传闻中的…我谨代表马尔法与至冬堡所有受「伊兹梅洛」欺压的市民们向二位致谢。",
+      "text": "啊，原来两位就是传闻中的…我谨代表马尔法与至冬堡所有受「伊兹梅洛」欺压的市民们向二位致谢。",
+      "match_key": "啊原来两位就是传闻中的我谨代表马尔法与至冬堡所有受伊兹梅洛欺压的市民们向二位致谢",
+      "next_ids": [
+        "771420604"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420604",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "嘿嘿，没什么啦！",
+      "text": "嘿嘿，没什么啦！",
+      "match_key": "嘿嘿没什么啦",
+      "next_ids": [
+        "771420605"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420605",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我是兹梅伊·卢契烬，是「卢契烬」的…领路人。",
+      "text": "我是兹梅伊·卢契烬，是「卢契烬」的…领路人。",
+      "match_key": "我是兹梅伊卢契烬是卢契烬的领路人",
+      "next_ids": [
+        "771420606"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420606",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "称呼我兹梅伊就好。",
+      "text": "称呼我兹梅伊就好。",
+      "match_key": "称呼我兹梅伊就好",
+      "next_ids": [
+        "771420607"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420607",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "伊琳娜·尼古拉耶芙娜·沃罗宁娜。",
+      "text": "伊琳娜·尼古拉耶芙娜·沃罗宁娜。",
+      "match_key": "伊琳娜尼古拉耶芙娜沃罗宁娜",
+      "next_ids": [
+        "771420608"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420608",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "你…你好。",
+      "text": "你…你好。",
+      "match_key": "你你好",
+      "next_ids": [
+        "771420609"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420609",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哈哈，伊琳娜的性格如此。她常年执行「律」，使得她看上去有点…冷硬，但我保证，她是个热心肠的人。",
+      "text": "哈哈，伊琳娜的性格如此。她常年执行「律」，使得她看上去有点…冷硬，但我保证，她是个热心肠的人。",
+      "match_key": "哈哈伊琳娜的性格如此她常年执行律使得她看上去有点冷硬但我保证她是个热心肠的人",
+      "next_ids": [
+        "771420610"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420610",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「老阁下」去世后，伊琳娜的工作变得更为繁重，这也是她最近心情有些不好的原因…",
+      "text": "「老阁下」去世后，伊琳娜的工作变得更为繁重，这也是她最近心情有些不好的原因…",
+      "match_key": "老阁下去世后伊琳娜的工作变得更为繁重这也是她最近心情有些不好的原因",
+      "next_ids": [
+        "771420611"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420611",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "尤其，最近因为「伊兹梅洛」…",
+      "text": "尤其，最近因为「伊兹梅洛」…",
+      "match_key": "尤其最近因为伊兹梅洛",
+      "next_ids": [
+        "771420612"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420612",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#啊，对了，正要说到这个呢，{NICKNAME}和派蒙，已经答应我们，要帮我们好好教训「伊兹梅洛」…",
+      "text": "啊，对了，正要说到这个呢，{NICKNAME}和派蒙，已经答应我们，要帮我们好好教训「伊兹梅洛」…",
+      "match_key": "啊对了正要说到这个呢和派蒙已经答应我们要帮我们好好教训伊兹梅洛",
+      "next_ids": [
+        "771420613"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420613",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "噢，那还真是…这真是我最近听到的最好的消息了，真的？二位愿意出手帮忙？",
+      "text": "噢，那还真是…这真是我最近听到的最好的消息了，真的？二位愿意出手帮忙？",
+      "match_key": "噢那还真是这真是我最近听到的最好的消息了真的二位愿意出手帮忙",
+      "next_ids": [
+        "771420613-player"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420614",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我的左手有一腔孤勇。",
+      "text": "我的左手有一腔孤勇。",
+      "match_key": "我的左手有一腔孤勇",
+      "next_ids": [
+        "771420616"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420615",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我的右手有孤勇一腔。",
+      "text": "我的右手有孤勇一腔。",
+      "match_key": "我的右手有孤勇一腔",
+      "next_ids": [
+        "771420616"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420616",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哈哈，还没人跟我说您是这么有趣的一位…不过要解决「伊兹梅洛」的事，光靠手上的孤勇可做不到…",
+      "text": "哈哈，还没人跟我说您是这么有趣的一位…不过要解决「伊兹梅洛」的事，光靠手上的孤勇可做不到…",
+      "match_key": "哈哈还没人跟我说您是这么有趣的一位不过要解决伊兹梅洛的事光靠手上的孤勇可做不到",
+      "next_ids": [
+        "771420617"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420617",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我想想，该从什么地方说起…对了，就从收债说起吧，他们最近在大范围地收债，不管向他们借钱的人还得上还不上。",
+      "text": "我想想，该从什么地方说起…对了，就从收债说起吧，他们最近在大范围地收债，不管向他们借钱的人还得上还不上。",
+      "match_key": "我想想该从什么地方说起对了就从收债说起吧他们最近在大范围地收债不管向他们借钱的人还得上还不上",
+      "next_ids": [
+        "771420618"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420618",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "是的，马尔法就是其中一例…",
+      "text": "是的，马尔法就是其中一例…",
+      "match_key": "是的马尔法就是其中一例",
+      "next_ids": [
+        "771420619"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420619",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这可不是正常帮派会做的事，毕竟要这样讨债，以后可就没人敢向他们借钱了，即使如此，「伊兹梅洛」也要这样干…",
+      "text": "这可不是正常帮派会做的事，毕竟要这样讨债，以后可就没人敢向他们借钱了，即使如此，「伊兹梅洛」也要这样干…",
+      "match_key": "这可不是正常帮派会做的事毕竟要这样讨债以后可就没人敢向他们借钱了即使如此伊兹梅洛也要这样干",
+      "next_ids": [
+        "771420620"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420620",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "呃，是因为他们…很需要摩拉！",
+      "text": "呃，是因为他们…很需要摩拉！",
+      "match_key": "呃是因为他们很需要摩拉",
+      "next_ids": [
+        "771420621"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420621",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "是的，派蒙小姐！真是一语中的，他们需要很多的摩拉，据我们线报得知，他们用这些摩拉来租用列车车厢…",
+      "text": "是的，派蒙小姐！真是一语中的，他们需要很多的摩拉，据我们线报得知，他们用这些摩拉来租用列车车厢…",
+      "match_key": "是的派蒙小姐真是一语中的他们需要很多的摩拉据我们线报得知他们用这些摩拉来租用列车车厢",
+      "next_ids": [
+        "771420622"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420622",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "我懂了，他们是要公费旅游！",
+      "text": "我懂了，他们是要公费旅游！",
+      "match_key": "我懂了他们是要公费旅游",
+      "next_ids": [
+        "771420623"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420623",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "噗…",
+      "text": "噗…",
+      "match_key": "噗",
+      "next_ids": [
+        "771420624"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420624",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哎呀派蒙小姐，租车公费旅游可用不上那么多的摩拉…他们是在，是在利用至冬的铁路系统，悄悄运送着什么东西…",
+      "text": "哎呀派蒙小姐，租车公费旅游可用不上那么多的摩拉…他们是在，是在利用至冬的铁路系统，悄悄运送着什么东西…",
+      "match_key": "哎呀派蒙小姐租车公费旅游可用不上那么多的摩拉他们是在是在利用至冬的铁路系统悄悄运送着什么东西",
+      "next_ids": [
+        "771420625"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420625",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "世上的事差不多都是这样，光明正大做什么事都明码标价所以价码都挺公道，可要偷偷摸摸做什么事，就得花上更多。",
+      "text": "世上的事差不多都是这样，光明正大做什么事都明码标价所以价码都挺公道，可要偷偷摸摸做什么事，就得花上更多。",
+      "match_key": "世上的事差不多都是这样光明正大做什么事都明码标价所以价码都挺公道可要偷偷摸摸做什么事就得花上更多",
+      "next_ids": [
+        "771420626"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420626",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "所以呢，他们在运什么？",
+      "text": "所以呢，他们在运什么？",
+      "match_key": "所以呢他们在运什么",
+      "next_ids": [
+        "771420627"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420627",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "他们在运原材料，很可能是为了制造能够打开「影域」的机关…",
+      "text": "他们在运原材料，很可能是为了制造能够打开「影域」的机关…",
+      "match_key": "他们在运原材料很可能是为了制造能够打开影域的机关",
+      "next_ids": [
+        "771420628"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420628",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "索菲亚！",
+      "text": "索菲亚！",
+      "match_key": "索菲亚",
+      "next_ids": [
+        "771420629"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420629",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…啊。",
+      "text": "…啊。",
+      "match_key": "啊",
+      "next_ids": [
+        "771420630"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420630",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "#…没事的，伊琳娜，这些东西…如果我们诚心想寻求{NICKNAME}的帮助，就该在这个时候说出来。",
+      "text": "…没事的，伊琳娜，这些东西…如果我们诚心想寻求{NICKNAME}的帮助，就该在这个时候说出来。",
+      "match_key": "没事的伊琳娜这些东西如果我们诚心想寻求的帮助就该在这个时候说出来",
+      "next_ids": [
+        "771420631"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420631",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "事情就如…就如索菲亚说的那样。「伊兹梅洛」的「小阁下」似乎在寻求打开影域的办法…",
+      "text": "事情就如…就如索菲亚说的那样。「伊兹梅洛」的「小阁下」似乎在寻求打开影域的办法…",
+      "match_key": "事情就如就如索菲亚说的那样伊兹梅洛的小阁下似乎在寻求打开影域的办法",
+      "next_ids": [
+        "771420632"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420632",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "影域…啊，是我们之前和阿罗夏进去过的那个奇怪地方…",
+      "text": "影域…啊，是我们之前和阿罗夏进去过的那个奇怪地方…",
+      "match_key": "影域啊是我们之前和阿罗夏进去过的那个奇怪地方",
+      "next_ids": [
+        "771420633"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420633",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "看来二位已经进入过影域了，实不相瞒，影域相关的东西是很危险的，不管是影域里的东西，还是影域本身…",
+      "text": "看来二位已经进入过影域了，实不相瞒，影域相关的东西是很危险的，不管是影域里的东西，还是影域本身…",
+      "match_key": "看来二位已经进入过影域了实不相瞒影域相关的东西是很危险的不管是影域里的东西还是影域本身",
+      "next_ids": [
+        "771420634"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420634",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「老阁下」…曾经禁止帮派里的人染指影域相关的事。按「律」，这些东西应该交给冬契军和能源协会负责。",
+      "text": "「老阁下」…曾经禁止帮派里的人染指影域相关的事。按「律」，这些东西应该交给冬契军和能源协会负责。",
+      "match_key": "老阁下曾经禁止帮派里的人染指影域相关的事按律这些东西应该交给冬契军和能源协会负责",
+      "next_ids": [
+        "771420635"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420635",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "而「小阁下」如果真的在做类似的尝试，我们的动作就要更快一些，要在他真的成功之前阻止他。",
+      "text": "而「小阁下」如果真的在做类似的尝试，我们的动作就要更快一些，要在他真的成功之前阻止他。",
+      "match_key": "而小阁下如果真的在做类似的尝试我们的动作就要更快一些要在他真的成功之前阻止他",
+      "next_ids": [
+        "771420636"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420636",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "所以当务之急，就是确认他们运送的东西到底是什么…这件事可能就得有劳二位出马了。",
+      "text": "所以当务之急，就是确认他们运送的东西到底是什么…这件事可能就得有劳二位出马了。",
+      "match_key": "所以当务之急就是确认他们运送的东西到底是什么这件事可能就得有劳二位出马了",
+      "next_ids": [
+        "771420636-player"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420637",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "眼线呢？这不是眼线干的活？",
+      "text": "眼线呢？这不是眼线干的活？",
+      "match_key": "眼线呢这不是眼线干的活",
+      "next_ids": [
+        "771420639"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420638",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "这点小事也需要帮忙吗…",
+      "text": "这点小事也需要帮忙吗…",
+      "match_key": "这点小事也需要帮忙吗",
+      "next_ids": [
+        "771420639"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420639",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…呃，毕竟、毕竟我们「卢契烬」能用的人不多…",
+      "text": "…呃，毕竟、毕竟我们「卢契烬」能用的人不多…",
+      "match_key": "呃毕竟毕竟我们卢契烬能用的人不多",
+      "next_ids": [
+        "771420640"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420640",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "而索菲亚并未成功完成她的任务，反而引起了对方的警觉。",
+      "text": "而索菲亚并未成功完成她的任务，反而引起了对方的警觉。",
+      "match_key": "而索菲亚并未成功完成她的任务反而引起了对方的警觉",
+      "next_ids": [
+        "771420641"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420641",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "唔，是他们看守太严密了。我稍微靠近了一点点，就有三四个膀大腰圆的「伊兹梅洛」围了过来。",
+      "text": "唔，是他们看守太严密了。我稍微靠近了一点点，就有三四个膀大腰圆的「伊兹梅洛」围了过来。",
+      "match_key": "唔是他们看守太严密了我稍微靠近了一点点就有三四个膀大腰圆的伊兹梅洛围了过来",
+      "next_ids": [
+        "771420642"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420642",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "#这件事怪不了索菲亚，我们和「伊兹梅洛」打过太多交道，我们对彼此都太过熟悉…而{NICKNAME}则不一样。",
+      "text": "这件事怪不了索菲亚，我们和「伊兹梅洛」打过太多交道，我们对彼此都太过熟悉…而{NICKNAME}则不一样。",
+      "match_key": "这件事怪不了索菲亚我们和伊兹梅洛打过太多交道我们对彼此都太过熟悉而则不一样",
+      "next_ids": [
+        "771420643"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420643",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "原来如此，我们是生面孔，所以他们不会生疑！",
+      "text": "原来如此，我们是生面孔，所以他们不会生疑！",
+      "match_key": "原来如此我们是生面孔所以他们不会生疑",
+      "next_ids": [
+        "771420644"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420644",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "正是如此。",
+      "text": "正是如此。",
+      "match_key": "正是如此",
+      "next_ids": [
+        "771420645"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420645",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "所以我们要怎么找到他们运送东西的列车呢？",
+      "text": "所以我们要怎么找到他们运送东西的列车呢？",
+      "match_key": "所以我们要怎么找到他们运送东西的列车呢",
+      "next_ids": [
+        "771420646"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420646",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我们接到线报，就在今晚，「伊兹梅洛」会在至冬堡的火车总站将一批货运往目的地…我们需要您登上那辆列车，找到原材料…",
+      "text": "我们接到线报，就在今晚，「伊兹梅洛」会在至冬堡的火车总站将一批货运往目的地…我们需要您登上那辆列车，找到原材料…",
+      "match_key": "我们接到线报就在今晚伊兹梅洛会在至冬堡的火车总站将一批货运往目的地我们需要您登上那辆列车找到原材料",
+      "next_ids": [
+        "771420647"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420647",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "如果您能将那批原材料稍微带回来一点，那就再好不过了。",
+      "text": "如果您能将那批原材料稍微带回来一点，那就再好不过了。",
+      "match_key": "如果您能将那批原材料稍微带回来一点那就再好不过了",
+      "next_ids": [
+        "771420648"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420648",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "原来还得做贼…",
+      "text": "原来还得做贼…",
+      "match_key": "原来还得做贼",
+      "next_ids": [
+        "771420649"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420649",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "义贼！义贼！偷混蛋的东西怎么算偷嘛，有句谚语是这样的：「偷坏人要偷的东西，让坏人无物可偷！」",
+      "text": "义贼！义贼！偷混蛋的东西怎么算偷嘛，有句谚语是这样的：「偷坏人要偷的东西，让坏人无物可偷！」",
+      "match_key": "义贼义贼偷混蛋的东西怎么算偷嘛有句谚语是这样的偷坏人要偷的东西让坏人无物可偷",
+      "next_ids": [
+        "771420650"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420650",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "什么谚语啦，听上去有点怪怪的，感觉东西无论如何都会被偷走？呃…那，看来你们已经知道是哪辆列车了？",
+      "text": "什么谚语啦，听上去有点怪怪的，感觉东西无论如何都会被偷走？呃…那，看来你们已经知道是哪辆列车了？",
+      "match_key": "什么谚语啦听上去有点怪怪的感觉东西无论如何都会被偷走呃那看来你们已经知道是哪辆列车了",
+      "next_ids": [
+        "771420651"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420651",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "不知道…",
+      "text": "不知道…",
+      "match_key": "不知道",
+      "next_ids": [
+        "771420652"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420652",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "…不会还要我们自己找吧？",
+      "text": "…不会还要我们自己找吧？",
+      "match_key": "不会还要我们自己找吧",
+      "next_ids": [
+        "771420653"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420653",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这倒不必，虽然不知道运送的列车是哪一辆，但是我们知道了这次运送工作的负责人，是一名叫洛里的矮小兽怪…",
+      "text": "这倒不必，虽然不知道运送的列车是哪一辆，但是我们知道了这次运送工作的负责人，是一名叫洛里的矮小兽怪…",
+      "match_key": "这倒不必虽然不知道运送的列车是哪一辆但是我们知道了这次运送工作的负责人是一名叫洛里的矮小兽怪",
+      "next_ids": [
+        "771420654"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420654",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "只要能跟踪他，想必就能发现他们用来运输原料的车辆。",
+      "text": "只要能跟踪他，想必就能发现他们用来运输原料的车辆。",
+      "match_key": "只要能跟踪他想必就能发现他们用来运输原料的车辆",
+      "next_ids": [
+        "771420655"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420655",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "不过要小心别被发现，否则的话很可能前功尽弃…此外，索菲亚会负责接应二位的。",
+      "text": "不过要小心别被发现，否则的话很可能前功尽弃…此外，索菲亚会负责接应二位的。",
+      "match_key": "不过要小心别被发现否则的话很可能前功尽弃此外索菲亚会负责接应二位的",
+      "next_ids": [
+        "771420656"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420656",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "虽然，嗯…但她仍然是我们「卢契烬」可靠的成员。",
+      "text": "虽然，嗯…但她仍然是我们「卢契烬」可靠的成员。",
+      "match_key": "虽然嗯但她仍然是我们卢契烬可靠的成员",
+      "next_ids": [
+        "771420657"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420657",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "虽然什么，没有虽然！",
+      "text": "虽然什么，没有虽然！",
+      "match_key": "虽然什么没有虽然",
+      "next_ids": [
+        "771420658"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420658",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "好吧好吧，索菲亚，去做些准备吧。",
+      "text": "好吧好吧，索菲亚，去做些准备吧。",
+      "match_key": "好吧好吧索菲亚去做些准备吧",
+      "next_ids": [
+        "771420659"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420659",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}，派蒙，我再次为二位愿意出手而无比感激。",
+      "text": "{NICKNAME}，派蒙，我再次为二位愿意出手而无比感激。",
+      "match_key": "派蒙我再次为二位愿意出手而无比感激",
+      "next_ids": [
+        "771420660"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420660",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#不就是偷…偷偷取一点原料样品回来嘛，这种事我们已经做过很多次了，对吧，{NICKNAME}，我们已经是熟练犯了！",
+      "text": "不就是偷…偷偷取一点原料样品回来嘛，这种事我们已经做过很多次了，对吧，{NICKNAME}，我们已经是熟练犯了！",
+      "match_key": "不就是偷偷偷取一点原料样品回来嘛这种事我们已经做过很多次了对吧我们已经是熟练犯了",
+      "next_ids": [
+        "771420661"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420661",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "熟练工！",
+      "text": "熟练工！",
+      "match_key": "熟练工",
+      "next_ids": [
+        "771420662"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420662",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哦对，熟练工，熟练工！",
+      "text": "哦对，熟练工，熟练工！",
+      "match_key": "哦对熟练工熟练工",
+      "next_ids": [
+        "771420663"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420663",
+      "step_id": 7714206,
+      "step_title": "与「卢契烬」的头领对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "那我就在这儿…等待你们成功的好消息了。",
+      "text": "那我就在这儿…等待你们成功的好消息了。",
+      "match_key": "那我就在这儿等待你们成功的好消息了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420701",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "喂…今晚的货到了吧。",
+      "text": "喂…今晚的货到了吧。",
+      "match_key": "喂今晚的货到了吧",
+      "next_ids": [
+        "771420702"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420702",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "都已经放在站台上了。",
+      "text": "都已经放在站台上了。",
+      "match_key": "都已经放在站台上了",
+      "next_ids": [
+        "771420703"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420703",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "哼，要是出了什么闪失，到时候，就算我能饶过你们，「小阁下」也饶不了你们！",
+      "text": "哼，要是出了什么闪失，到时候，就算我能饶过你们，「小阁下」也饶不了你们！",
+      "match_key": "哼要是出了什么闪失到时候就算我能饶过你们小阁下也饶不了你们",
+      "next_ids": [
+        "771420704"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420704",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "我亲自盯着的，绝不会，您就把心放回肚子里好了！",
+      "text": "我亲自盯着的，绝不会，您就把心放回肚子里好了！",
+      "match_key": "我亲自盯着的绝不会您就把心放回肚子里好了",
+      "next_ids": [
+        "771420705"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420705",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哦，那个家伙就是洛里！",
+      "text": "哦，那个家伙就是洛里！",
+      "match_key": "哦那个家伙就是洛里",
+      "next_ids": [
+        "771420706"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420706",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "对，他就是这次你们要跟踪的对象…",
+      "text": "对，他就是这次你们要跟踪的对象…",
+      "match_key": "对他就是这次你们要跟踪的对象",
+      "next_ids": [
+        "771420707"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420707",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "跟紧他，才能找到他们运货的车…小心不要被发现了，注意，最好能在火车开动之前取出样本。",
+      "text": "跟紧他，才能找到他们运货的车…小心不要被发现了，注意，最好能在火车开动之前取出样本。",
+      "match_key": "跟紧他才能找到他们运货的车小心不要被发现了注意最好能在火车开动之前取出样本",
+      "next_ids": [
+        "771420708"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420708",
+      "step_id": 7714207,
+      "step_title": "前往执行行动的地点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#祝你们好运，{NICKNAME}，派蒙。",
+      "text": "祝你们好运，{NICKNAME}，派蒙。",
+      "match_key": "祝你们好运派蒙",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420801",
+      "step_id": 7714208,
+      "step_title": "跟踪「洛里」",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "清点好货物了吗？基诺夫。梅斯里森，待会你去后面叫伊绍古换班吧，这几天辛苦了。",
+      "text": "清点好货物了吗？基诺夫。梅斯里森，待会你去后面叫伊绍古换班吧，这几天辛苦了。",
+      "match_key": "清点好货物了吗基诺夫梅斯里森待会你去后面叫伊绍古换班吧这几天辛苦了",
+      "next_ids": [
+        "771420802"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420802",
+      "step_id": 7714208,
+      "step_title": "跟踪「洛里」",
+      "speaker": "基诺夫",
+      "is_black_screen": false,
+      "raw_text": "好的，头儿。",
+      "text": "好的，头儿。",
+      "match_key": "好的头儿",
+      "next_ids": [
+        "771420803"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420803",
+      "step_id": 7714208,
+      "step_title": "跟踪「洛里」",
+      "speaker": "梅斯里森",
+      "is_black_screen": false,
+      "raw_text": "伊绍古，伊绍古人呢…这家伙不知道到哪去了，你们先休息，我去把伊绍古那家伙找回来！",
+      "text": "伊绍古，伊绍古人呢…这家伙不知道到哪去了，你们先休息，我去把伊绍古那家伙找回来！",
+      "match_key": "伊绍古伊绍古人呢这家伙不知道到哪去了你们先休息我去把伊绍古那家伙找回来",
+      "next_ids": [
+        "771420804"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420804",
+      "step_id": 7714208,
+      "step_title": "跟踪「洛里」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#他们好像要换班了？{NICKNAME}，感觉是个潜入的好时机！",
+      "text": "他们好像要换班了？{NICKNAME}，感觉是个潜入的好时机！",
+      "match_key": "他们好像要换班了感觉是个潜入的好时机",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420901",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}，他进站了。",
+      "text": "{NICKNAME}，他进站了。",
+      "match_key": "他进站了",
+      "next_ids": [
+        "771420902"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420902",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "我们要怎么办？",
+      "text": "我们要怎么办？",
+      "match_key": "我们要怎么办",
+      "next_ids": [
+        "771420902-player"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420903",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "混在人群中，跟着他。",
+      "text": "混在人群中，跟着他。",
+      "match_key": "混在人群中跟着他",
+      "next_ids": [
+        "771420904"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420904",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好！",
+      "text": "好！",
+      "match_key": "好",
+      "next_ids": [
+        "771420905"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420905",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "快点，今晚的货绝不能压到明早，「屠夫」真的会杀人的。",
+      "text": "快点，今晚的货绝不能压到明早，「屠夫」真的会杀人的。",
+      "match_key": "快点今晚的货绝不能压到明早屠夫真的会杀人的",
+      "next_ids": [
+        "771420906"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420906",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "洛里",
+      "is_black_screen": false,
+      "raw_text": "发车站台，快点，把货上了，在后面的货车厢…",
+      "text": "发车站台，快点，把货上了，在后面的货车厢…",
+      "match_key": "发车站台快点把货上了在后面的货车厢",
+      "next_ids": [
+        "771420906-player"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420907",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "（尝试跟在目标身后…）",
+      "text": "（尝试跟在目标身后…）",
+      "match_key": "尝试跟在目标身后",
+      "next_ids": [
+        "771420908"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420908",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "车站的人好多，平时有那么多吗…",
+      "text": "车站的人好多，平时有那么多吗…",
+      "match_key": "车站的人好多平时有那么多吗",
+      "next_ids": [
+        "771420909"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420909",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "咦，他…他人到哪里去了？奇怪，刚才他是往左边走还是往右边走了？",
+      "text": "咦，他…他人到哪里去了？奇怪，刚才他是往左边走还是往右边走了？",
+      "match_key": "咦他他人到哪里去了奇怪刚才他是往左边走还是往右边走了",
+      "next_ids": [
+        "771420909-player"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420910",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "去左边看看。",
+      "text": "去左边看看。",
+      "match_key": "去左边看看",
+      "next_ids": [
+        "771420911"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420911",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "惊慌失措的乘客",
+      "is_black_screen": false,
+      "raw_text": "完了！希李奥纳，我们是不是走错方向了！",
+      "text": "完了！希李奥纳，我们是不是走错方向了！",
+      "match_key": "完了希李奥纳我们是不是走错方向了",
+      "next_ids": [
+        "771420912"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420912",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "疲惫的乘客",
+      "is_black_screen": false,
+      "raw_text": "莫佳，这边…好像是错误的方向…",
+      "text": "莫佳，这边…好像是错误的方向…",
+      "match_key": "莫佳这边好像是错误的方向",
+      "next_ids": [
+        "771420913"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420913",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "运输局安全员",
+      "is_black_screen": false,
+      "raw_text": "女士们，先生们，请保持冷静！",
+      "text": "女士们，先生们，请保持冷静！",
+      "match_key": "女士们先生们请保持冷静",
+      "next_ids": [
+        "771420914"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420914",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "唔，人好多，可是…好像没有那只兽怪。",
+      "text": "唔，人好多，可是…好像没有那只兽怪。",
+      "match_key": "唔人好多可是好像没有那只兽怪",
+      "next_ids": [
+        "771420915"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420915",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#完蛋了，{NICKNAME}，我们好像把他跟丢了…",
+      "text": "完蛋了，{NICKNAME}，我们好像把他跟丢了…",
+      "match_key": "完蛋了我们好像把他跟丢了",
+      "next_ids": [
+        "771420916"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420916",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "（呃，似乎选择了错误的方向…）",
+      "text": "（呃，似乎选择了错误的方向…）",
+      "match_key": "呃似乎选择了错误的方向",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420917",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "去右边看看。",
+      "text": "去右边看看。",
+      "match_key": "去右边看看",
+      "next_ids": [
+        "771420918"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420918",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "老爷子还在的时候，可没让我们干过这样的苦活啊，都几天几夜没合眼了，今天回去我可得大睡特睡…",
+      "text": "老爷子还在的时候，可没让我们干过这样的苦活啊，都几天几夜没合眼了，今天回去我可得大睡特睡…",
+      "match_key": "老爷子还在的时候可没让我们干过这样的苦活啊都几天几夜没合眼了今天回去我可得大睡特睡",
+      "next_ids": [
+        "771420919"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420919",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "强壮的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "睡什么，先去喝一杯再说！",
+      "text": "睡什么，先去喝一杯再说！",
+      "match_key": "睡什么先去喝一杯再说",
+      "next_ids": [
+        "771420920"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420920",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "我不行了，下次吧…实在是太困了…",
+      "text": "我不行了，下次吧…实在是太困了…",
+      "match_key": "我不行了下次吧实在是太困了",
+      "next_ids": [
+        "771420921"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420921",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "唉…",
+      "text": "唉…",
+      "match_key": "唉",
+      "next_ids": [
+        "771420922"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771420922",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "唔…这里有好多工人，箱子封住了路…",
+      "text": "唔…这里有好多工人，箱子封住了路…",
+      "match_key": "唔这里有好多工人箱子封住了路",
+      "next_ids": [
+        "771420923"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420923",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "但好像没有那个兽怪的身影…我们跟丢了…",
+      "text": "但好像没有那个兽怪的身影…我们跟丢了…",
+      "match_key": "但好像没有那个兽怪的身影我们跟丢了",
+      "next_ids": [
+        "771420924"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420924",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "（呃，似乎选择了错误的方向…）",
+      "text": "（呃，似乎选择了错误的方向…）",
+      "match_key": "呃似乎选择了错误的方向",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420925",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "…到高处看看。",
+      "text": "…到高处看看。",
+      "match_key": "到高处看看",
+      "next_ids": [
+        "771420926"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420926",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "嗯，我们到能看清整个火车站的地方去吧…到底下感觉很容易跟丢呢…",
+      "text": "嗯，我们到能看清整个火车站的地方去吧…到底下感觉很容易跟丢呢…",
+      "match_key": "嗯我们到能看清整个火车站的地方去吧到底下感觉很容易跟丢呢",
+      "next_ids": [
+        "771420927"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420927",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "嘿嘿，这里果然就能看清楚整个火车站的全貌了…",
+      "text": "嘿嘿，这里果然就能看清楚整个火车站的全貌了…",
+      "match_key": "嘿嘿这里果然就能看清楚整个火车站的全貌了",
+      "next_ids": [
+        "771420928"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420928",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那个兽怪，那个兽怪…啊，在那里！",
+      "text": "那个兽怪，那个兽怪…啊，在那里！",
+      "match_key": "那个兽怪那个兽怪啊在那里",
+      "next_ids": [
+        "771420929"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420929",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#快看，{NICKNAME}，他上了那辆车，看来那就是我们要找的列车！",
+      "text": "快看，{NICKNAME}，他上了那辆车，看来那就是我们要找的列车！",
+      "match_key": "快看他上了那辆车看来那就是我们要找的列车",
+      "next_ids": [
+        "771420930"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420930",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}，这边可以直接跳过去，从这边跳到车上去吧。",
+      "text": "{NICKNAME}，这边可以直接跳过去，从这边跳到车上去吧。",
+      "match_key": "这边可以直接跳过去从这边跳到车上去吧",
+      "next_ids": [
+        "771420937"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420931",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "不急，绕到高处看看吧。",
+      "text": "不急，绕到高处看看吧。",
+      "match_key": "不急绕到高处看看吧",
+      "next_ids": [
+        "771420932"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420932",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "确实，人太多了，直接跟很容易跟丢…唔，火车站有二楼，我们上去看看…",
+      "text": "确实，人太多了，直接跟很容易跟丢…唔，火车站有二楼，我们上去看看…",
+      "match_key": "确实人太多了直接跟很容易跟丢唔火车站有二楼我们上去看看",
+      "next_ids": [
+        "771420933"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420933",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "这里果然就能看清楚整个火车站的全貌…嗯，那个叫洛里的家伙去哪了…",
+      "text": "这里果然就能看清楚整个火车站的全貌…嗯，那个叫洛里的家伙去哪了…",
+      "match_key": "这里果然就能看清楚整个火车站的全貌嗯那个叫洛里的家伙去哪了",
+      "next_ids": [
+        "771420934"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420934",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "啊，看那…他上了那辆车，看来那就是我们要找的列车！",
+      "text": "啊，看那…他上了那辆车，看来那就是我们要找的列车！",
+      "match_key": "啊看那他上了那辆车看来那就是我们要找的列车",
+      "next_ids": [
+        "771420935"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420935",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}，这边可以直接跳过去，从这边跳到那辆车上去吧。",
+      "text": "{NICKNAME}，这边可以直接跳过去，从这边跳到那辆车上去吧。",
+      "match_key": "这边可以直接跳过去从这边跳到那辆车上去吧",
+      "next_ids": [
+        "771420936"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420936",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好！跳到车上了！",
+      "text": "好！跳到车上了！",
+      "match_key": "好跳到车上了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771420937",
+      "step_id": 7714209,
+      "step_title": "追上「洛里」的踪迹",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好！跳到车上了！",
+      "text": "好！跳到车上了！",
+      "match_key": "好跳到车上了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421201",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "终于到了…啊他们搬运的货物就是这个吧…",
+      "text": "终于到了…啊他们搬运的货物就是这个吧…",
+      "match_key": "终于到了啊他们搬运的货物就是这个吧",
+      "next_ids": [
+        "771421202"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421202",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#快！{NICKNAME}，就现在！",
+      "text": "快！{NICKNAME}，就现在！",
+      "match_key": "快就现在",
+      "next_ids": [
+        "771421203"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421203",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "这些箱子里…能取一点样本出来吗？",
+      "text": "这些箱子里…能取一点样本出来吗？",
+      "match_key": "这些箱子里能取一点样本出来吗",
+      "next_ids": [
+        "771421203-player"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421204",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "你的手小，你来！",
+      "text": "你的手小，你来！",
+      "match_key": "你的手小你来",
+      "next_ids": [
+        "771421205"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421205",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "但我的手比较短嘛，快，你来拿，我帮你望风！",
+      "text": "但我的手比较短嘛，快，你来拿，我帮你望风！",
+      "match_key": "但我的手比较短嘛快你来拿我帮你望风",
+      "next_ids": [
+        "771421208"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421206",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我来试试…",
+      "text": "我来试试…",
+      "match_key": "我来试试",
+      "next_ids": [
+        "771421207"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421207",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好，我来帮你望风，你可别被卡住了！",
+      "text": "好，我来帮你望风，你可别被卡住了！",
+      "match_key": "好我来帮你望风你可别被卡住了",
+      "next_ids": [
+        "771421208"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421208",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "尊敬的旅客，您乘坐的列车即将发车…请坐在您的座椅上，小心列车启动时的颠簸…",
+      "text": "尊敬的旅客，您乘坐的列车即将发车…请坐在您的座椅上，小心列车启动时的颠簸…",
+      "match_key": "尊敬的旅客您乘坐的列车即将发车请坐在您的座椅上小心列车启动时的颠簸",
+      "next_ids": [
+        "771421209"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421209",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "快点，快点，列车要开了！",
+      "text": "快点，快点，列车要开了！",
+      "match_key": "快点快点列车要开了",
+      "next_ids": [
+        "771421210"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421210",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "拿到了！",
+      "text": "拿到了！",
+      "match_key": "拿到了",
+      "next_ids": [
+        "771421211"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421211",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "干得好，现在我们只要下车…咦…",
+      "text": "干得好，现在我们只要下车…咦…",
+      "match_key": "干得好现在我们只要下车咦",
+      "next_ids": [
+        "771421212"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421212",
+      "step_id": 7714212,
+      "step_title": "取得「样本」",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "你感到身体的重心稍微摇晃了一下，接着，窗外的景色开始缓慢后移… \\n列车开动了。",
+      "text": "你感到身体的重心稍微摇晃了一下，接着，窗外的景色开始缓慢后移… 列车开动了。",
+      "match_key": "你感到身体的重心稍微摇晃了一下接着窗外的景色开始缓慢后移\\n列车开动了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421301",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "样品到手，这个坏蛋也被打倒了…可是我们现在应该怎么下车…",
+      "text": "样品到手，这个坏蛋也被打倒了…可是我们现在应该怎么下车…",
+      "match_key": "样品到手这个坏蛋也被打倒了可是我们现在应该怎么下车",
+      "next_ids": [
+        "771421302"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421302",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#——{NICKNAME}，派蒙，这里，这里！",
+      "text": "——{NICKNAME}，派蒙，这里，这里！",
+      "match_key": "派蒙这里这里",
+      "next_ids": [
+        "771421303"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421303",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "啊，索菲亚！",
+      "text": "啊，索菲亚！",
+      "match_key": "啊索菲亚",
+      "next_ids": [
+        "771421304"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421304",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那是什么，雪、雪橇？",
+      "text": "那是什么，雪、雪橇？",
+      "match_key": "那是什么雪雪橇",
+      "next_ids": [
+        "771421305"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421305",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "快，跳上来！",
+      "text": "快，跳上来！",
+      "match_key": "快跳上来",
+      "next_ids": [
+        "771421306"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421306",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "欸——",
+      "text": "欸——",
+      "match_key": "欸",
+      "next_ids": [
+        "771421307"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421307",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "伊绍古",
+      "is_black_screen": false,
+      "raw_text": "追！追！小的们，往上爬！别让他们带着东西跑了！",
+      "text": "追！追！小的们，往上爬！别让他们带着东西跑了！",
+      "match_key": "追追小的们往上爬别让他们带着东西跑了",
+      "next_ids": [
+        "771421308"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421308",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "（跳——！）",
+      "text": "（跳——！）",
+      "match_key": "跳",
+      "next_ids": [
+        "771421309"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421309",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "接到了，接到了吗？你们还好吗？",
+      "text": "接到了，接到了吗？你们还好吗？",
+      "match_key": "接到了接到了吗你们还好吗",
+      "next_ids": [
+        "771421310"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421310",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#接到了！{NICKNAME}，你没事吧？",
+      "text": "接到了！{NICKNAME}，你没事吧？",
+      "match_key": "接到了你没事吧",
+      "next_ids": [
+        "771421310-player"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421311",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "没事！",
+      "text": "没事！",
+      "match_key": "没事",
+      "next_ids": [
+        "771421312"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421312",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "那就好，要是你出事了，我可没法向兹梅伊交代！",
+      "text": "那就好，要是你出事了，我可没法向兹梅伊交代！",
+      "match_key": "那就好要是你出事了我可没法向兹梅伊交代",
+      "next_ids": [
+        "771421315"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421313",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我的腿，我的腿没上车！",
+      "text": "我的腿，我的腿没上车！",
+      "match_key": "我的腿我的腿没上车",
+      "next_ids": [
+        "771421314"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421314",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "你的腿不是好好在这吗？又乱说！",
+      "text": "你的腿不是好好在这吗？又乱说！",
+      "match_key": "你的腿不是好好在这吗又乱说",
+      "next_ids": [
+        "771421315"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421315",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "呼…火车开动的时候可吓死我了，还以为索菲亚没法来接应我们了呢…",
+      "text": "呼…火车开动的时候可吓死我了，还以为索菲亚没法来接应我们了呢…",
+      "match_key": "呼火车开动的时候可吓死我了还以为索菲亚没法来接应我们了呢",
+      "next_ids": [
+        "771421316"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421316",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "我看火车开动你们还没下车，就马上赶雪橇跟着啦！",
+      "text": "我看火车开动你们还没下车，就马上赶雪橇跟着啦！",
+      "match_key": "我看火车开动你们还没下车就马上赶雪橇跟着啦",
+      "next_ids": [
+        "771421317"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421317",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "真不愧是索菲亚小姐，连雪橇都准备好了。",
+      "text": "真不愧是索菲亚小姐，连雪橇都准备好了。",
+      "match_key": "真不愧是索菲亚小姐连雪橇都准备好了",
+      "next_ids": [
+        "771421318"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421318",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "嗯…这雪橇是…是我临时向火车站一位好心的先生借来的…",
+      "text": "嗯…这雪橇是…是我临时向火车站一位好心的先生借来的…",
+      "match_key": "嗯这雪橇是是我临时向火车站一位好心的先生借来的",
+      "next_ids": [
+        "771421319"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421319",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#还好有这么一位好心的先生，不然我和{NICKNAME}恐怕都走不了了！",
+      "text": "还好有这么一位好心的先生，不然我和{NICKNAME}恐怕都走不了了！",
+      "match_key": "还好有这么一位好心的先生不然我和恐怕都走不了了",
+      "next_ids": [
+        "771421320"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421320",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "哈哈，到时候可得好好感谢一下这位先生。",
+      "text": "哈哈，到时候可得好好感谢一下这位先生。",
+      "match_key": "哈哈到时候可得好好感谢一下这位先生",
+      "next_ids": [
+        "771421321"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421321",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}，拿到样本了吗？",
+      "text": "{NICKNAME}，拿到样本了吗？",
+      "match_key": "拿到样本了吗",
+      "next_ids": [
+        "771421322"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421322",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "拿到了。",
+      "text": "拿到了。",
+      "match_key": "拿到了",
+      "next_ids": [
+        "771421323"
+      ],
+      "emotion": "neutral",
+      "skip": true
+    },
+    {
+      "id": "771421323",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "好，兹梅伊在等了，我们走吧！",
+      "text": "好，兹梅伊在等了，我们走吧！",
+      "match_key": "好兹梅伊在等了我们走吧",
+      "next_ids": [
+        "771421324"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421324",
+      "step_id": 7714213,
+      "step_title": "与索菲亚对话",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "你们和索菲亚一起乘坐了「借来的」雪橇，回到了至冬堡…",
+      "text": "你们和索菲亚一起乘坐了「借来的」雪橇，回到了至冬堡…",
+      "match_key": "你们和索菲亚一起乘坐了借来的雪橇回到了至冬堡",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    },
+    {
+      "id": "771421001",
+      "step_id": 7714210,
+      "step_title": "",
+      "speaker": "「伊兹梅洛」守卫",
+      "is_black_screen": false,
+      "raw_text": "前方闲人免进，回去吧。",
+      "text": "前方闲人免进，回去吧。",
+      "match_key": "前方闲人免进回去吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false
+    }
+  ]
+}

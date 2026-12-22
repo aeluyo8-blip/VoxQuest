@@ -1,0 +1,26 @@
+# Build & .NET outputs
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pdb
+
+# Python virtualenvs & caches
+.venv*/
+__pycache__/
+*.pyc
+workspace/hf_cache/
+workspace/ms_cache/
+
+# Heavy generated audio, release packages & temporary UI audit screenshots
+workspace/build_*/
+workspace/audition/
+workspace/releases/*.zip
+workspace/releases/*.vpack
+workspace/releases/VoxQuest-*/
+workspace/ui_audit/*.png
+workspace/ui_audit/*_diag.txt
+workspace/logs/
+*.wav
+*.ogg
+*.opus

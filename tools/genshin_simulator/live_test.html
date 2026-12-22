@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VoxQuest 实时识别测试页 — 16:9 对话模拟器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0d1117;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    color: #fff;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: 100vw; height: 100vh;
+    background: radial-gradient(ellipse at 50% 35%, #2b3a4a 0%, #161e29 55%, #0c1017 100%);
+    overflow: hidden;
+  }
+  .stage.snow {
+    background: linear-gradient(180deg, #b8c9d9 0%, #8ea4ba 50%, #4b5d70 100%);
+  }
+  .stage.cloud-blur .hud-layer {
+    filter: blur(0.45px) saturate(0.75);
+  }
+
+  /* 顶部测试控制台（避开底部 75%-100% 识别区） */
+  .toolbar {
+    position: absolute; top: 12px; left: 14px; right: 14px; z-index: 20;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    background: rgba(15, 20, 28, 0.82);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 8px 12px;
+    backdrop-filter: blur(8px);
+    font-size: 12.5px;
+  }
+  .toolbar button {
+    background: rgba(255,255,255,0.10);
+    color: #f1f5f9;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.15s;
+  }
+  .toolbar button:hover { background: rgba(255,255,255,0.20); }
+  .toolbar button.primary {
+    background: #208090; border-color: #2da0b2; font-weight: 600;
+  }
+  .toolbar button.active {
+    background: #1d7a46; border-color: #34d399;
+  }
+  .toolbar .status {
+    margin-left: auto;
+    color: #93c5fd;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+  }
+
+  /* 底部渐变遮罩，还原原神对话暗底 */
+  .hud-layer {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .bottom-gradient {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.68) 45%, rgba(0,0,0,0.88) 100%);
+  }
+
+  /* 角色名 ROI: top 77%, height 4.5% */
+  .speaker-box {
+    position: absolute;
+    left: 20%; width: 60%; top: 76.2%; height: 5%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(18px, 2.3vh, 28px);
+    font-weight: 700;
+    color: #ffc300;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,1);
+    letter-spacing: 0.5px;
+  }
+
+  /* 对话字幕 ROI: top 82%, height 13% */
+  .dialogue-box {
+    position: absolute;
+    left: 16%; width: 68%; top: 82.4%; height: 12.5%;
+    display: flex; align-items: flex-start; justify-content: center;
+    text-align: center;
+    font-size: clamp(20px, 2.75vh, 33px);
+    font-weight: 500;
+    line-height: 1.42;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.98), 0 0 2px rgba(0,0,0,1);
+    padding: 0 12px;
+  }
+
+  /* 底部琥珀小箭头: left 49.2%, top 96.2% */
+  .amber-arrow {
+    position: absolute;
+    left: 50%; top: 96.6%;
+    transform: translate(-50%, -50%);
+    width: 0; height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 12px solid #ffb703;
+    filter: drop-shadow(0 0 3px rgba(255,183,3,0.7));
+  }
+  .amber-arrow.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="toolbar">
+    <button onclick="jump(0)">#1 开篇</button>
+    <button class="primary" onclick="jump(111)">#112 兹梅伊（哦！索菲亚…）</button>
+    <button onclick="jump(259)">#260 中段</button>
+    <button onclick="jump(449)">#450 后段</button>
+    <button onclick="nextLine()">下一句 (→)</button>
+    <button id="btnAuto" onclick="toggleAuto()">▶ 自动多场景巡检</button>
+    <button id="btnArrow" onclick="toggleArrow()">隐藏箭头（测无门控）</button>
+    <button id="btnCloud" onclick="toggleCloud()">云游戏画质压缩</button>
+    <button id="btnSnow" onclick="toggleSnow()">亮雪地背景</button>
+    <span class="status" id="status">加载脚本中…</span>
+  </div>
+
+  <div class="hud-layer" id="hud">
+    <div class="bottom-gradient"></div>
+    <div class="speaker-box" id="speaker"></div>
+    <div class="dialogue-box" id="dialogue"></div>
+    <div class="amber-arrow" id="arrow"></div>
+  </div>
+</div>
+
+<script>
+let lines = [];
+let idx = 111;
+let autoTimer = null;
+let autoPlan = [111, 112, 113, 259, 449, 0];
+let autoStep = 0;
+
+function render() {
+  if (!lines.length) return;
+  const line = lines[idx];
+  document.getElementById('speaker').textContent = line.speaker || '';
+  document.getElementById('dialogue').textContent = (line.text || '').replace(/\{NICKNAME\}/g, '旅行者');
+  const skipTag = line.skip ? ' [跳过角色]' : '';
+  document.getElementById('status').textContent = `#${idx + 1}/${lines.length} | ID:${line.id} | ${line.speaker}${skipTag}`;
+}
+
+function jump(i) {
+  if (!lines.length) return;
+  idx = Math.max(0, Math.min(lines.length - 1, i));
+  render();
+}
+
+function nextLine() {
+  if (!lines.length) return;
+  idx = (idx + 1) % lines.length;
+  render();
+}
+
+function toggleArrow() {
+  const el = document.getElementById('arrow');
+  el.classList.toggle('hidden');
+  document.getElementById('btnArrow').classList.toggle('active', el.classList.contains('hidden'));
+}
+
+function toggleCloud() {
+  const el = document.getElementById('stage');
+  el.classList.toggle('cloud-blur');
+  document.getElementById('btnCloud').classList.toggle('active', el.classList.contains('cloud-blur'));
+}
+
+function toggleSnow() {
+  const el = document.getElementById('stage');
+  el.classList.toggle('snow');
+  document.getElementById('btnSnow').classList.toggle('active', el.classList.contains('snow'));
+}
+
+function toggleAuto() {
+  const btn = document.getElementById('btnAuto');
+  if (autoTimer) {
+    clearInterval(autoTimer);
+    autoTimer = null;
+    btn.classList.remove('active');
+    btn.textContent = '▶ 自动多场景巡检';
+    return;
+  }
+  autoStep = 0;
+  jump(autoPlan[autoStep]);
+  btn.classList.add('active');
+  btn.textContent = '⏹ 停止巡检';
+  autoTimer = setInterval(() => {
+    autoStep = (autoStep + 1) % autoPlan.length;
+    jump(autoPlan[autoStep]);
+  }, 3500);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextLine(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); jump(idx - 1); }
+});
+
+fetch('/workspace/chapter_10283_full_script.json')
+  .then(r => r.json())
+  .then(data => {
+    lines = data.lines || [];
+    const params = new URLSearchParams(location.search);
+    const startIdx = parseInt(params.get('idx') || '111', 10);
+    jump(isNaN(startIdx) ? 111 : startIdx);
+    if (params.get('noarrow') === '1') toggleArrow();
+    if (params.get('cloud') === '1') toggleCloud();
+    if (params.get('auto') === '1') toggleAuto();
+  })
+  .catch(err => {
+    document.getElementById('status').textContent = '加载失败: ' + err;
+  });
+</script>
+</body>
+</html>

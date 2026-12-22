@@ -1,0 +1,7112 @@
+{
+  "schema_version": "1.0",
+  "game_id": "hoyoverse.genshin_impact",
+  "chapter_id": 10283,
+  "quest_id": 77143,
+  "title": "无仁义的争执",
+  "description": "回到「卢契烬」的据点，与兹梅伊对话了解现在的情况…",
+  "language": "zh-CN",
+  "stats": {
+    "total_lines": 413,
+    "npc_voiced_lines": 310,
+    "skipped_lines": 103,
+    "total_chars_to_synth": 6912
+  },
+  "speakers": {
+    "兹梅伊": {
+      "line_count": 150,
+      "skip": false,
+      "voice_design_prompt": "沉稳宽厚的中年男性声音，音色温和磁性，语速从容不迫，透着帮派领路人的气度与涵养，偶尔带有爽朗的笑意。",
+      "seed_text": "各位远道而来辛苦了，我谨代表至冬堡受苦的市民们向二位致谢，请坐下来慢慢聊吧。"
+    },
+    "派蒙": {
+      "line_count": 133,
+      "skip": true,
+      "voice_design_prompt": "",
+      "seed_text": ""
+    },
+    "索菲亚": {
+      "line_count": 97,
+      "skip": false,
+      "voice_design_prompt": "清亮爽朗的年轻女性声音，带着几分侠气与微小的骄傲，语速轻快干脆，吐字清晰有力，富有正义感与活力。",
+      "seed_text": "你好，我是索菲亚，是践行正义的卢契烬帮的成员。别担心，这片街区的麻烦就交给我们来解决吧！"
+    },
+    "葛列娃": {
+      "line_count": 48,
+      "skip": false,
+      "voice_design_prompt": "二十多岁青年女性，声线清亮灵动又带着一丝久困后的沙哑与倦意，语调松弛机敏、爱开玩笑，关键时刻却沉静凌厉、毫不手软，极具至冬地下女探子的洒脱与锋芒。",
+      "seed_text": "多谢啊，这几天可累坏我了。回去一定要让兹梅伊给我涨点工资。"
+    },
+    "瓦西里": {
+      "line_count": 41,
+      "skip": false,
+      "voice_design_prompt": "三十多岁至冬帮派头目，声线低沉阴鸷、带冷冽压迫感，平时慢条斯理地冷笑嘲讽，一旦触及养父与上层权贵便情绪失控、充满偏执与压抑多年的怨恨。",
+      "seed_text": "呵呵，还来得及。老头子最爱说这种话了，可世上哪有那么多来得及的事情。"
+    },
+    "旅人": {
+      "line_count": 68,
+      "skip": true,
+      "voice_design_prompt": "",
+      "seed_text": ""
+    },
+    "伊琳娜": {
+      "line_count": 28,
+      "skip": false,
+      "voice_design_prompt": "清冷干练的成年女性声音，冷静克制、严肃认真，语速平稳，吐字利落，带着公事公办的冷硬气场。",
+      "seed_text": "按帮派的律法行事，容不得半点马虎。任务没有完成，反而引起了对方警觉，这是事实。"
+    },
+    "「屠夫」": {
+      "line_count": 10,
+      "skip": false,
+      "voice_design_prompt": "四十多岁凶残冷酷的帮派拷问官，嗓音粗粝低哑、阴森缓慢，说话居高临下且充满令人毛骨悚然的威慑力与不耐烦。",
+      "seed_text": "我知道你没疯，我的耐心也没有那么多，赶紧把该说的都跟我说了，我会让你不再那么痛苦。"
+    },
+    "「伊兹梅洛」看守": {
+      "line_count": 9,
+      "skip": false,
+      "voice_design_prompt": "二三十岁底层帮派男守卫，嗓音略显粗犷直白，平时带点漫不经心的戒备，发现异常时会迅速变得紧张警觉并高声示警。",
+      "seed_text": "喂！口令是什么？奇怪，口令虽然没有问题，但是没有预约通知。"
+    },
+    "？？？": {
+      "line_count": 7,
+      "skip": false,
+      "voice_design_prompt": "沉稳低沉、富有电影故事感的成年男性旁白声线，吐字清晰克制，语速略缓，适合至冬暗黑街头剧的黑屏转场与氛围叙述。",
+      "seed_text": "你和派蒙躲进箱子后不久，就听见门外传来了沉重的脚步声。"
+    },
+    "消瘦的兽怪工人": {
+      "line_count": 7,
+      "skip": false,
+      "voice_design_prompt": "沙哑疲惫的底层男工声音，有气无力、略显干瘦沧桑，语速偏慢，带着熬夜后的困倦、牢骚与讨好。",
+      "seed_text": "都已经放在站台上了，我亲自盯着的，绝不会出岔子，几天几夜没合眼，今天回去我可得大睡一觉。"
+    },
+    "强壮的兽怪工人": {
+      "line_count": 2,
+      "skip": false,
+      "voice_design_prompt": "浑厚粗犷、中气十足的大嗓门壮汉男声，豪爽直率。",
+      "seed_text": "睡什么睡，忙活了一整天，走，先去灌上一大杯烈酒暖暖身子再说！"
+    }
+  },
+  "lines": [
+    {
+      "id": "771430101",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "回到「卢契烬」据点后… \\n你将得到的货物样本，交给了兹梅伊…",
+      "text": "回到「卢契烬」据点后… 你将得到的货物样本，交给了兹梅伊…",
+      "match_key": "回到卢契烬据点后\\n你将得到的货物样本交给了兹梅伊",
+      "next_ids": [
+        "771430102"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "回到「卢契烬」据点后… 你将得到的货物样本，交给了兹梅伊…",
+      "acting_prompt": "低沉平稳、富有电影质感的黑屏旁白语调，语速略慢"
+    },
+    {
+      "id": "771430102",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "怎么样…",
+      "text": "怎么样…",
+      "match_key": "怎么样",
+      "next_ids": [
+        "771430103"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "怎么样…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430103",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "到底是不是…",
+      "text": "到底是不是…",
+      "match_key": "到底是不是",
+      "next_ids": [
+        "771430104"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "到底是不是…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430105",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "通常这个时候会有一个坏消息和一个好消息，但情况比想象中更糟，现在只有坏消息和更坏的消息了…",
+      "text": "通常这个时候会有一个坏消息和一个好消息，但情况比想象中更糟，现在只有坏消息和更坏的消息了…",
+      "match_key": "通常这个时候会有一个坏消息和一个好消息但情况比想象中更糟现在只有坏消息和更坏的消息了",
+      "next_ids": [
+        "771430106"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "通常这个时候会有一个坏消息和一个好消息，但情况比想象中更糟，现在只有坏消息和更坏的消息了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430106",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "「小阁下」真的…",
+      "text": "「小阁下」真的…",
+      "match_key": "小阁下真的",
+      "next_ids": [
+        "771430107"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「小阁下」真的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430107",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "是的，坏消息，他真的在想办法打开影域。",
+      "text": "是的，坏消息，他真的在想办法打开影域。",
+      "match_key": "是的坏消息他真的在想办法打开影域",
+      "next_ids": [
+        "771430108"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是的，坏消息，他真的在想办法打开影域。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430108",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "更坏的消息？",
+      "text": "更坏的消息？",
+      "match_key": "更坏的消息",
+      "next_ids": [
+        "771430109"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "更坏的消息？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430109",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "他快要成功了，至少离成功很近…",
+      "text": "他快要成功了，至少离成功很近…",
+      "match_key": "他快要成功了至少离成功很近",
+      "next_ids": [
+        "771430109-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "他快要成功了，至少离成功很近…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430110",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "你能看出这么多？",
+      "text": "你能看出这么多？",
+      "match_key": "你能看出这么多",
+      "next_ids": [
+        "771430112"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "你能看出这么多？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430111",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "你对影域也很熟悉？",
+      "text": "你对影域也很熟悉？",
+      "match_key": "你对影域也很熟悉",
+      "next_ids": [
+        "771430112"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "你对影域也很熟悉？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430112",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "在我还是个孩子的时候，甚至曾…进入过影域。只不过，那对我来说不是什么好的回忆…",
+      "text": "在我还是个孩子的时候，甚至曾…进入过影域。只不过，那对我来说不是什么好的回忆…",
+      "match_key": "在我还是个孩子的时候甚至曾进入过影域只不过那对我来说不是什么好的回忆",
+      "next_ids": [
+        "771430113"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "在我还是个孩子的时候，甚至曾…进入过影域。只不过，那对我来说不是什么好的回忆…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430113",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "那之后我就再也不想碰和影域有关的东西了。",
+      "text": "那之后我就再也不想碰和影域有关的东西了。",
+      "match_key": "那之后我就再也不想碰和影域有关的东西了",
+      "next_ids": [
+        "771430114"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那之后我就再也不想碰和影域有关的东西了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430114",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…他在提纯克什尼克晶矿，这样就能够得到纯度很高的能源作为「钥匙」，借此驱动开启影域的机关。",
+      "text": "…他在提纯克什尼克晶矿，这样就能够得到纯度很高的能源作为「钥匙」，借此驱动开启影域的机关。",
+      "match_key": "他在提纯克什尼克晶矿这样就能够得到纯度很高的能源作为钥匙借此驱动开启影域的机关",
+      "next_ids": [
+        "771430115"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…他在提纯克什尼克晶矿，这样就能够得到纯度很高的能源作为「钥匙」，借此驱动开启影域的机关。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430115",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "哇，不妙，这不就是说明他至少已经把机关造好了…",
+      "text": "哇，不妙，这不就是说明他至少已经把机关造好了…",
+      "match_key": "哇不妙这不就是说明他至少已经把机关造好了",
+      "next_ids": [
+        "771430116"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哇，不妙，这不就是说明他至少已经把机关造好了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430116",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "看来是这样…",
+      "text": "看来是这样…",
+      "match_key": "看来是这样",
+      "next_ids": [
+        "771430117"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "看来是这样…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430117",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "等等，你们这些帮派成员，从哪知道的这些和影域有关的事…",
+      "text": "等等，你们这些帮派成员，从哪知道的这些和影域有关的事…",
+      "match_key": "等等你们这些帮派成员从哪知道的这些和影域有关的事",
+      "next_ids": [
+        "771430118"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "等等，你们这些帮派成员，从哪知道的这些和影域有关的事…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430118",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "帮派真是手眼通天啊！",
+      "text": "帮派真是手眼通天啊！",
+      "match_key": "帮派真是手眼通天啊",
+      "next_ids": [
+        "771430119"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "帮派真是手眼通天啊！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430119",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "没那么了不起，只不过「老阁下」在能源协会那里…也有门路。",
+      "text": "没那么了不起，只不过「老阁下」在能源协会那里…也有门路。",
+      "match_key": "没那么了不起只不过老阁下在能源协会那里也有门路",
+      "next_ids": [
+        "771430120"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "没那么了不起，只不过「老阁下」在能源协会那里…也有门路。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430120",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "帮派里的人也曾经为能源协会的老爷们做过些杂活，只要有心…只要别有用心，搞到这些情报不是难事。",
+      "text": "帮派里的人也曾经为能源协会的老爷们做过些杂活，只要有心…只要别有用心，搞到这些情报不是难事。",
+      "match_key": "帮派里的人也曾经为能源协会的老爷们做过些杂活只要有心只要别有用心搞到这些情报不是难事",
+      "next_ids": [
+        "771430121"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "帮派里的人也曾经为能源协会的老爷们做过些杂活，只要有心…只要别有用心，搞到这些情报不是难事。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430121",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "他的目的呢？",
+      "text": "他的目的呢？",
+      "match_key": "他的目的呢",
+      "next_ids": [
+        "771430122"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "他的目的呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430122",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "是啊…他掌握打开影域的办法是为了什么？",
+      "text": "是啊…他掌握打开影域的办法是为了什么？",
+      "match_key": "是啊他掌握打开影域的办法是为了什么",
+      "next_ids": [
+        "771430123"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "是啊…他掌握打开影域的办法是为了什么？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430123",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…为了飘散在影域里的那些遗迹？为了在至冬宫前张开影域来场人造灾难？没人知道。",
+      "text": "…为了飘散在影域里的那些遗迹？为了在至冬宫前张开影域来场人造灾难？没人知道。",
+      "match_key": "为了飘散在影域里的那些遗迹为了在至冬宫前张开影域来场人造灾难没人知道",
+      "next_ids": [
+        "771430124"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…为了飘散在影域里的那些遗迹？为了在至冬宫前张开影域来场人造灾难？没人知道。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430124",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "影域很危险，无论他想做什么，我能笃定那不会是好事…不过比起目的，更关键的是——",
+      "text": "影域很危险，无论他想做什么，我能笃定那不会是好事…不过比起目的，更关键的是——",
+      "match_key": "影域很危险无论他想做什么我能笃定那不会是好事不过比起目的更关键的是",
+      "next_ids": [
+        "771430125"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "影域很危险，无论他想做什么，我能笃定那不会是好事…不过比起目的，更关键的是——",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430125",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "开启影域的机关到底在哪里。",
+      "text": "开启影域的机关到底在哪里。",
+      "match_key": "开启影域的机关到底在哪里",
+      "next_ids": [
+        "771430126"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "开启影域的机关到底在哪里。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430126",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "对哦，不管他想要做什么，只要能把机关拆了，他就干不了坏事了。",
+      "text": "对哦，不管他想要做什么，只要能把机关拆了，他就干不了坏事了。",
+      "match_key": "对哦不管他想要做什么只要能把机关拆了他就干不了坏事了",
+      "next_ids": [
+        "771430127"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "对哦，不管他想要做什么，只要能把机关拆了，他就干不了坏事了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430127",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "是的，好在让你们去拿样本之前，我们就有伙伴潜入了「伊兹梅洛」的一处核心据点，也许她能知道些什么。",
+      "text": "是的，好在让你们去拿样本之前，我们就有伙伴潜入了「伊兹梅洛」的一处核心据点，也许她能知道些什么。",
+      "match_key": "是的好在让你们去拿样本之前我们就有伙伴潜入了伊兹梅洛的一处核心据点也许她能知道些什么",
+      "next_ids": [
+        "771430128"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是的，好在让你们去拿样本之前，我们就有伙伴潜入了「伊兹梅洛」的一处核心据点，也许她能知道些什么。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430128",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "对，葛列娃，她…她可聪明了，「伊兹梅洛」用列车运送物资的事，还有洛里要运货的事，都是她想办法告诉我们的。",
+      "text": "对，葛列娃，她…她可聪明了，「伊兹梅洛」用列车运送物资的事，还有洛里要运货的事，都是她想办法告诉我们的。",
+      "match_key": "对葛列娃她她可聪明了伊兹梅洛用列车运送物资的事还有洛里要运货的事都是她想办法告诉我们的",
+      "next_ids": [
+        "771430129"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "对，葛列娃，她…她可聪明了，「伊兹梅洛」用列车运送物资的事，还有洛里要运货的事，都是她想办法告诉我们的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430129",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "确实比某只兔子要靠谱许多。",
+      "text": "确实比某只兔子要靠谱许多。",
+      "match_key": "确实比某只兔子要靠谱许多",
+      "next_ids": [
+        "771430130"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "确实比某只兔子要靠谱许多。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430130",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…唔，我、我只是有些容易意气用事嘛。",
+      "text": "…唔，我、我只是有些容易意气用事嘛。",
+      "match_key": "唔我我只是有些容易意气用事嘛",
+      "next_ids": [
+        "771430131"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…唔，我、我只是有些容易意气用事嘛。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430131",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "不过，关于葛列娃…",
+      "text": "不过，关于葛列娃…",
+      "match_key": "不过关于葛列娃",
+      "next_ids": [
+        "771430132"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不过，关于葛列娃…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430132",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "怎么了？",
+      "text": "怎么了？",
+      "match_key": "怎么了",
+      "next_ids": [
+        "771430133"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "怎么了？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430133",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "任务已结束…但没有回来。",
+      "text": "任务已结束…但没有回来。",
+      "match_key": "任务已结束但没有回来",
+      "next_ids": [
+        "771430134"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "任务已结束…但没有回来。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430134",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "我们的人在找，可是没有消息。",
+      "text": "我们的人在找，可是没有消息。",
+      "match_key": "我们的人在找可是没有消息",
+      "next_ids": [
+        "771430135"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我们的人在找，可是没有消息。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430135",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "什么！葛列娃…这不应该啊！",
+      "text": "什么！葛列娃…这不应该啊！",
+      "match_key": "什么葛列娃这不应该啊",
+      "next_ids": [
+        "771430136"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "什么！葛列娃…这不应该啊！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430136",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "葛列娃，她从不迟到，也不曾失约…",
+      "text": "葛列娃，她从不迟到，也不曾失约…",
+      "match_key": "葛列娃她从不迟到也不曾失约",
+      "next_ids": [
+        "771430137"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "葛列娃，她从不迟到，也不曾失约…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430137",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "出事了？",
+      "text": "出事了？",
+      "match_key": "出事了",
+      "next_ids": [
+        "771430138"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "出事了？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430139",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+      "text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+      "match_key": "很有可能这就很糟糕了她潜入的是小阁下二把手的据点",
+      "next_ids": [
+        "771430140"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430140",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "如果被发现了，那位外号是「屠夫」的二把手不会放过她。",
+      "text": "如果被发现了，那位外号是「屠夫」的二把手不会放过她。",
+      "match_key": "如果被发现了那位外号是屠夫的二把手不会放过她",
+      "next_ids": [
+        "771430141"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "如果被发现了，那位外号是「屠夫」的二把手不会放过她。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430141",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "有没有可能暴露？",
+      "text": "有没有可能暴露？",
+      "match_key": "有没有可能暴露",
+      "next_ids": [
+        "771430142"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "有没有可能暴露？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430142",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "不会，葛列娃平时都在进行隐秘工作…不像我们，「伊兹梅洛」的人认不出她来。",
+      "text": "不会，葛列娃平时都在进行隐秘工作…不像我们，「伊兹梅洛」的人认不出她来。",
+      "match_key": "不会葛列娃平时都在进行隐秘工作不像我们伊兹梅洛的人认不出她来",
+      "next_ids": [
+        "771430143"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不会，葛列娃平时都在进行隐秘工作…不像我们，「伊兹梅洛」的人认不出她来。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430143",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "那，会不会已经…？",
+      "text": "那，会不会已经…？",
+      "match_key": "那会不会已经",
+      "next_ids": [
+        "771430144"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那，会不会已经…？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430144",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "不会的，怎、怎么可能？葛列娃…",
+      "text": "不会的，怎、怎么可能？葛列娃…",
+      "match_key": "不会的怎怎么可能葛列娃",
+      "next_ids": [
+        "771430145"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不会的，怎、怎么可能？葛列娃…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430145",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我相信「屠夫」不会直接这么做…按照他的性格，他会尝试从葛列娃小姐口里撬出更多情报。",
+      "text": "我相信「屠夫」不会直接这么做…按照他的性格，他会尝试从葛列娃小姐口里撬出更多情报。",
+      "match_key": "我相信屠夫不会直接这么做按照他的性格他会尝试从葛列娃小姐口里撬出更多情报",
+      "next_ids": [
+        "771430146"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我相信「屠夫」不会直接这么做…按照他的性格，他会尝试从葛列娃小姐口里撬出更多情报。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430146",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "倘若我是「屠夫」，我也会如此行事的…",
+      "text": "倘若我是「屠夫」，我也会如此行事的…",
+      "match_key": "倘若我是屠夫我也会如此行事的",
+      "next_ids": [
+        "771430147"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "倘若我是「屠夫」，我也会如此行事的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430147",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "是、是这样吗…",
+      "text": "是、是这样吗…",
+      "match_key": "是是这样吗",
+      "next_ids": [
+        "771430148"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是、是这样吗…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430148",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我相信葛列娃小姐不会说出任何东西，但如此一来，就得立刻施以援手…在「屠夫」完全对她失去耐心之前。",
+      "text": "我相信葛列娃小姐不会说出任何东西，但如此一来，就得立刻施以援手…在「屠夫」完全对她失去耐心之前。",
+      "match_key": "我相信葛列娃小姐不会说出任何东西但如此一来就得立刻施以援手在屠夫完全对她失去耐心之前",
+      "next_ids": [
+        "771430149"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我相信葛列娃小姐不会说出任何东西，但如此一来，就得立刻施以援手…在「屠夫」完全对她失去耐心之前。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430149",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "可是…",
+      "text": "可是…",
+      "match_key": "可是",
+      "next_ids": [
+        "771430150"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可是…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430150",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "没什么可是的，我去救葛列娃！",
+      "text": "没什么可是的，我去救葛列娃！",
+      "match_key": "没什么可是的我去救葛列娃",
+      "next_ids": [
+        "771430151"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "没什么可是的，我去救葛列娃！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430151",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "去送死？",
+      "text": "去送死？",
+      "match_key": "去送死",
+      "next_ids": [
+        "771430152"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "去送死？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430152",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "呜…那也比，什么都不做要强吧。",
+      "text": "呜…那也比，什么都不做要强吧。",
+      "match_key": "呜那也比什么都不做要强吧",
+      "next_ids": [
+        "771430153"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呜…那也比，什么都不做要强吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430153",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "有的时候这种想法反而会让人身陷险境。唉…",
+      "text": "有的时候这种想法反而会让人身陷险境。唉…",
+      "match_key": "有的时候这种想法反而会让人身陷险境唉",
+      "next_ids": [
+        "771430154"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "有的时候这种想法反而会让人身陷险境。唉…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430154",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}、派蒙，虽然很不好意思，但是…能拜托你们，帮忙救出葛列娃吗？",
+      "text": "{NICKNAME}、派蒙，虽然很不好意思，但是…能拜托你们，帮忙救出葛列娃吗？",
+      "match_key": "派蒙虽然很不好意思但是能拜托你们帮忙救出葛列娃吗",
+      "next_ids": [
+        "771430155"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "旅行者、派蒙，虽然很不好意思，但是…能拜托你们，帮忙救出葛列娃吗？",
+      "acting_prompt": "语气低落恳切，声音微颤、带着焦急或哽咽感"
+    },
+    {
+      "id": "771430155",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#唔，听上去那个葛列娃真的很危险…{NICKNAME}…",
+      "text": "唔，听上去那个葛列娃真的很危险…{NICKNAME}…",
+      "match_key": "唔听上去那个葛列娃真的很危险",
+      "next_ids": [
+        "771430155-player"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "唔，听上去那个葛列娃真的很危险…旅行者…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430156",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "哎呀，要是薄礼再厚一点的话…",
+      "text": "哎呀，要是薄礼再厚一点的话…",
+      "match_key": "哎呀要是薄礼再厚一点的话",
+      "next_ids": [
+        "771430157"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哎呀，要是薄礼再厚一点的话…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430157",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "那是当然的！如果你能救出葛列娃，就算要我把这身皮毛给你，我也不说二话！",
+      "text": "那是当然的！如果你能救出葛列娃，就算要我把这身皮毛给你，我也不说二话！",
+      "match_key": "那是当然的如果你能救出葛列娃就算要我把这身皮毛给你我也不说二话",
+      "next_ids": [
+        "771430158"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那是当然的！如果你能救出葛列娃，就算要我把这身皮毛给你，我也不说二话！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430158",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那倒不用啦，至冬那么冷，索菲亚就自己穿着吧。",
+      "text": "那倒不用啦，至冬那么冷，索菲亚就自己穿着吧。",
+      "match_key": "那倒不用啦至冬那么冷索菲亚就自己穿着吧",
+      "next_ids": [
+        "771430163"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那倒不用啦，至冬那么冷，索菲亚就自己穿着吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430159",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "倒也不是不能帮忙。",
+      "text": "倒也不是不能帮忙。",
+      "match_key": "倒也不是不能帮忙",
+      "next_ids": [
+        "771430160"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "倒也不是不能帮忙。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430160",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "真、真的吗？",
+      "text": "真、真的吗？",
+      "match_key": "真真的吗",
+      "next_ids": [
+        "771430161"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "真、真的吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430161",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "当然了，不过，这也算是新增的工作，可别忘了给我们多点酬劳哦！",
+      "text": "当然了，不过，这也算是新增的工作，可别忘了给我们多点酬劳哦！",
+      "match_key": "当然了不过这也算是新增的工作可别忘了给我们多点酬劳哦",
+      "next_ids": [
+        "771430162"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "当然了，不过，这也算是新增的工作，可别忘了给我们多点酬劳哦！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430162",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "那是当然的，「卢契烬」不会让出手相助的朋友寒心。",
+      "text": "那是当然的，「卢契烬」不会让出手相助的朋友寒心。",
+      "match_key": "那是当然的卢契烬不会让出手相助的朋友寒心",
+      "next_ids": [
+        "771430163"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那是当然的，「卢契烬」不会让出手相助的朋友寒心。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430163",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那么，葛列娃潜入的那个据点在哪呢？",
+      "text": "那么，葛列娃潜入的那个据点在哪呢？",
+      "match_key": "那么葛列娃潜入的那个据点在哪呢",
+      "next_ids": [
+        "771430164"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那么，葛列娃潜入的那个据点在哪呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430164",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "在至冬堡的西北，那里从前是「愚人众」的一处军事基地，只是后来被废弃了…",
+      "text": "在至冬堡的西北，那里从前是「愚人众」的一处军事基地，只是后来被废弃了…",
+      "match_key": "在至冬堡的西北那里从前是愚人众的一处军事基地只是后来被废弃了",
+      "next_ids": [
+        "771430165"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "在至冬堡的西北，那里从前是「愚人众」的一处军事基地，只是后来被废弃了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430165",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "再然后，转了几手，就到了「伊兹梅洛」手里了。",
+      "text": "再然后，转了几手，就到了「伊兹梅洛」手里了。",
+      "match_key": "再然后转了几手就到了伊兹梅洛手里了",
+      "next_ids": [
+        "771430166"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "再然后，转了几手，就到了「伊兹梅洛」手里了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430166",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "帮派真是手眼通天啊！",
+      "text": "帮派真是手眼通天啊！",
+      "match_key": "帮派真是手眼通天啊",
+      "next_ids": [
+        "771430167"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "帮派真是手眼通天啊！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430167",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "毕竟摩拉能通神，有摩拉吊着，地脉流动起来说不定也会快几圈，何况只是这么一个小小的废弃基地。",
+      "text": "毕竟摩拉能通神，有摩拉吊着，地脉流动起来说不定也会快几圈，何况只是这么一个小小的废弃基地。",
+      "match_key": "毕竟摩拉能通神有摩拉吊着地脉流动起来说不定也会快几圈何况只是这么一个小小的废弃基地",
+      "next_ids": [
+        "771430168"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "毕竟摩拉能通神，有摩拉吊着，地脉流动起来说不定也会快几圈，何况只是这么一个小小的废弃基地。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430168",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "而在诸多帮派里，「伊兹梅洛」向来是最有钱的那个。",
+      "text": "而在诸多帮派里，「伊兹梅洛」向来是最有钱的那个。",
+      "match_key": "而在诸多帮派里伊兹梅洛向来是最有钱的那个",
+      "next_ids": [
+        "771430169"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "而在诸多帮派里，「伊兹梅洛」向来是最有钱的那个。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430169",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "听说那里看守严密，很难正面突破，一定要…一定要小心行事。我们很关心葛列娃的生命，但是也关心二位的安全。",
+      "text": "听说那里看守严密，很难正面突破，一定要…一定要小心行事。我们很关心葛列娃的生命，但是也关心二位的安全。",
+      "match_key": "听说那里看守严密很难正面突破一定要一定要小心行事我们很关心葛列娃的生命但是也关心二位的安全",
+      "next_ids": [
+        "771430170"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "听说那里看守严密，很难正面突破，一定要…一定要小心行事。我们很关心葛列娃的生命，但是也关心二位的安全。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430170",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "事不可成，就立刻撤退。",
+      "text": "事不可成，就立刻撤退。",
+      "match_key": "事不可成就立刻撤退",
+      "next_ids": [
+        "771430171"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "事不可成，就立刻撤退。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430171",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "知道了，交给我们吧！",
+      "text": "知道了，交给我们吧！",
+      "match_key": "知道了交给我们吧",
+      "next_ids": [
+        "771430172"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "知道了，交给我们吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430172",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "那…那个，兹梅伊…我知道你不是很想让我出外勤，但是…葛列娃…",
+      "text": "那…那个，兹梅伊…我知道你不是很想让我出外勤，但是…葛列娃…",
+      "match_key": "那那个兹梅伊我知道你不是很想让我出外勤但是葛列娃",
+      "next_ids": [
+        "771430173"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那…那个，兹梅伊…我知道你不是很想让我出外勤，但是…葛列娃…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430173",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "我能…也一起去吗…我真的很担心她…",
+      "text": "我能…也一起去吗…我真的很担心她…",
+      "match_key": "我能也一起去吗我真的很担心她",
+      "next_ids": [
+        "771430174"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我能…也一起去吗…我真的很担心她…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430174",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "嗯…记得别添乱就好，准备好行动需要的东西吧…",
+      "text": "嗯…记得别添乱就好，准备好行动需要的东西吧…",
+      "match_key": "嗯记得别添乱就好准备好行动需要的东西吧",
+      "next_ids": [
+        "771430175"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…记得别添乱就好，准备好行动需要的东西吧…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430175",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "好…好，我这就去准备…葛列娃，你千万别出事啊…",
+      "text": "好…好，我这就去准备…葛列娃，你千万别出事啊…",
+      "match_key": "好好我这就去准备葛列娃你千万别出事啊",
+      "next_ids": [
+        "771430176"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "好…好，我这就去准备…葛列娃，你千万别出事啊…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430176",
+      "step_id": 7714301,
+      "step_title": "与兹梅伊对话",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "返回「卢契烬」据点后…\\n你将得到的货物样本，交给了兹梅伊…",
+      "text": "返回「卢契烬」据点后… 你将得到的货物样本，交给了兹梅伊…",
+      "match_key": "返回卢契烬据点后\\n你将得到的货物样本交给了兹梅伊",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "返回「卢契烬」据点后… 你将得到的货物样本，交给了兹梅伊…",
+      "acting_prompt": "低沉平稳、富有电影质感的黑屏旁白语调，语速略慢"
+    },
+    {
+      "id": "771430201",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "这里曾是愚人众的基地，结构复杂…要小心啊。",
+      "text": "这里曾是愚人众的基地，结构复杂…要小心啊。",
+      "match_key": "这里曾是愚人众的基地结构复杂要小心啊",
+      "next_ids": [
+        "771430202"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这里曾是愚人众的基地，结构复杂…要小心啊。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430202",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哇，还没到门口呢，就有七八个守卫，这里要怎么进去呢？",
+      "text": "哇，还没到门口呢，就有七八个守卫，这里要怎么进去呢？",
+      "match_key": "哇还没到门口呢就有七八个守卫这里要怎么进去呢",
+      "next_ids": [
+        "771430203"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哇，还没到门口呢，就有七八个守卫，这里要怎么进去呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430203",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "听葛列娃说过，大门看守严密，但是大门上方有个因为塌陷导致的洞口…",
+      "text": "听葛列娃说过，大门看守严密，但是大门上方有个因为塌陷导致的洞口…",
+      "match_key": "听葛列娃说过大门看守严密但是大门上方有个因为塌陷导致的洞口",
+      "next_ids": [
+        "771430204"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "听葛列娃说过，大门看守严密，但是大门上方有个因为塌陷导致的洞口…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430204",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "说不定可以从那边过去。",
+      "text": "说不定可以从那边过去。",
+      "match_key": "说不定可以从那边过去",
+      "next_ids": [
+        "771430205"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "说不定可以从那边过去。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430205",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "…再往前就会被注意到了。",
+      "text": "…再往前就会被注意到了。",
+      "match_key": "再往前就会被注意到了",
+      "next_ids": [
+        "771430206"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…再往前就会被注意到了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430206",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "嗯…我们很容易暴露…",
+      "text": "嗯…我们很容易暴露…",
+      "match_key": "嗯我们很容易暴露",
+      "next_ids": [
+        "771430207"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…我们很容易暴露…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430207",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#懂的，我们是生面孔嘛，剩下的就交给我和{NICKNAME}吧！",
+      "text": "懂的，我们是生面孔嘛，剩下的就交给我和{NICKNAME}吧！",
+      "match_key": "懂的我们是生面孔嘛剩下的就交给我和吧",
+      "next_ids": [
+        "771430208"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "懂的，我们是生面孔嘛，剩下的就交给我和旅行者吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430208",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "葛列娃就交给你们了！",
+      "text": "葛列娃就交给你们了！",
+      "match_key": "葛列娃就交给你们了",
+      "next_ids": [
+        "771430209"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "葛列娃就交给你们了！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430209",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "我…我和伊琳娜会在外面接应你们的，就像上次，去偷样本那次一样！",
+      "text": "我…我和伊琳娜会在外面接应你们的，就像上次，去偷样本那次一样！",
+      "match_key": "我我和伊琳娜会在外面接应你们的就像上次去偷样本那次一样",
+      "next_ids": [
+        "771430210"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我…我和伊琳娜会在外面接应你们的，就像上次，去偷样本那次一样！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430210",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那这次，索菲亚也要准备好雪橇哦。",
+      "text": "那这次，索菲亚也要准备好雪橇哦。",
+      "match_key": "那这次索菲亚也要准备好雪橇哦",
+      "next_ids": [
+        "771430211"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那这次，索菲亚也要准备好雪橇哦。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430212",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…哈哈，会的，不管是什么东西我都会为你们准备好的！",
+      "text": "…哈哈，会的，不管是什么东西我都会为你们准备好的！",
+      "match_key": "哈哈会的不管是什么东西我都会为你们准备好的",
+      "next_ids": [
+        "771430213"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…哈哈，会的，不管是什么东西我都会为你们准备好的！",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771430213",
+      "step_id": 7714302,
+      "step_title": "前往据点",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#一定要安全回来啊，{NICKNAME}，派蒙。",
+      "text": "一定要安全回来啊，{NICKNAME}，派蒙。",
+      "match_key": "一定要安全回来啊派蒙",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "一定要安全回来啊，旅行者，派蒙。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771433901",
+      "step_id": 7714305,
+      "step_title": "观察据点内的形势",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "叮铃铃——叮铃铃——",
+      "text": "叮铃铃——叮铃铃——",
+      "match_key": "叮铃铃叮铃铃",
+      "next_ids": [
+        "771433902"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "叮铃铃——叮铃铃——",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771433902",
+      "step_id": 7714305,
+      "step_title": "观察据点内的形势",
+      "speaker": "强壮的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "什么动静？怎么这么吵。库比耶夫，你去检查一下。",
+      "text": "什么动静？怎么这么吵。库比耶夫，你去检查一下。",
+      "match_key": "什么动静怎么这么吵库比耶夫你去检查一下",
+      "next_ids": [
+        "771433903"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "什么动静？怎么这么吵。库比耶夫，你去检查一下。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771433903",
+      "step_id": 7714305,
+      "step_title": "观察据点内的形势",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "是个套娃，奇怪，是套娃里什么东西在响吗…",
+      "text": "是个套娃，奇怪，是套娃里什么东西在响吗…",
+      "match_key": "是个套娃奇怪是套娃里什么东西在响吗",
+      "next_ids": [
+        "771433904"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是个套娃，奇怪，是套娃里什么东西在响吗…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771433904",
+      "step_id": 7714305,
+      "step_title": "观察据点内的形势",
+      "speaker": "消瘦的兽怪工人",
+      "is_black_screen": false,
+      "raw_text": "呃，打开一个里面又是一个…谁把这东西放这的？",
+      "text": "呃，打开一个里面又是一个…谁把这东西放这的？",
+      "match_key": "呃打开一个里面又是一个谁把这东西放这的",
+      "next_ids": [
+        "771433905"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呃，打开一个里面又是一个…谁把这东西放这的？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771433905",
+      "step_id": 7714305,
+      "step_title": "观察据点内的形势",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哦，那个家伙被奇怪的套娃吸引住注意力了，是偷偷溜过去的好机会！",
+      "text": "哦，那个家伙被奇怪的套娃吸引住注意力了，是偷偷溜过去的好机会！",
+      "match_key": "哦那个家伙被奇怪的套娃吸引住注意力了是偷偷溜过去的好机会",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哦，那个家伙被奇怪的套娃吸引住注意力了，是偷偷溜过去的好机会！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430601",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "兹梅伊！我们来啦，咦，伊琳娜，索菲亚，还有葛列娃他们人呢？",
+      "text": "兹梅伊！我们来啦，咦，伊琳娜，索菲亚，还有葛列娃他们人呢？",
+      "match_key": "兹梅伊我们来啦咦伊琳娜索菲亚还有葛列娃他们人呢",
+      "next_ids": [
+        "771430602"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "兹梅伊！我们来啦，咦，伊琳娜，索菲亚，还有葛列娃他们人呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430602",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「伊兹梅洛」的事还有许多需要她们奔走，最近都还挺忙的。",
+      "text": "「伊兹梅洛」的事还有许多需要她们奔走，最近都还挺忙的。",
+      "match_key": "伊兹梅洛的事还有许多需要她们奔走最近都还挺忙的",
+      "next_ids": [
+        "771430603"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「伊兹梅洛」的事还有许多需要她们奔走，最近都还挺忙的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430603",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "对了，除了之前就说好，给您的报酬以外，我们一致认为，这两样也应当作为礼物送给你们。",
+      "text": "对了，除了之前就说好，给您的报酬以外，我们一致认为，这两样也应当作为礼物送给你们。",
+      "match_key": "对了除了之前就说好给您的报酬以外我们一致认为这两样也应当作为礼物送给你们",
+      "next_ids": [
+        "771430604"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "对了，除了之前就说好，给您的报酬以外，我们一致认为，这两样也应当作为礼物送给你们。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430604",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "是什么？",
+      "text": "是什么？",
+      "match_key": "是什么",
+      "next_ids": [
+        "771430605"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "是什么？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430605",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这个是…克什尼克晶矿提纯熔炼出来的…",
+      "text": "这个是…克什尼克晶矿提纯熔炼出来的…",
+      "match_key": "这个是克什尼克晶矿提纯熔炼出来的",
+      "next_ids": [
+        "771430606"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这个是…克什尼克晶矿提纯熔炼出来的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430606",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "影域的「钥匙」？",
+      "text": "影域的「钥匙」？",
+      "match_key": "影域的钥匙",
+      "next_ids": [
+        "771430607"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "影域的「钥匙」？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430607",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "说得更详尽点，其实是影域启动装置的「钥匙」，在影域启动装置被摧毁了的如今，其实没有特别大的作用…",
+      "text": "说得更详尽点，其实是影域启动装置的「钥匙」，在影域启动装置被摧毁了的如今，其实没有特别大的作用…",
+      "match_key": "说得更详尽点其实是影域启动装置的钥匙在影域启动装置被摧毁了的如今其实没有特别大的作用",
+      "next_ids": [
+        "771430608"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "说得更详尽点，其实是影域启动装置的「钥匙」，在影域启动装置被摧毁了的如今，其实没有特别大的作用…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430608",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+      "text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+      "match_key": "只是纯粹的能量晶块罢了留在我们手上稍显压手而说不定你会有用到的地方",
+      "next_ids": [
+        "771430609"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430609",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧。",
+      "text": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧。",
+      "match_key": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧",
+      "next_ids": [
+        "771430610"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430610",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "要是真的热山芋就好了，好歹还能吃。那第二个呢？",
+      "text": "要是真的热山芋就好了，好歹还能吃。那第二个呢？",
+      "match_key": "要是真的热山芋就好了好歹还能吃那第二个呢",
+      "next_ids": [
+        "771430611"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "要是真的热山芋就好了，好歹还能吃。那第二个呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430611",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "第二个嘛…则是这个。",
+      "text": "第二个嘛…则是这个。",
+      "match_key": "第二个嘛则是这个",
+      "next_ids": [
+        "771430612"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "第二个嘛…则是这个。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430612",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "这是什么？一张…有标记的地图？",
+      "text": "这是什么？一张…有标记的地图？",
+      "match_key": "这是什么一张有标记的地图",
+      "next_ids": [
+        "771430613"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "这是什么？一张…有标记的地图？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430613",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "还记得那个盒子吗？葛列娃从「屠夫」的桌上拿来的那个，我们请人打开，里面就是这样的一张地图。",
+      "text": "还记得那个盒子吗？葛列娃从「屠夫」的桌上拿来的那个，我们请人打开，里面就是这样的一张地图。",
+      "match_key": "还记得那个盒子吗葛列娃从屠夫的桌上拿来的那个我们请人打开里面就是这样的一张地图",
+      "next_ids": [
+        "771430614"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "还记得那个盒子吗？葛列娃从「屠夫」的桌上拿来的那个，我们请人打开，里面就是这样的一张地图。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430614",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+      "text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+      "match_key": "其实这倒是一桩旧事了据说从前有一伙专门黑吃黑的盗贼他们四处劫帮派的财最后藏在了某个地方",
+      "next_ids": [
+        "771430615"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430615",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我们一直以为那个只是个传闻，但说不定这个就是那个什么「大盗宝藏」。",
+      "text": "我们一直以为那个只是个传闻，但说不定这个就是那个什么「大盗宝藏」。",
+      "match_key": "我们一直以为那个只是个传闻但说不定这个就是那个什么大盗宝藏",
+      "next_ids": [
+        "771430616"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我们一直以为那个只是个传闻，但说不定这个就是那个什么「大盗宝藏」。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430616",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「屠夫」大概是找到了什么门路，弄来了藏宝图，毕竟「伊兹梅洛」当时很缺钱，只不过没有打开这个盒子罢了。",
+      "text": "「屠夫」大概是找到了什么门路，弄来了藏宝图，毕竟「伊兹梅洛」当时很缺钱，只不过没有打开这个盒子罢了。",
+      "match_key": "屠夫大概是找到了什么门路弄来了藏宝图毕竟伊兹梅洛当时很缺钱只不过没有打开这个盒子罢了",
+      "next_ids": [
+        "771430617"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「屠夫」大概是找到了什么门路，弄来了藏宝图，毕竟「伊兹梅洛」当时很缺钱，只不过没有打开这个盒子罢了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430617",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哇…可是这可是「大盗宝藏」，你们不需要吗？",
+      "text": "哇…可是这可是「大盗宝藏」，你们不需要吗？",
+      "match_key": "哇可是这可是大盗宝藏你们不需要吗",
+      "next_ids": [
+        "771430618"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哇…可是这可是「大盗宝藏」，你们不需要吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430618",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "「卢契烬」看上去有点…",
+      "text": "「卢契烬」看上去有点…",
+      "match_key": "卢契烬看上去有点",
+      "next_ids": [
+        "771430619"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "「卢契烬」看上去有点…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430619",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哈哈…该怎么说呢，索菲亚以前有没有说过什么「正义」并不值钱之类的话？",
+      "text": "哈哈…该怎么说呢，索菲亚以前有没有说过什么「正义」并不值钱之类的话？",
+      "match_key": "哈哈该怎么说呢索菲亚以前有没有说过什么正义并不值钱之类的话",
+      "next_ids": [
+        "771430620"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哈哈…该怎么说呢，索菲亚以前有没有说过什么「正义」并不值钱之类的话？",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771430620",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "但我是这样理解的，正是因为跟利益没有关系，正义才显得那样清白。",
+      "text": "但我是这样理解的，正是因为跟利益没有关系，正义才显得那样清白。",
+      "match_key": "但我是这样理解的正是因为跟利益没有关系正义才显得那样清白",
+      "next_ids": [
+        "771430621"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "但我是这样理解的，正是因为跟利益没有关系，正义才显得那样清白。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430621",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "更何况只是一张图，找起来还得费人费力…不过话是这样说，感觉还是有点可惜。",
+      "text": "更何况只是一张图，找起来还得费人费力…不过话是这样说，感觉还是有点可惜。",
+      "match_key": "更何况只是一张图找起来还得费人费力不过话是这样说感觉还是有点可惜",
+      "next_ids": [
+        "771430622"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "更何况只是一张图，找起来还得费人费力…不过话是这样说，感觉还是有点可惜。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430622",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "快，在我后悔之前，快把它们拿走吧！",
+      "text": "快，在我后悔之前，快把它们拿走吧！",
+      "match_key": "快在我后悔之前快把它们拿走吧",
+      "next_ids": [
+        "771430622-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "快，在我后悔之前，快把它们拿走吧！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430623",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "快点，派蒙…",
+      "text": "快点，派蒙…",
+      "match_key": "快点派蒙",
+      "next_ids": [
+        "771430624"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "快点，派蒙…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430624",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "又、又不会真的后悔啦，是吧，兹梅伊。",
+      "text": "又、又不会真的后悔啦，是吧，兹梅伊。",
+      "match_key": "又又不会真的后悔啦是吧兹梅伊",
+      "next_ids": [
+        "771430625"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "又、又不会真的后悔啦，是吧，兹梅伊。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430625",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这可说不定呢…",
+      "text": "这可说不定呢…",
+      "match_key": "这可说不定呢",
+      "next_ids": [
+        "771430628"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这可说不定呢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430626",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "那我就收下了。",
+      "text": "那我就收下了。",
+      "match_key": "那我就收下了",
+      "next_ids": [
+        "771430627"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那我就收下了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430627",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "嗯…",
+      "text": "嗯…",
+      "match_key": "嗯",
+      "next_ids": [
+        "771430628"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430628",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这就是一切了，我就不再打扰二位，继续你们的旅程吧，不过有空的时候，还是欢迎来坐坐，至少她们会很开心的。",
+      "text": "这就是一切了，我就不再打扰二位，继续你们的旅程吧，不过有空的时候，还是欢迎来坐坐，至少她们会很开心的。",
+      "match_key": "这就是一切了我就不再打扰二位继续你们的旅程吧不过有空的时候还是欢迎来坐坐至少她们会很开心的",
+      "next_ids": [
+        "771430629"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这就是一切了，我就不再打扰二位，继续你们的旅程吧，不过有空的时候，还是欢迎来坐坐，至少她们会很开心的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430629",
+      "step_id": 7714306,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「卢契烬」永远欢迎二位，了不起的「外乡旅者」啊。",
+      "text": "「卢契烬」永远欢迎二位，了不起的「外乡旅者」啊。",
+      "match_key": "卢契烬永远欢迎二位了不起的外乡旅者啊",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「卢契烬」永远欢迎二位，了不起的「外乡旅者」啊。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430701",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "兹梅伊！我们来啦，咦，伊琳娜，索菲亚，还有葛列娃他们人呢？",
+      "text": "兹梅伊！我们来啦，咦，伊琳娜，索菲亚，还有葛列娃他们人呢？",
+      "match_key": "兹梅伊我们来啦咦伊琳娜索菲亚还有葛列娃他们人呢",
+      "next_ids": [
+        "771430702"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "兹梅伊！我们来啦，咦，伊琳娜，索菲亚，还有葛列娃他们人呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430702",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「伊兹梅洛」的事还有许多需要她们奔走，最近都还挺忙的。",
+      "text": "「伊兹梅洛」的事还有许多需要她们奔走，最近都还挺忙的。",
+      "match_key": "伊兹梅洛的事还有许多需要她们奔走最近都还挺忙的",
+      "next_ids": [
+        "771430703"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「伊兹梅洛」的事还有许多需要她们奔走，最近都还挺忙的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430703",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "对了，除了之前就说好，给您的报酬以外，我们一致认为，这两样也应当作为礼物送给你们。",
+      "text": "对了，除了之前就说好，给您的报酬以外，我们一致认为，这两样也应当作为礼物送给你们。",
+      "match_key": "对了除了之前就说好给您的报酬以外我们一致认为这两样也应当作为礼物送给你们",
+      "next_ids": [
+        "771430704"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "对了，除了之前就说好，给您的报酬以外，我们一致认为，这两样也应当作为礼物送给你们。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430704",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "是什么？",
+      "text": "是什么？",
+      "match_key": "是什么",
+      "next_ids": [
+        "771430705"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "是什么？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430705",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这个是…克什尼克晶矿提纯熔炼出来的…",
+      "text": "这个是…克什尼克晶矿提纯熔炼出来的…",
+      "match_key": "这个是克什尼克晶矿提纯熔炼出来的",
+      "next_ids": [
+        "771430706"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这个是…克什尼克晶矿提纯熔炼出来的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430706",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "影域的「钥匙」？",
+      "text": "影域的「钥匙」？",
+      "match_key": "影域的钥匙",
+      "next_ids": [
+        "771430707"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "影域的「钥匙」？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430707",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "说得更详尽点，其实是影域启动装置的「钥匙」，在影域启动装置被摧毁了的如今，其实没有特别大的作用…",
+      "text": "说得更详尽点，其实是影域启动装置的「钥匙」，在影域启动装置被摧毁了的如今，其实没有特别大的作用…",
+      "match_key": "说得更详尽点其实是影域启动装置的钥匙在影域启动装置被摧毁了的如今其实没有特别大的作用",
+      "next_ids": [
+        "771430708"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "说得更详尽点，其实是影域启动装置的「钥匙」，在影域启动装置被摧毁了的如今，其实没有特别大的作用…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430708",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+      "text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+      "match_key": "只是纯粹的能量晶块罢了留在我们手上稍显压手而说不定你会有用到的地方",
+      "next_ids": [
+        "771430709"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430709",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧。",
+      "text": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧。",
+      "match_key": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧",
+      "next_ids": [
+        "771430710"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "就当接过了一个对你来说不烫手但对我们来说有点烫手的山芋吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430710",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "要是真的热山芋就好了，好歹还能吃。",
+      "text": "要是真的热山芋就好了，好歹还能吃。",
+      "match_key": "要是真的热山芋就好了好歹还能吃",
+      "next_ids": [
+        "771430711"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "要是真的热山芋就好了，好歹还能吃。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430711",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "#不过，说起来，{NICKNAME}，阿罗夏之前不是说想要寻找类似的东西，难道说就是这个？",
+      "text": "不过，说起来，{NICKNAME}，阿罗夏之前不是说想要寻找类似的东西，难道说就是这个？",
+      "match_key": "不过说起来阿罗夏之前不是说想要寻找类似的东西难道说就是这个",
+      "next_ids": [
+        "771430712"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "不过，说起来，旅行者，阿罗夏之前不是说想要寻找类似的东西，难道说就是这个？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430712",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "之后带给他看看吧？",
+      "text": "之后带给他看看吧？",
+      "match_key": "之后带给他看看吧",
+      "next_ids": [
+        "771430713"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "之后带给他看看吧？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430713",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好哦…那兹梅伊，你说要给我们两样东西，第一样是这个奇怪的核心，那第二样是什么呀？",
+      "text": "好哦…那兹梅伊，你说要给我们两样东西，第一样是这个奇怪的核心，那第二样是什么呀？",
+      "match_key": "好哦那兹梅伊你说要给我们两样东西第一样是这个奇怪的核心那第二样是什么呀",
+      "next_ids": [
+        "771430714"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "好哦…那兹梅伊，你说要给我们两样东西，第一样是这个奇怪的核心，那第二样是什么呀？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430714",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "第二个嘛…则是这个。",
+      "text": "第二个嘛…则是这个。",
+      "match_key": "第二个嘛则是这个",
+      "next_ids": [
+        "771430715"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "第二个嘛…则是这个。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430715",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "这是什么？一张…有标记的地图？",
+      "text": "这是什么？一张…有标记的地图？",
+      "match_key": "这是什么一张有标记的地图",
+      "next_ids": [
+        "771430716"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "这是什么？一张…有标记的地图？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430716",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "还记得那个盒子吗？葛列娃从「屠夫」的桌上拿来的那个，我们请人打开，里面就是这样的一张地图。",
+      "text": "还记得那个盒子吗？葛列娃从「屠夫」的桌上拿来的那个，我们请人打开，里面就是这样的一张地图。",
+      "match_key": "还记得那个盒子吗葛列娃从屠夫的桌上拿来的那个我们请人打开里面就是这样的一张地图",
+      "next_ids": [
+        "771430717"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "还记得那个盒子吗？葛列娃从「屠夫」的桌上拿来的那个，我们请人打开，里面就是这样的一张地图。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430717",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+      "text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+      "match_key": "其实这倒是一桩旧事了据说从前有一伙专门黑吃黑的盗贼他们四处劫帮派的财最后藏在了某个地方",
+      "next_ids": [
+        "771430718"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430718",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我们一直以为那个只是个传闻，但说不定这个就是那个什么「大盗宝藏」。",
+      "text": "我们一直以为那个只是个传闻，但说不定这个就是那个什么「大盗宝藏」。",
+      "match_key": "我们一直以为那个只是个传闻但说不定这个就是那个什么大盗宝藏",
+      "next_ids": [
+        "771430719"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我们一直以为那个只是个传闻，但说不定这个就是那个什么「大盗宝藏」。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430719",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「屠夫」大概是找到了什么门路，弄来了藏宝图，毕竟「伊兹梅洛」当时很缺钱，只不过没有打开这个盒子罢了。",
+      "text": "「屠夫」大概是找到了什么门路，弄来了藏宝图，毕竟「伊兹梅洛」当时很缺钱，只不过没有打开这个盒子罢了。",
+      "match_key": "屠夫大概是找到了什么门路弄来了藏宝图毕竟伊兹梅洛当时很缺钱只不过没有打开这个盒子罢了",
+      "next_ids": [
+        "771430720"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「屠夫」大概是找到了什么门路，弄来了藏宝图，毕竟「伊兹梅洛」当时很缺钱，只不过没有打开这个盒子罢了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430720",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哇…可是这可是「大盗宝藏」，你们不需要吗？",
+      "text": "哇…可是这可是「大盗宝藏」，你们不需要吗？",
+      "match_key": "哇可是这可是大盗宝藏你们不需要吗",
+      "next_ids": [
+        "771430721"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哇…可是这可是「大盗宝藏」，你们不需要吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430721",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "「卢契烬」看上去有点…",
+      "text": "「卢契烬」看上去有点…",
+      "match_key": "卢契烬看上去有点",
+      "next_ids": [
+        "771430722"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "「卢契烬」看上去有点…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430722",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哈哈…该怎么说呢，索菲亚以前有没有说过什么「正义」并不值钱之类的话？",
+      "text": "哈哈…该怎么说呢，索菲亚以前有没有说过什么「正义」并不值钱之类的话？",
+      "match_key": "哈哈该怎么说呢索菲亚以前有没有说过什么正义并不值钱之类的话",
+      "next_ids": [
+        "771430723"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哈哈…该怎么说呢，索菲亚以前有没有说过什么「正义」并不值钱之类的话？",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771430723",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "但我是这样理解的，正是因为跟利益没有关系，正义才显得那样清白。",
+      "text": "但我是这样理解的，正是因为跟利益没有关系，正义才显得那样清白。",
+      "match_key": "但我是这样理解的正是因为跟利益没有关系正义才显得那样清白",
+      "next_ids": [
+        "771430724"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "但我是这样理解的，正是因为跟利益没有关系，正义才显得那样清白。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430724",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "更何况只是一张图，找起来还得费人费力…不过话是这样说，感觉还是有点可惜。",
+      "text": "更何况只是一张图，找起来还得费人费力…不过话是这样说，感觉还是有点可惜。",
+      "match_key": "更何况只是一张图找起来还得费人费力不过话是这样说感觉还是有点可惜",
+      "next_ids": [
+        "771430725"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "更何况只是一张图，找起来还得费人费力…不过话是这样说，感觉还是有点可惜。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430725",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "快，在我后悔之前，快把它们拿走吧！",
+      "text": "快，在我后悔之前，快把它们拿走吧！",
+      "match_key": "快在我后悔之前快把它们拿走吧",
+      "next_ids": [
+        "771430725-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "快，在我后悔之前，快把它们拿走吧！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430726",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "快点，派蒙…",
+      "text": "快点，派蒙…",
+      "match_key": "快点派蒙",
+      "next_ids": [
+        "771430727"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "快点，派蒙…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430727",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "又、又不会真的后悔啦，是吧，兹梅伊。",
+      "text": "又、又不会真的后悔啦，是吧，兹梅伊。",
+      "match_key": "又又不会真的后悔啦是吧兹梅伊",
+      "next_ids": [
+        "771430728"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "又、又不会真的后悔啦，是吧，兹梅伊。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430728",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这可说不定呢…",
+      "text": "这可说不定呢…",
+      "match_key": "这可说不定呢",
+      "next_ids": [
+        "771430731"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这可说不定呢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430729",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "那我就收下了。",
+      "text": "那我就收下了。",
+      "match_key": "那我就收下了",
+      "next_ids": [
+        "771430730"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那我就收下了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430730",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "嗯…",
+      "text": "嗯…",
+      "match_key": "嗯",
+      "next_ids": [
+        "771430731"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430731",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "这就是一切了，我就不再打扰二位，继续你们的旅程吧，不过有空的时候，还是欢迎来坐坐，至少她们会很开心的。",
+      "text": "这就是一切了，我就不再打扰二位，继续你们的旅程吧，不过有空的时候，还是欢迎来坐坐，至少她们会很开心的。",
+      "match_key": "这就是一切了我就不再打扰二位继续你们的旅程吧不过有空的时候还是欢迎来坐坐至少她们会很开心的",
+      "next_ids": [
+        "771430732"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这就是一切了，我就不再打扰二位，继续你们的旅程吧，不过有空的时候，还是欢迎来坐坐，至少她们会很开心的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430732",
+      "step_id": 7714307,
+      "step_title": "探索据点找到葛列娃",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「卢契烬」永远欢迎二位，了不起的「外乡旅者」啊。",
+      "text": "「卢契烬」永远欢迎二位，了不起的「外乡旅者」啊。",
+      "match_key": "卢契烬永远欢迎二位了不起的外乡旅者啊",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「卢契烬」永远欢迎二位，了不起的「外乡旅者」啊。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430801",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "咦，你不是「屠夫」…不对，你也不是「伊兹梅洛」。",
+      "text": "咦，你不是「屠夫」…不对，你也不是「伊兹梅洛」。",
+      "match_key": "咦你不是屠夫不对你也不是伊兹梅洛",
+      "next_ids": [
+        "771430802"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "咦，你不是「屠夫」…不对，你也不是「伊兹梅洛」。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430802",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "你是谁…是兹梅伊或者伊琳娜让你来的吗？哎呀，我还以为他们会自己过来呢。",
+      "text": "你是谁…是兹梅伊或者伊琳娜让你来的吗？哎呀，我还以为他们会自己过来呢。",
+      "match_key": "你是谁是兹梅伊或者伊琳娜让你来的吗哎呀我还以为他们会自己过来呢",
+      "next_ids": [
+        "771430802-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你是谁…是兹梅伊或者伊琳娜让你来的吗？哎呀，我还以为他们会自己过来呢。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430803",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我是「屠夫」的手下。",
+      "text": "我是「屠夫」的手下。",
+      "match_key": "我是屠夫的手下",
+      "next_ids": [
+        "771430804"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "我是「屠夫」的手下。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430804",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "哈哈，据我所知，「伊兹梅洛」里可没有人类，更何况还是脚步这么矫捷的一位。",
+      "text": "哈哈，据我所知，「伊兹梅洛」里可没有人类，更何况还是脚步这么矫捷的一位。",
+      "match_key": "哈哈据我所知伊兹梅洛里可没有人类更何况还是脚步这么矫捷的一位",
+      "next_ids": [
+        "771430805"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哈哈，据我所知，「伊兹梅洛」里可没有人类，更何况还是脚步这么矫捷的一位。",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771430805",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好吧，确实是兹梅伊让我们来的，哦对，还有索菲亚…",
+      "text": "好吧，确实是兹梅伊让我们来的，哦对，还有索菲亚…",
+      "match_key": "好吧确实是兹梅伊让我们来的哦对还有索菲亚",
+      "next_ids": [
+        "771430809"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "好吧，确实是兹梅伊让我们来的，哦对，还有索菲亚…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430806",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我是「卢契烬」的朋友…",
+      "text": "我是「卢契烬」的朋友…",
+      "match_key": "我是卢契烬的朋友",
+      "next_ids": [
+        "771430807"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "我是「卢契烬」的朋友…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430807",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "…哈哈，看来兹梅伊这次终于交到点靠谱朋友了。",
+      "text": "…哈哈，看来兹梅伊这次终于交到点靠谱朋友了。",
+      "match_key": "哈哈看来兹梅伊这次终于交到点靠谱朋友了",
+      "next_ids": [
+        "771430808"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…哈哈，看来兹梅伊这次终于交到点靠谱朋友了。",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771430808",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "就是兹梅伊让我们来的。",
+      "text": "就是兹梅伊让我们来的。",
+      "match_key": "就是兹梅伊让我们来的",
+      "next_ids": [
+        "771430809"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "就是兹梅伊让我们来的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430809",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "你就是葛列娃？",
+      "text": "你就是葛列娃？",
+      "match_key": "你就是葛列娃",
+      "next_ids": [
+        "771430810"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "你就是葛列娃？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430810",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "是的…朋友，这里危险，我不需要你们救我出去，帮我把话传出去就好，听好了…",
+      "text": "是的…朋友，这里危险，我不需要你们救我出去，帮我把话传出去就好，听好了…",
+      "match_key": "是的朋友这里危险我不需要你们救我出去帮我把话传出去就好听好了",
+      "next_ids": [
+        "771430810-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是的…朋友，这里危险，我不需要你们救我出去，帮我把话传出去就好，听好了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430811",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "要传你自己传。",
+      "text": "要传你自己传。",
+      "match_key": "要传你自己传",
+      "next_ids": [
+        "771430813"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "要传你自己传。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430812",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "我可不当传声筒。",
+      "text": "我可不当传声筒。",
+      "match_key": "我可不当传声筒",
+      "next_ids": [
+        "771430813"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "我可不当传声筒。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430813",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "对，等我们把你救出去，你自己和他们说吧！",
+      "text": "对，等我们把你救出去，你自己和他们说吧！",
+      "match_key": "对等我们把你救出去你自己和他们说吧",
+      "next_ids": [
+        "771430814"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "对，等我们把你救出去，你自己和他们说吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430814",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "…真不错，真可靠啊，就像是一个小太阳和一颗小星星，兹梅伊眼光真是难得准一次，真好啊，我很喜欢你们哦！",
+      "text": "…真不错，真可靠啊，就像是一个小太阳和一颗小星星，兹梅伊眼光真是难得准一次，真好啊，我很喜欢你们哦！",
+      "match_key": "真不错真可靠啊就像是一个小太阳和一颗小星星兹梅伊眼光真是难得准一次真好啊我很喜欢你们哦",
+      "next_ids": [
+        "771430815"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…真不错，真可靠啊，就像是一个小太阳和一颗小星星，兹梅伊眼光真是难得准一次，真好啊，我很喜欢你们哦！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430815",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "既然如此，来，小太阳，帮我把门打开吧！",
+      "text": "既然如此，来，小太阳，帮我把门打开吧！",
+      "match_key": "既然如此来小太阳帮我把门打开吧",
+      "next_ids": [
+        "771430816"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "既然如此，来，小太阳，帮我把门打开吧！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430816",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "（打开门…）",
+      "text": "（打开门…）",
+      "match_key": "打开门",
+      "next_ids": [
+        "771430817"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "（打开门…）",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430817",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "多谢啊，这几天可累坏我了。回去一定要让兹梅伊给我涨点工资。",
+      "text": "多谢啊，这几天可累坏我了。回去一定要让兹梅伊给我涨点工资。",
+      "match_key": "多谢啊这几天可累坏我了回去一定要让兹梅伊给我涨点工资",
+      "next_ids": [
+        "771430818"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "多谢啊，这几天可累坏我了。回去一定要让兹梅伊给我涨点工资。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430818",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "快走吧，趁着他们还没人发现！",
+      "text": "快走吧，趁着他们还没人发现！",
+      "match_key": "快走吧趁着他们还没人发现",
+      "next_ids": [
+        "771430819"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "快走吧，趁着他们还没人发现！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430819",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "…嗯，不要急嘛，这颗可爱的白色小星星叫什么名字。",
+      "text": "…嗯，不要急嘛，这颗可爱的白色小星星叫什么名字。",
+      "match_key": "嗯不要急嘛这颗可爱的白色小星星叫什么名字",
+      "next_ids": [
+        "771430820"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…嗯，不要急嘛，这颗可爱的白色小星星叫什么名字。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430820",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "我？我叫派蒙。",
+      "text": "我？我叫派蒙。",
+      "match_key": "我我叫派蒙",
+      "next_ids": [
+        "771430821"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "我？我叫派蒙。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430821",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "这位金发的小太阳呢？",
+      "text": "这位金发的小太阳呢？",
+      "match_key": "这位金发的小太阳呢",
+      "next_ids": [
+        "771430822"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这位金发的小太阳呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430823",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "等等，这不是能悠闲地做自我介绍的时候吧！",
+      "text": "等等，这不是能悠闲地做自我介绍的时候吧！",
+      "match_key": "等等这不是能悠闲地做自我介绍的时候吧",
+      "next_ids": [
+        "771430824"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "等等，这不是能悠闲地做自我介绍的时候吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430824",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "没事，这里只有「屠夫」会来，而离他要来的点，还有很长一段时间呢。",
+      "text": "没事，这里只有「屠夫」会来，而离他要来的点，还有很长一段时间呢。",
+      "match_key": "没事这里只有屠夫会来而离他要来的点还有很长一段时间呢",
+      "next_ids": [
+        "771430825"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "没事，这里只有「屠夫」会来，而离他要来的点，还有很长一段时间呢。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430825",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "反正都在这关了三天，要出去也不差这一时半会儿的。更何况，该怎么说呢…",
+      "text": "反正都在这关了三天，要出去也不差这一时半会儿的。更何况，该怎么说呢…",
+      "match_key": "反正都在这关了三天要出去也不差这一时半会儿的更何况该怎么说呢",
+      "next_ids": [
+        "771430826"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "反正都在这关了三天，要出去也不差这一时半会儿的。更何况，该怎么说呢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430826",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+      "text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+      "match_key": "我呀是个被人骂就要立刻还嘴被人打了就要立刻还手的人所以怎么能就这样灰溜溜地逃走",
+      "next_ids": [
+        "771430827"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430827",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "得给我们那位外号是「屠夫」的朋友送一份大礼才行。",
+      "text": "得给我们那位外号是「屠夫」的朋友送一份大礼才行。",
+      "match_key": "得给我们那位外号是屠夫的朋友送一份大礼才行",
+      "next_ids": [
+        "771430828"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "得给我们那位外号是「屠夫」的朋友送一份大礼才行。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430828",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那，我们在旁边等着，等「屠夫」进门，就立刻把他打一顿。",
+      "text": "那，我们在旁边等着，等「屠夫」进门，就立刻把他打一顿。",
+      "match_key": "那我们在旁边等着等屠夫进门就立刻把他打一顿",
+      "next_ids": [
+        "771430829"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那，我们在旁边等着，等「屠夫」进门，就立刻把他打一顿。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430829",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "哈哈，这就不麻烦我们可爱的新朋友了，没事，你们就…在外边的箱子后面稍微躲一躲…",
+      "text": "哈哈，这就不麻烦我们可爱的新朋友了，没事，你们就…在外边的箱子后面稍微躲一躲…",
+      "match_key": "哈哈这就不麻烦我们可爱的新朋友了没事你们就在外边的箱子后面稍微躲一躲",
+      "next_ids": [
+        "771430830"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哈哈，这就不麻烦我们可爱的新朋友了，没事，你们就…在外边的箱子后面稍微躲一躲…",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771430830",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "很快的，只要一小会儿就好，不过不许发出声音哦。",
+      "text": "很快的，只要一小会儿就好，不过不许发出声音哦。",
+      "match_key": "很快的只要一小会儿就好不过不许发出声音哦",
+      "next_ids": [
+        "771430831"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "很快的，只要一小会儿就好，不过不许发出声音哦。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430831",
+      "step_id": 7714308,
+      "step_title": "与葛列娃对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好、好的！",
+      "text": "好、好的！",
+      "match_key": "好好的",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "好、好的！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430901",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "你和派蒙躲进箱子后不久。 \\n就听见门外传来了沉重的脚步声，脚步声的主人推开门… \\n走向了葛列娃所在的牢笼。",
+      "text": "你和派蒙躲进箱子后不久。 就听见门外传来了沉重的脚步声，脚步声的主人推开门… 走向了葛列娃所在的牢笼。",
+      "match_key": "你和派蒙躲进箱子后不久\\n就听见门外传来了沉重的脚步声脚步声的主人推开门\\n走向了葛列娃所在的牢笼",
+      "next_ids": [
+        "771430902"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你和派蒙躲进箱子后不久。 就听见门外传来了沉重的脚步声，脚步声的主人推开门… 走向了葛列娃所在的牢笼。",
+      "acting_prompt": "低沉平稳、富有电影质感的黑屏旁白语调，语速略慢"
+    },
+    {
+      "id": "771430902",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "我知道你没疯，我的耐心也没有那么多，赶紧把该说的都跟我说了，我会让你…不再那么痛苦。",
+      "text": "我知道你没疯，我的耐心也没有那么多，赶紧把该说的都跟我说了，我会让你…不再那么痛苦。",
+      "match_key": "我知道你没疯我的耐心也没有那么多赶紧把该说的都跟我说了我会让你不再那么痛苦",
+      "next_ids": [
+        "771430903"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我知道你没疯，我的耐心也没有那么多，赶紧把该说的都跟我说了，我会让你…不再那么痛苦。",
+      "acting_prompt": "阴冷缓慢、居高临下，带着残忍的威胁感"
+    },
+    {
+      "id": "771430903",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "是吗，还真是仁慈啊，「屠夫」大人…",
+      "text": "是吗，还真是仁慈啊，「屠夫」大人…",
+      "match_key": "是吗还真是仁慈啊屠夫大人",
+      "next_ids": [
+        "771430904"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是吗，还真是仁慈啊，「屠夫」大人…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430904",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "只有懦弱者才讲究正义、仁慈，只有涉世未深的小毛孩才会把这些东西挂在嘴边，留你一条命是因为什么，你自己知道。",
+      "text": "只有懦弱者才讲究正义、仁慈，只有涉世未深的小毛孩才会把这些东西挂在嘴边，留你一条命是因为什么，你自己知道。",
+      "match_key": "只有懦弱者才讲究正义仁慈只有涉世未深的小毛孩才会把这些东西挂在嘴边留你一条命是因为什么你自己知道",
+      "next_ids": [
+        "771430905"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "只有懦弱者才讲究正义、仁慈，只有涉世未深的小毛孩才会把这些东西挂在嘴边，留你一条命是因为什么，你自己知道。",
+      "acting_prompt": "阴冷缓慢、居高临下，带着残忍的威胁感"
+    },
+    {
+      "id": "771430905",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "…你想知道我身后的是谁，对不对？",
+      "text": "…你想知道我身后的是谁，对不对？",
+      "match_key": "你想知道我身后的是谁对不对",
+      "next_ids": [
+        "771430906"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…你想知道我身后的是谁，对不对？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430906",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "可是如果你真的那么相信「小阁下」，你就不该留我的性命，可是你想：「这个女人身后的势力，会不会是一条退路。」",
+      "text": "可是如果你真的那么相信「小阁下」，你就不该留我的性命，可是你想：「这个女人身后的势力，会不会是一条退路。」",
+      "match_key": "可是如果你真的那么相信小阁下你就不该留我的性命可是你想这个女人身后的势力会不会是一条退路",
+      "next_ids": [
+        "771430907"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可是如果你真的那么相信「小阁下」，你就不该留我的性命，可是你想：「这个女人身后的势力，会不会是一条退路。」",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430907",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "闭嘴。",
+      "text": "闭嘴。",
+      "match_key": "闭嘴",
+      "next_ids": [
+        "771430908"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "闭嘴。",
+      "acting_prompt": "情绪激动、提高音量，带着紧迫感或厉声呵斥"
+    },
+    {
+      "id": "771430908",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "我们都清楚，「老阁下」的死有问题。不是吗？",
+      "text": "我们都清楚，「老阁下」的死有问题。不是吗？",
+      "match_key": "我们都清楚老阁下的死有问题不是吗",
+      "next_ids": [
+        "771430909"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我们都清楚，「老阁下」的死有问题。不是吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430909",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "「老阁下」的时代已经过去太久了，可他走得却太晚了些…算了…",
+      "text": "「老阁下」的时代已经过去太久了，可他走得却太晚了些…算了…",
+      "match_key": "老阁下的时代已经过去太久了可他走得却太晚了些算了",
+      "next_ids": [
+        "771430910"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「老阁下」的时代已经过去太久了，可他走得却太晚了些…算了…",
+      "acting_prompt": "阴冷缓慢、居高临下，带着残忍的威胁感"
+    },
+    {
+      "id": "771430910",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "如果你不说，那就跟往常一样，我们开始吧…",
+      "text": "如果你不说，那就跟往常一样，我们开始吧…",
+      "match_key": "如果你不说那就跟往常一样我们开始吧",
+      "next_ids": [
+        "771430911"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "如果你不说，那就跟往常一样，我们开始吧…",
+      "acting_prompt": "阴冷缓慢、居高临下，带着残忍的威胁感"
+    },
+    {
+      "id": "771430911",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "呃…呃啊…",
+      "text": "呃…呃啊…",
+      "match_key": "呃呃啊",
+      "next_ids": [
+        "771430912"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呃…呃啊…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430912",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "不、不要…别，别用…我不想再…",
+      "text": "不、不要…别，别用…我不想再…",
+      "match_key": "不不要别别用我不想再",
+      "next_ids": [
+        "771430913"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不、不要…别，别用…我不想再…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430913",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "呵，我还以为你能坚持更久…说吧，说吧，小姑娘，说完，你就不会感到痛了…",
+      "text": "呵，我还以为你能坚持更久…说吧，说吧，小姑娘，说完，你就不会感到痛了…",
+      "match_key": "呵我还以为你能坚持更久说吧说吧小姑娘说完你就不会感到痛了",
+      "next_ids": [
+        "771430914"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呵，我还以为你能坚持更久…说吧，说吧，小姑娘，说完，你就不会感到痛了…",
+      "acting_prompt": "冷笑嘲讽，语速放缓、带着轻蔑与阴沉压迫感"
+    },
+    {
+      "id": "771430914",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "呜呜，我说，我说…求您了，靠近些，这事儿不该让旁人听到…",
+      "text": "呜呜，我说，我说…求您了，靠近些，这事儿不该让旁人听到…",
+      "match_key": "呜呜我说我说求您了靠近些这事儿不该让旁人听到",
+      "next_ids": [
+        "771430915"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呜呜，我说，我说…求您了，靠近些，这事儿不该让旁人听到…",
+      "acting_prompt": "语气低落恳切，声音微颤、带着焦急或哽咽感"
+    },
+    {
+      "id": "771430915",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "呵呵，你早这样，又何必受那么多苦呢…",
+      "text": "呵呵，你早这样，又何必受那么多苦呢…",
+      "match_key": "呵呵你早这样又何必受那么多苦呢",
+      "next_ids": [
+        "771430916"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呵呵，你早这样，又何必受那么多苦呢…",
+      "acting_prompt": "冷笑嘲讽，语速放缓、带着轻蔑与阴沉压迫感"
+    },
+    {
+      "id": "771430916",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "我知道…我知道错了…靠近些，我在您耳边说…",
+      "text": "我知道…我知道错了…靠近些，我在您耳边说…",
+      "match_key": "我知道我知道错了靠近些我在您耳边说",
+      "next_ids": [
+        "771430917"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我知道…我知道错了…靠近些，我在您耳边说…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430917",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "好了，说吧，你到底是…唔…",
+      "text": "好了，说吧，你到底是…唔…",
+      "match_key": "好了说吧你到底是唔",
+      "next_ids": [
+        "771430918"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "好了，说吧，你到底是…唔…",
+      "acting_prompt": "声音破碎颤抖、气若游丝，带着剧痛与临终窒息感"
+    },
+    {
+      "id": "771430918",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "呃…你…",
+      "text": "呃…你…",
+      "match_key": "呃你",
+      "next_ids": [
+        "771430919"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呃…你…",
+      "acting_prompt": "声音破碎颤抖、气若游丝，带着剧痛与临终窒息感"
+    },
+    {
+      "id": "771430919",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "行了行了，乖，放松点，不用紧张…别想着叫，叫不出来的，呼吸，呼吸——",
+      "text": "行了行了，乖，放松点，不用紧张…别想着叫，叫不出来的，呼吸，呼吸——",
+      "match_key": "行了行了乖放松点不用紧张别想着叫叫不出来的呼吸呼吸",
+      "next_ids": [
+        "771430920"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "行了行了，乖，放松点，不用紧张…别想着叫，叫不出来的，呼吸，呼吸——",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430920",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "呼吸，呼吸，对，不用害怕，可怜的家伙，头晕是正常的…",
+      "text": "呼吸，呼吸，对，不用害怕，可怜的家伙，头晕是正常的…",
+      "match_key": "呼吸呼吸对不用害怕可怜的家伙头晕是正常的",
+      "next_ids": [
+        "771430921"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呼吸，呼吸，对，不用害怕，可怜的家伙，头晕是正常的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430921",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "「屠夫」",
+      "is_black_screen": false,
+      "raw_text": "嗬——嗬——",
+      "text": "嗬——嗬——",
+      "match_key": "嗬嗬",
+      "next_ids": [
+        "771430922"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗬——嗬——",
+      "acting_prompt": "声音破碎颤抖、气若游丝，带着剧痛与临终窒息感"
+    },
+    {
+      "id": "771430922",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝…\\n而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+      "text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝… 而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+      "match_key": "你听到沉重的呼吸随着逐渐微弱的挣扎如水面的波纹消逝\\n而后是尚且温热却生机丧尽的肉体跌落在地的沉闷声响",
+      "next_ids": [
+        "771430923"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝… 而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+      "acting_prompt": "低沉平稳、富有电影质感的黑屏旁白语调，语速略慢"
+    },
+    {
+      "id": "771430923",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "走吧，一切都结束了。",
+      "text": "走吧，一切都结束了。",
+      "match_key": "走吧一切都结束了",
+      "next_ids": [
+        "771430924"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "走吧，一切都结束了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430924",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "没…没事吧。",
+      "text": "没…没事吧。",
+      "match_key": "没没事吧",
+      "next_ids": [
+        "771430925"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "没…没事吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430925",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "没事，我现在的心情可太——愉快了。哎呀，今天真有个适合越狱出逃的好天气啊！",
+      "text": "没事，我现在的心情可太——愉快了。哎呀，今天真有个适合越狱出逃的好天气啊！",
+      "match_key": "没事我现在的心情可太愉快了哎呀今天真有个适合越狱出逃的好天气啊",
+      "next_ids": [
+        "771430926"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "没事，我现在的心情可太——愉快了。哎呀，今天真有个适合越狱出逃的好天气啊！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430926",
+      "step_id": 7714309,
+      "step_title": "在一旁躲藏",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那就好，我…我们走吧！",
+      "text": "那就好，我…我们走吧！",
+      "match_key": "那就好我我们走吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那就好，我…我们走吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431301",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "走吧，从这边的暗道出去。",
+      "text": "走吧，从这边的暗道出去。",
+      "match_key": "走吧从这边的暗道出去",
+      "next_ids": [
+        "771431302"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "走吧，从这边的暗道出去。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431302",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "啊，密道居然就在这里，我还以为要原路返回呢…",
+      "text": "啊，密道居然就在这里，我还以为要原路返回呢…",
+      "match_key": "啊密道居然就在这里我还以为要原路返回呢",
+      "next_ids": [
+        "771431303"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "啊，密道居然就在这里，我还以为要原路返回呢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431303",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "哈哈，没想到吧。",
+      "text": "哈哈，没想到吧。",
+      "match_key": "哈哈没想到吧",
+      "next_ids": [
+        "771431304"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哈哈，没想到吧。",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771431304",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "「屠夫」大概也想不到，逃出去的密道其实就在他的房间后面，嗯…真是可惜，我差一点就能自己逃出去了。",
+      "text": "「屠夫」大概也想不到，逃出去的密道其实就在他的房间后面，嗯…真是可惜，我差一点就能自己逃出去了。",
+      "match_key": "屠夫大概也想不到逃出去的密道其实就在他的房间后面嗯真是可惜我差一点就能自己逃出去了",
+      "next_ids": [
+        "771431305"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「屠夫」大概也想不到，逃出去的密道其实就在他的房间后面，嗯…真是可惜，我差一点就能自己逃出去了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431305",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "还有这个盒子，我总能看见「屠夫」在研究这个盒子，看来里面装的应该也是什么重要的东西…好，把它拿走吧。",
+      "text": "还有这个盒子，我总能看见「屠夫」在研究这个盒子，看来里面装的应该也是什么重要的东西…好，把它拿走吧。",
+      "match_key": "还有这个盒子我总能看见屠夫在研究这个盒子看来里面装的应该也是什么重要的东西好把它拿走吧",
+      "next_ids": [
+        "771431306"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "还有这个盒子，我总能看见「屠夫」在研究这个盒子，看来里面装的应该也是什么重要的东西…好，把它拿走吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431306",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "说不定是什么古董，让兹梅伊看看好了…",
+      "text": "说不定是什么古董，让兹梅伊看看好了…",
+      "match_key": "说不定是什么古董让兹梅伊看看好了",
+      "next_ids": [
+        "771431307"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "说不定是什么古董，让兹梅伊看看好了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431307",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "毕竟谚语说得对：「偷走坏人偷走的东西，让被偷的人无处可寻！」",
+      "text": "毕竟谚语说得对：「偷走坏人偷走的东西，让被偷的人无处可寻！」",
+      "match_key": "毕竟谚语说得对偷走坏人偷走的东西让被偷的人无处可寻",
+      "next_ids": [
+        "771431308"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "毕竟谚语说得对：「偷走坏人偷走的东西，让被偷的人无处可寻！」",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431308",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "总觉得在索菲亚那里也听到过差不多的句子，等等，被偷的人也太可怜了吧！",
+      "text": "总觉得在索菲亚那里也听到过差不多的句子，等等，被偷的人也太可怜了吧！",
+      "match_key": "总觉得在索菲亚那里也听到过差不多的句子等等被偷的人也太可怜了吧",
+      "next_ids": [
+        "771431309"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "总觉得在索菲亚那里也听到过差不多的句子，等等，被偷的人也太可怜了吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431309",
+      "step_id": 7714310,
+      "step_title": "离开「伊兹梅洛」的据点",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "好了好了，再待下去可就不妙了，走吧，已经到了太阳和星星该从阴暗的洞窟里升起的时间了。",
+      "text": "好了好了，再待下去可就不妙了，走吧，已经到了太阳和星星该从阴暗的洞窟里升起的时间了。",
+      "match_key": "好了好了再待下去可就不妙了走吧已经到了太阳和星星该从阴暗的洞窟里升起的时间了",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "好了好了，再待下去可就不妙了，走吧，已经到了太阳和星星该从阴暗的洞窟里升起的时间了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431501",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…啊，葛列娃，葛列娃！你回来了，呜…",
+      "text": "…啊，葛列娃，葛列娃！你回来了，呜…",
+      "match_key": "啊葛列娃葛列娃你回来了呜",
+      "next_ids": [
+        "771431502"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…啊，葛列娃，葛列娃！你回来了，呜…",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431502",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "好了好了，小兔子…别哭了，这不是活着回来了吗，别让我们的朋友看了笑话。",
+      "text": "好了好了，小兔子…别哭了，这不是活着回来了吗，别让我们的朋友看了笑话。",
+      "match_key": "好了好了小兔子别哭了这不是活着回来了吗别让我们的朋友看了笑话",
+      "next_ids": [
+        "771431503"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "好了好了，小兔子…别哭了，这不是活着回来了吗，别让我们的朋友看了笑话。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431503",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#呜呜…{NICKNAME}，派蒙…真不知道要怎么感谢你们…",
+      "text": "呜呜…{NICKNAME}，派蒙…真不知道要怎么感谢你们…",
+      "match_key": "呜呜派蒙真不知道要怎么感谢你们",
+      "next_ids": [
+        "771431504"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呜呜…旅行者，派蒙…真不知道要怎么感谢你们…",
+      "acting_prompt": "语气低落恳切，声音微颤、带着焦急或哽咽感"
+    },
+    {
+      "id": "771431504",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "这、这样吧，我对我的尾巴还挺有自信的，除了小的时候曾经被冰刀划破过一次，都没受过什么伤…",
+      "text": "这、这样吧，我对我的尾巴还挺有自信的，除了小的时候曾经被冰刀划破过一次，都没受过什么伤…",
+      "match_key": "这这样吧我对我的尾巴还挺有自信的除了小的时候曾经被冰刀划破过一次都没受过什么伤",
+      "next_ids": [
+        "771431505"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这、这样吧，我对我的尾巴还挺有自信的，除了小的时候曾经被冰刀划破过一次，都没受过什么伤…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431505",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "还曾被「老阁下」夸奖过，「在兽怪里，这样毛茸茸的尾巴也相当少见啊…」，不如我就把我的尾巴割下作为谢礼…",
+      "text": "还曾被「老阁下」夸奖过，「在兽怪里，这样毛茸茸的尾巴也相当少见啊…」，不如我就把我的尾巴割下作为谢礼…",
+      "match_key": "还曾被老阁下夸奖过在兽怪里这样毛茸茸的尾巴也相当少见啊不如我就把我的尾巴割下作为谢礼",
+      "next_ids": [
+        "771431505-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "还曾被「老阁下」夸奖过，「在兽怪里，这样毛茸茸的尾巴也相当少见啊…」，不如我就把我的尾巴割下作为谢礼…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431506",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "尾巴，好耶，尾巴！",
+      "text": "尾巴，好耶，尾巴！",
+      "match_key": "尾巴好耶尾巴",
+      "next_ids": [
+        "771431507"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "尾巴，好耶，尾巴！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431507",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "不许要别人的尾巴啦！",
+      "text": "不许要别人的尾巴啦！",
+      "match_key": "不许要别人的尾巴啦",
+      "next_ids": [
+        "771431510"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "不许要别人的尾巴啦！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431508",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "抱歉，我是长尾巴派的…",
+      "text": "抱歉，我是长尾巴派的…",
+      "match_key": "抱歉我是长尾巴派的",
+      "next_ids": [
+        "771431509"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "抱歉，我是长尾巴派的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431509",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "还有长尾巴派和短尾巴派哦…不许要别人的尾巴啦！",
+      "text": "还有长尾巴派和短尾巴派哦…不许要别人的尾巴啦！",
+      "match_key": "还有长尾巴派和短尾巴派哦不许要别人的尾巴啦",
+      "next_ids": [
+        "771431510"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "还有长尾巴派和短尾巴派哦…不许要别人的尾巴啦！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431510",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "能成功把葛列娃救出来，我们就很开心了。",
+      "text": "能成功把葛列娃救出来，我们就很开心了。",
+      "match_key": "能成功把葛列娃救出来我们就很开心了",
+      "next_ids": [
+        "771431511"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "能成功把葛列娃救出来，我们就很开心了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431511",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "呜呜…",
+      "text": "呜呜…",
+      "match_key": "呜呜",
+      "next_ids": [
+        "771431512"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呜呜…",
+      "acting_prompt": "语气低落恳切，声音微颤、带着焦急或哽咽感"
+    },
+    {
+      "id": "771431512",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "小兔子，愿意哭是你的事，不过我可是个伤员哦，总不能一直站在这里吧…",
+      "text": "小兔子，愿意哭是你的事，不过我可是个伤员哦，总不能一直站在这里吧…",
+      "match_key": "小兔子愿意哭是你的事不过我可是个伤员哦总不能一直站在这里吧",
+      "next_ids": [
+        "771431513"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "小兔子，愿意哭是你的事，不过我可是个伤员哦，总不能一直站在这里吧…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431513",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "而且，我还有事要向兹梅伊和伊琳娜小姐说呢，哎呀，腰好痛，背好痛啊，跟你说，那个「屠夫」喔…",
+      "text": "而且，我还有事要向兹梅伊和伊琳娜小姐说呢，哎呀，腰好痛，背好痛啊，跟你说，那个「屠夫」喔…",
+      "match_key": "而且我还有事要向兹梅伊和伊琳娜小姐说呢哎呀腰好痛背好痛啊跟你说那个屠夫喔",
+      "next_ids": [
+        "771431514"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "而且，我还有事要向兹梅伊和伊琳娜小姐说呢，哎呀，腰好痛，背好痛啊，跟你说，那个「屠夫」喔…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431514",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "好了好了，我这就带你们回去。这次我有正经租一辆雪橇哦…一会儿就坐雪橇回去吧。",
+      "text": "好了好了，我这就带你们回去。这次我有正经租一辆雪橇哦…一会儿就坐雪橇回去吧。",
+      "match_key": "好了好了我这就带你们回去这次我有正经租一辆雪橇哦一会儿就坐雪橇回去吧",
+      "next_ids": [
+        "771431515"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "好了好了，我这就带你们回去。这次我有正经租一辆雪橇哦…一会儿就坐雪橇回去吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431515",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "还有那个「屠夫」…下次一定要把他好好揍一顿。",
+      "text": "还有那个「屠夫」…下次一定要把他好好揍一顿。",
+      "match_key": "还有那个屠夫下次一定要把他好好揍一顿",
+      "next_ids": [
+        "771431516"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "还有那个「屠夫」…下次一定要把他好好揍一顿。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431516",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "呃…",
+      "text": "呃…",
+      "match_key": "呃",
+      "next_ids": [
+        "771431517"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "呃…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431517",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "怎么了，派蒙？",
+      "text": "怎么了，派蒙？",
+      "match_key": "怎么了派蒙",
+      "next_ids": [
+        "771431518"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "怎么了，派蒙？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431519",
+      "step_id": 7714324,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "没什么没什么，我们快点回去吧！",
+      "text": "没什么没什么，我们快点回去吧！",
+      "match_key": "没什么没什么我们快点回去吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "没什么没什么，我们快点回去吧！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431101",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "？？？",
+      "is_black_screen": false,
+      "raw_text": "回到据点后，根据葛列娃在据点里的情报…兹梅伊慢慢将所有的信息都整合在了一起。",
+      "text": "回到据点后，根据葛列娃在据点里的情报…兹梅伊慢慢将所有的信息都整合在了一起。",
+      "match_key": "回到据点后根据葛列娃在据点里的情报兹梅伊慢慢将所有的信息都整合在了一起",
+      "next_ids": [
+        "771431102"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "回到据点后，根据葛列娃在据点里的情报…兹梅伊慢慢将所有的信息都整合在了一起。",
+      "acting_prompt": "低沉平稳、富有电影质感的黑屏旁白语调，语速略慢"
+    },
+    {
+      "id": "771431102",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "#首先，感谢{NICKNAME}和派蒙，救出了葛列娃小姐…葛列娃小姐是我们很重要的同伴…",
+      "text": "首先，感谢{NICKNAME}和派蒙，救出了葛列娃小姐…葛列娃小姐是我们很重要的同伴…",
+      "match_key": "首先感谢和派蒙救出了葛列娃小姐葛列娃小姐是我们很重要的同伴",
+      "next_ids": [
+        "771431103"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "首先，感谢旅行者和派蒙，救出了葛列娃小姐…葛列娃小姐是我们很重要的同伴…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431103",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "不管感谢多少次也不为过。",
+      "text": "不管感谢多少次也不为过。",
+      "match_key": "不管感谢多少次也不为过",
+      "next_ids": [
+        "771431104"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不管感谢多少次也不为过。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431104",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "嘿嘿，不用谢啦。",
+      "text": "嘿嘿，不用谢啦。",
+      "match_key": "嘿嘿不用谢啦",
+      "next_ids": [
+        "771431105"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "嘿嘿，不用谢啦。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431105",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "而葛列娃小姐…好点了吗，葛列娃小姐？",
+      "text": "而葛列娃小姐…好点了吗，葛列娃小姐？",
+      "match_key": "而葛列娃小姐好点了吗葛列娃小姐",
+      "next_ids": [
+        "771431106"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "而葛列娃小姐…好点了吗，葛列娃小姐？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431106",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "还没死透。",
+      "text": "还没死透。",
+      "match_key": "还没死透",
+      "next_ids": [
+        "771431107"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "还没死透。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431107",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "那就行，接下来，我们来聊聊整个事件吧。",
+      "text": "那就行，接下来，我们来聊聊整个事件吧。",
+      "match_key": "那就行接下来我们来聊聊整个事件吧",
+      "next_ids": [
+        "771431108"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那就行，接下来，我们来聊聊整个事件吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431108",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…一切得从数月前开始说起，数月前的某一夜，我们突然得到了「老阁下」罹患急病，陡然病故的消息。",
+      "text": "…一切得从数月前开始说起，数月前的某一夜，我们突然得到了「老阁下」罹患急病，陡然病故的消息。",
+      "match_key": "一切得从数月前开始说起数月前的某一夜我们突然得到了老阁下罹患急病陡然病故的消息",
+      "next_ids": [
+        "771431109"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…一切得从数月前开始说起，数月前的某一夜，我们突然得到了「老阁下」罹患急病，陡然病故的消息。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431109",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "是的，「老阁下」身板相当硬朗，而又有传言说，当晚最后见到他的人，不是别人，就是「小阁下」和「屠夫」…",
+      "text": "是的，「老阁下」身板相当硬朗，而又有传言说，当晚最后见到他的人，不是别人，就是「小阁下」和「屠夫」…",
+      "match_key": "是的老阁下身板相当硬朗而又有传言说当晚最后见到他的人不是别人就是小阁下和屠夫",
+      "next_ids": [
+        "771431110"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是的，「老阁下」身板相当硬朗，而又有传言说，当晚最后见到他的人，不是别人，就是「小阁下」和「屠夫」…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431110",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "老头子的病故，现在看来还真是疑点重重…",
+      "text": "老头子的病故，现在看来还真是疑点重重…",
+      "match_key": "老头子的病故现在看来还真是疑点重重",
+      "next_ids": [
+        "771431111"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "老头子的病故，现在看来还真是疑点重重…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431111",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "我十分有九分肯定，就是他们干的。",
+      "text": "我十分有九分肯定，就是他们干的。",
+      "match_key": "我十分有九分肯定就是他们干的",
+      "next_ids": [
+        "771431112"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我十分有九分肯定，就是他们干的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431112",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…其实「高桌」也有不少人这样怀疑，「老阁下」去世之后，底下的很多小帮派都乱了起来。",
+      "text": "…其实「高桌」也有不少人这样怀疑，「老阁下」去世之后，底下的很多小帮派都乱了起来。",
+      "match_key": "其实高桌也有不少人这样怀疑老阁下去世之后底下的很多小帮派都乱了起来",
+      "next_ids": [
+        "771431113"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…其实「高桌」也有不少人这样怀疑，「老阁下」去世之后，底下的很多小帮派都乱了起来。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431113",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "帮派成员背「律」的处分…比以往多上太多了。",
+      "text": "帮派成员背「律」的处分…比以往多上太多了。",
+      "match_key": "帮派成员背律的处分比以往多上太多了",
+      "next_ids": [
+        "771431114"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "帮派成员背「律」的处分…比以往多上太多了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431114",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "其中很多也与「伊兹梅洛」关系匪浅，与此同时，「伊兹梅洛」开始花大量摩拉实行某个计划，甚至不惜强行催债…",
+      "text": "其中很多也与「伊兹梅洛」关系匪浅，与此同时，「伊兹梅洛」开始花大量摩拉实行某个计划，甚至不惜强行催债…",
+      "match_key": "其中很多也与伊兹梅洛关系匪浅与此同时伊兹梅洛开始花大量摩拉实行某个计划甚至不惜强行催债",
+      "next_ids": [
+        "771431115"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "其中很多也与「伊兹梅洛」关系匪浅，与此同时，「伊兹梅洛」开始花大量摩拉实行某个计划，甚至不惜强行催债…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431115",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "是为了影域…",
+      "text": "是为了影域…",
+      "match_key": "是为了影域",
+      "next_ids": [
+        "771431116"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "是为了影域…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431116",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "是的，是为了打开影域，或者为了掌握打开影域的办法…",
+      "text": "是的，是为了打开影域，或者为了掌握打开影域的办法…",
+      "match_key": "是的是为了打开影域或者为了掌握打开影域的办法",
+      "next_ids": [
+        "771431117"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是的，是为了打开影域，或者为了掌握打开影域的办法…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431117",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "可是，掌握了这个技术有什么用？",
+      "text": "可是，掌握了这个技术有什么用？",
+      "match_key": "可是掌握了这个技术有什么用",
+      "next_ids": [
+        "771431118"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "可是，掌握了这个技术有什么用？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431118",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "「小阁下」，他想通过这样的手段…",
+      "text": "「小阁下」，他想通过这样的手段…",
+      "match_key": "小阁下他想通过这样的手段",
+      "next_ids": [
+        "771431119"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「小阁下」，他想通过这样的手段…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431119",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "来向上面的老爷们证明，妖精帮派也能掌握和能源协会等同的技术，他想拿这个当筹码，把「高桌」抵上轮盘台…",
+      "text": "来向上面的老爷们证明，妖精帮派也能掌握和能源协会等同的技术，他想拿这个当筹码，把「高桌」抵上轮盘台…",
+      "match_key": "来向上面的老爷们证明妖精帮派也能掌握和能源协会等同的技术他想拿这个当筹码把高桌抵上轮盘台",
+      "next_ids": [
+        "771431120"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "来向上面的老爷们证明，妖精帮派也能掌握和能源协会等同的技术，他想拿这个当筹码，把「高桌」抵上轮盘台…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431120",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "真的，他是这样想的？",
+      "text": "真的，他是这样想的？",
+      "match_key": "真的他是这样想的",
+      "next_ids": [
+        "771431121"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "真的，他是这样想的？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431121",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "我听到的消息是这样…和我们这些在炉灰里打滚就能满足的毛球不一样，人家有的可是想要把屁股坐进皇都评议会的野心。",
+      "text": "我听到的消息是这样…和我们这些在炉灰里打滚就能满足的毛球不一样，人家有的可是想要把屁股坐进皇都评议会的野心。",
+      "match_key": "我听到的消息是这样和我们这些在炉灰里打滚就能满足的毛球不一样人家有的可是想要把屁股坐进皇都评议会的野心",
+      "next_ids": [
+        "771431122"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我听到的消息是这样…和我们这些在炉灰里打滚就能满足的毛球不一样，人家有的可是想要把屁股坐进皇都评议会的野心。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431122",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "他走入歧途太深了，现在，他打开影域的机关已经搭建完成…",
+      "text": "他走入歧途太深了，现在，他打开影域的机关已经搭建完成…",
+      "match_key": "他走入歧途太深了现在他打开影域的机关已经搭建完成",
+      "next_ids": [
+        "771431123"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "他走入歧途太深了，现在，他打开影域的机关已经搭建完成…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431123",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "而「钥匙」，提纯后的晶矿制造出来的那个东西…也已经差不多完成了。",
+      "text": "而「钥匙」，提纯后的晶矿制造出来的那个东西…也已经差不多完成了。",
+      "match_key": "而钥匙提纯后的晶矿制造出来的那个东西也已经差不多完成了",
+      "next_ids": [
+        "771431124"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "而「钥匙」，提纯后的晶矿制造出来的那个东西…也已经差不多完成了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431124",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "只差把「钥匙」插入机关，转动一下，然后，「噗——」，影域就会像是被吸引出海面的鱼一样在这个世界浮出来。",
+      "text": "只差把「钥匙」插入机关，转动一下，然后，「噗——」，影域就会像是被吸引出海面的鱼一样在这个世界浮出来。",
+      "match_key": "只差把钥匙插入机关转动一下然后噗影域就会像是被吸引出海面的鱼一样在这个世界浮出来",
+      "next_ids": [
+        "771431125"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "只差把「钥匙」插入机关，转动一下，然后，「噗——」，影域就会像是被吸引出海面的鱼一样在这个世界浮出来。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431125",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "等等，所以那个盒子有什么用？「屠夫」的那个？",
+      "text": "等等，所以那个盒子有什么用？「屠夫」的那个？",
+      "match_key": "等等所以那个盒子有什么用屠夫的那个",
+      "next_ids": [
+        "771431126"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "等等，所以那个盒子有什么用？「屠夫」的那个？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431126",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "可能只是诸多备案中的一个，结果到最后也没用上，看来不是什么关键。",
+      "text": "可能只是诸多备案中的一个，结果到最后也没用上，看来不是什么关键。",
+      "match_key": "可能只是诸多备案中的一个结果到最后也没用上看来不是什么关键",
+      "next_ids": [
+        "771431127"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可能只是诸多备案中的一个，结果到最后也没用上，看来不是什么关键。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431127",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "那更像是个奇怪的收藏品，也许值点摩拉吧…这不重要，重要的是…",
+      "text": "那更像是个奇怪的收藏品，也许值点摩拉吧…这不重要，重要的是…",
+      "match_key": "那更像是个奇怪的收藏品也许值点摩拉吧这不重要重要的是",
+      "next_ids": [
+        "771431128"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那更像是个奇怪的收藏品，也许值点摩拉吧…这不重要，重要的是…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431128",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "…我们得阻止他，无论如何。",
+      "text": "…我们得阻止他，无论如何。",
+      "match_key": "我们得阻止他无论如何",
+      "next_ids": [
+        "771431129"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…我们得阻止他，无论如何。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431129",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "所以，现在的问题是…他会在哪里尝试打开影域呢…",
+      "text": "所以，现在的问题是…他会在哪里尝试打开影域呢…",
+      "match_key": "所以现在的问题是他会在哪里尝试打开影域呢",
+      "next_ids": [
+        "771431130"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "所以，现在的问题是…他会在哪里尝试打开影域呢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431130",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "葛列娃小姐…",
+      "text": "葛列娃小姐…",
+      "match_key": "葛列娃小姐",
+      "next_ids": [
+        "771431131"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "葛列娃小姐…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431131",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "在<color=#00E1FFFF>列车公墓</color>…进门的口令我也打听到了，是<color=#00E1FFFF>「埃迪普」</color>。",
+      "text": "在列车公墓…进门的口令我也打听到了，是「埃迪普」。",
+      "match_key": "在列车公墓进门的口令我也打听到了是埃迪普",
+      "next_ids": [
+        "771431132"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "在列车公墓…进门的口令我也打听到了，是「埃迪普」。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431132",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "列车公墓…居然是在那。",
+      "text": "列车公墓…居然是在那。",
+      "match_key": "列车公墓居然是在那",
+      "next_ids": [
+        "771431132-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "列车公墓…居然是在那。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431133",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "列车也会死吗…",
+      "text": "列车也会死吗…",
+      "match_key": "列车也会死吗",
+      "next_ids": [
+        "771431134"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "列车也会死吗…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431134",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "哈哈，这倒不会，列车公墓只是一个本地人才知道的俗称…",
+      "text": "哈哈，这倒不会，列车公墓只是一个本地人才知道的俗称…",
+      "match_key": "哈哈这倒不会列车公墓只是一个本地人才知道的俗称",
+      "next_ids": [
+        "771431139"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哈哈，这倒不会，列车公墓只是一个本地人才知道的俗称…",
+      "acting_prompt": "轻快带笑，语气放松自然"
+    },
+    {
+      "id": "771431135",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "列车公墓有列车鬼吗？",
+      "text": "列车公墓有列车鬼吗？",
+      "match_key": "列车公墓有列车鬼吗",
+      "next_ids": [
+        "771431136"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "列车公墓有列车鬼吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431136",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "葛列娃",
+      "is_black_screen": false,
+      "raw_text": "哼哼，说不定有幽灵列车呢…",
+      "text": "哼哼，说不定有幽灵列车呢…",
+      "match_key": "哼哼说不定有幽灵列车呢",
+      "next_ids": [
+        "771431137"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哼哼，说不定有幽灵列车呢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431137",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "啊？",
+      "text": "啊？",
+      "match_key": "啊",
+      "next_ids": [
+        "771431138"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "啊？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431138",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "别听她瞎说，列车公墓只是…只是一个本地人才知道的俗称…",
+      "text": "别听她瞎说，列车公墓只是…只是一个本地人才知道的俗称…",
+      "match_key": "别听她瞎说列车公墓只是只是一个本地人才知道的俗称",
+      "next_ids": [
+        "771431139"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "别听她瞎说，列车公墓只是…只是一个本地人才知道的俗称…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431139",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "嗯…那其实是一段开掘了一半的隧道，只不过因为一次影域灾害，导致隧道半塌，工程也停止了…",
+      "text": "嗯…那其实是一段开掘了一半的隧道，只不过因为一次影域灾害，导致隧道半塌，工程也停止了…",
+      "match_key": "嗯那其实是一段开掘了一半的隧道只不过因为一次影域灾害导致隧道半塌工程也停止了",
+      "next_ids": [
+        "771431140"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…那其实是一段开掘了一半的隧道，只不过因为一次影域灾害，导致隧道半塌，工程也停止了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431140",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "那之后，不知道为什么就变成废弃列车的囤积地了。",
+      "text": "那之后，不知道为什么就变成废弃列车的囤积地了。",
+      "match_key": "那之后不知道为什么就变成废弃列车的囤积地了",
+      "next_ids": [
+        "771431141"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那之后，不知道为什么就变成废弃列车的囤积地了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431141",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "原来是这样。",
+      "text": "原来是这样。",
+      "match_key": "原来是这样",
+      "next_ids": [
+        "771431142"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "原来是这样。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431142",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "若是在那个地方展开「影域」…若是一不小心失控，周围村镇的居民一定会被卷进去。",
+      "text": "若是在那个地方展开「影域」…若是一不小心失控，周围村镇的居民一定会被卷进去。",
+      "match_key": "若是在那个地方展开影域若是一不小心失控周围村镇的居民一定会被卷进去",
+      "next_ids": [
+        "771431143"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "若是在那个地方展开「影域」…若是一不小心失控，周围村镇的居民一定会被卷进去。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431143",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "不过要去那里得穿过极寒区…看来得准备一辆列车…",
+      "text": "不过要去那里得穿过极寒区…看来得准备一辆列车…",
+      "match_key": "不过要去那里得穿过极寒区看来得准备一辆列车",
+      "next_ids": [
+        "771431144"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不过要去那里得穿过极寒区…看来得准备一辆列车…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431144",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "列车租用的费用就由我们来出吧…",
+      "text": "列车租用的费用就由我们来出吧…",
+      "match_key": "列车租用的费用就由我们来出吧",
+      "next_ids": [
+        "771431145"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "列车租用的费用就由我们来出吧…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431145",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哦！公费旅游！",
+      "text": "哦！公费旅游！",
+      "match_key": "哦公费旅游",
+      "next_ids": [
+        "771431146"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哦！公费旅游！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431146",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "这倒也算不上是公费旅游啦…",
+      "text": "这倒也算不上是公费旅游啦…",
+      "match_key": "这倒也算不上是公费旅游啦",
+      "next_ids": [
+        "771431147"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "这倒也算不上是公费旅游啦…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431147",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "我知道啦…不过不管是「伊兹梅洛」还是「卢契烬」，租列车对你们来说好像都挺寻常的？",
+      "text": "我知道啦…不过不管是「伊兹梅洛」还是「卢契烬」，租列车对你们来说好像都挺寻常的？",
+      "match_key": "我知道啦不过不管是伊兹梅洛还是卢契烬租列车对你们来说好像都挺寻常的",
+      "next_ids": [
+        "771431148"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "我知道啦…不过不管是「伊兹梅洛」还是「卢契烬」，租列车对你们来说好像都挺寻常的？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431148",
+      "step_id": 7714311,
+      "step_title": "回到「卢契烬」的根据地",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "大家自有各自的门路…事不宜迟，赶快出发吧！",
+      "text": "大家自有各自的门路…事不宜迟，赶快出发吧！",
+      "match_key": "大家自有各自的门路事不宜迟赶快出发吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "大家自有各自的门路…事不宜迟，赶快出发吧！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431801",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哦…真的租来了！",
+      "text": "哦…真的租来了！",
+      "match_key": "哦真的租来了",
+      "next_ids": [
+        "771431802"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哦…真的租来了！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431802",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "那是当然啦，虽然「老阁下」已经去世，但是留下的人脉和情义不会断绝。",
+      "text": "那是当然啦，虽然「老阁下」已经去世，但是留下的人脉和情义不会断绝。",
+      "match_key": "那是当然啦虽然老阁下已经去世但是留下的人脉和情义不会断绝",
+      "next_ids": [
+        "771431803"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那是当然啦，虽然「老阁下」已经去世，但是留下的人脉和情义不会断绝。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431803",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「老阁下」去世之后，他留下的这些关系还能维持多久，就有点难说了，哎，不过那是将来的事…",
+      "text": "「老阁下」去世之后，他留下的这些关系还能维持多久，就有点难说了，哎，不过那是将来的事…",
+      "match_key": "老阁下去世之后他留下的这些关系还能维持多久就有点难说了哎不过那是将来的事",
+      "next_ids": [
+        "771431804"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「老阁下」去世之后，他留下的这些关系还能维持多久，就有点难说了，哎，不过那是将来的事…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431804",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "兹梅伊，伊琳娜，索菲亚…咦，葛列娃不来吗？",
+      "text": "兹梅伊，伊琳娜，索菲亚…咦，葛列娃不来吗？",
+      "match_key": "兹梅伊伊琳娜索菲亚咦葛列娃不来吗",
+      "next_ids": [
+        "771431805"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "兹梅伊，伊琳娜，索菲亚…咦，葛列娃不来吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431805",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…她伤得其实有点严重，还是让她好好休息吧。",
+      "text": "…她伤得其实有点严重，还是让她好好休息吧。",
+      "match_key": "她伤得其实有点严重还是让她好好休息吧",
+      "next_ids": [
+        "771431806"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…她伤得其实有点严重，还是让她好好休息吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431806",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "好吧，那就出发吧，去列车公墓。",
+      "text": "好吧，那就出发吧，去列车公墓。",
+      "match_key": "好吧那就出发吧去列车公墓",
+      "next_ids": [
+        "771431807"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "好吧，那就出发吧，去列车公墓。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431807",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "列车公墓…唉，没想到居然是在那里…",
+      "text": "列车公墓…唉，没想到居然是在那里…",
+      "match_key": "列车公墓唉没想到居然是在那里",
+      "next_ids": [
+        "771431808"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "列车公墓…唉，没想到居然是在那里…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431808",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "那里有什么不对吗？",
+      "text": "那里有什么不对吗？",
+      "match_key": "那里有什么不对吗",
+      "next_ids": [
+        "771431809"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那里有什么不对吗？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431809",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…倒也没什么，只不过，很久以前，我们还是孩子的时候，「老阁下」经常带我们到那里玩耍。",
+      "text": "…倒也没什么，只不过，很久以前，我们还是孩子的时候，「老阁下」经常带我们到那里玩耍。",
+      "match_key": "倒也没什么只不过很久以前我们还是孩子的时候老阁下经常带我们到那里玩耍",
+      "next_ids": [
+        "771431810"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…倒也没什么，只不过，很久以前，我们还是孩子的时候，「老阁下」经常带我们到那里玩耍。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431810",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我，伊琳娜…现在被称为「小阁下」的瓦西里，还有…被赶去了新基捷那边的鲁博夫…",
+      "text": "我，伊琳娜…现在被称为「小阁下」的瓦西里，还有…被赶去了新基捷那边的鲁博夫…",
+      "match_key": "我伊琳娜现在被称为小阁下的瓦西里还有被赶去了新基捷那边的鲁博夫",
+      "next_ids": [
+        "771431811"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我，伊琳娜…现在被称为「小阁下」的瓦西里，还有…被赶去了新基捷那边的鲁博夫…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431811",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "啊，鲁博夫现在是「雷穆索夫」的家主，不过他做事手脚有些不干净，我也很久没听到他的消息了…",
+      "text": "啊，鲁博夫现在是「雷穆索夫」的家主，不过他做事手脚有些不干净，我也很久没听到他的消息了…",
+      "match_key": "啊鲁博夫现在是雷穆索夫的家主不过他做事手脚有些不干净我也很久没听到他的消息了",
+      "next_ids": [
+        "771431812"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "啊，鲁博夫现在是「雷穆索夫」的家主，不过他做事手脚有些不干净，我也很久没听到他的消息了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431812",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "总之，我们四个人曾一起长大，但就像树分出去的枝杈那样越生长，末端的距离就越是遥远。",
+      "text": "总之，我们四个人曾一起长大，但就像树分出去的枝杈那样越生长，末端的距离就越是遥远。",
+      "match_key": "总之我们四个人曾一起长大但就像树分出去的枝杈那样越生长末端的距离就越是遥远",
+      "next_ids": [
+        "771431813"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "总之，我们四个人曾一起长大，但就像树分出去的枝杈那样越生长，末端的距离就越是遥远。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431813",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "每个人都有自己的方向…",
+      "text": "每个人都有自己的方向…",
+      "match_key": "每个人都有自己的方向",
+      "next_ids": [
+        "771431814"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "每个人都有自己的方向…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431814",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "是的，您说得对。",
+      "text": "是的，您说得对。",
+      "match_key": "是的您说得对",
+      "next_ids": [
+        "771431815"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是的，您说得对。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431815",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "但是歪斜的树枝该被剪去。",
+      "text": "但是歪斜的树枝该被剪去。",
+      "match_key": "但是歪斜的树枝该被剪去",
+      "next_ids": [
+        "771431816"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "但是歪斜的树枝该被剪去。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431816",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+      "text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+      "match_key": "没人能定义他人的道路是否歪斜我们可是帮派一只脚踏在影子里的货色我们又有什么权力去定义他人",
+      "next_ids": [
+        "771431817"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431817",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "只不过，我想，有时将我们与野兽区别开来的，或许只是那一点点的恻隐之心罢了。",
+      "text": "只不过，我想，有时将我们与野兽区别开来的，或许只是那一点点的恻隐之心罢了。",
+      "match_key": "只不过我想有时将我们与野兽区别开来的或许只是那一点点的恻隐之心罢了",
+      "next_ids": [
+        "771431818"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "只不过，我想，有时将我们与野兽区别开来的，或许只是那一点点的恻隐之心罢了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431818",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "恻隐之心？",
+      "text": "恻隐之心？",
+      "match_key": "恻隐之心",
+      "next_ids": [
+        "771431819"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "恻隐之心？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431819",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "其实就是「律」的第一句：「不当行不仁义之事。」",
+      "text": "其实就是「律」的第一句：「不当行不仁义之事。」",
+      "match_key": "其实就是律的第一句不当行不仁义之事",
+      "next_ids": [
+        "771431820"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "其实就是「律」的第一句：「不当行不仁义之事。」",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431820",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "虽然，仁义不仁义存乎一心…在我看来，人人都在为了自己奔忙，实在是没有照顾他者的闲心。",
+      "text": "虽然，仁义不仁义存乎一心…在我看来，人人都在为了自己奔忙，实在是没有照顾他者的闲心。",
+      "match_key": "虽然仁义不仁义存乎一心在我看来人人都在为了自己奔忙实在是没有照顾他者的闲心",
+      "next_ids": [
+        "771431821"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "虽然，仁义不仁义存乎一心…在我看来，人人都在为了自己奔忙，实在是没有照顾他者的闲心。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431821",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "只是人生中总有几个时刻，会面临足以改变道路方向的选择。",
+      "text": "只是人生中总有几个时刻，会面临足以改变道路方向的选择。",
+      "match_key": "只是人生中总有几个时刻会面临足以改变道路方向的选择",
+      "next_ids": [
+        "771431822"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "只是人生中总有几个时刻，会面临足以改变道路方向的选择。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431822",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "选择「为了自己，我可以伤害其他任何人」或者会觉得「啊，那些将被伤害的人何其无辜…实在是不忍心…」",
+      "text": "选择「为了自己，我可以伤害其他任何人」或者会觉得「啊，那些将被伤害的人何其无辜…实在是不忍心…」",
+      "match_key": "选择为了自己我可以伤害其他任何人或者会觉得啊那些将被伤害的人何其无辜实在是不忍心",
+      "next_ids": [
+        "771431823"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "选择「为了自己，我可以伤害其他任何人」或者会觉得「啊，那些将被伤害的人何其无辜…实在是不忍心…」",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431823",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "不忍心就是恻隐，恻隐是仁心，时常不忍心，你就会觉得自己仍然走在人应行的道路上。",
+      "text": "不忍心就是恻隐，恻隐是仁心，时常不忍心，你就会觉得自己仍然走在人应行的道路上。",
+      "match_key": "不忍心就是恻隐恻隐是仁心时常不忍心你就会觉得自己仍然走在人应行的道路上",
+      "next_ids": [
+        "771431824"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不忍心就是恻隐，恻隐是仁心，时常不忍心，你就会觉得自己仍然走在人应行的道路上。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431824",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "可只要一次，只要一次选择了前者，就会一而再再而三地踏破某条界限，到最后，再也无法回头了…",
+      "text": "可只要一次，只要一次选择了前者，就会一而再再而三地踏破某条界限，到最后，再也无法回头了…",
+      "match_key": "可只要一次只要一次选择了前者就会一而再再而三地踏破某条界限到最后再也无法回头了",
+      "next_ids": [
+        "771431825"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可只要一次，只要一次选择了前者，就会一而再再而三地踏破某条界限，到最后，再也无法回头了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431825",
+      "step_id": 7714325,
+      "step_title": "在列车上谈话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我想，瓦西里…他现在就在那条界限外，徘徊在伸手不见五指的黑暗里吧。",
+      "text": "我想，瓦西里…他现在就在那条界限外，徘徊在伸手不见五指的黑暗里吧。",
+      "match_key": "我想瓦西里他现在就在那条界限外徘徊在伸手不见五指的黑暗里吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我想，瓦西里…他现在就在那条界限外，徘徊在伸手不见五指的黑暗里吧。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431001",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "开门！我…呃，我们有重要的消息，要告诉「小阁下」。",
+      "text": "开门！我…呃，我们有重要的消息，要告诉「小阁下」。",
+      "match_key": "开门我呃我们有重要的消息要告诉小阁下",
+      "next_ids": [
+        "771431002"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "开门！我…呃，我们有重要的消息，要告诉「小阁下」。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431002",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "喂！口令是什么？",
+      "text": "喂！口令是什么？",
+      "match_key": "喂口令是什么",
+      "next_ids": [
+        "771431002-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "喂！口令是什么？",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431003",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "甜甜花酿鸡！",
+      "text": "甜甜花酿鸡！",
+      "match_key": "甜甜花酿鸡",
+      "next_ids": [
+        "771431004"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "甜甜花酿鸡！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431004",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "什么、什么东西？",
+      "text": "什么、什么东西？",
+      "match_key": "什么什么东西",
+      "next_ids": [
+        "771431005"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "什么、什么东西？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431005",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#不是，啊，{M#他}{F#她}是说，今天从天亮到现在还没吃东西，真想吃甜甜花酿鸡，没在说口令…呃…",
+      "text": "不是，啊，他是说，今天从天亮到现在还没吃东西，真想吃甜甜花酿鸡，没在说口令…呃…",
+      "match_key": "不是啊是说今天从天亮到现在还没吃东西真想吃甜甜花酿鸡没在说口令呃",
+      "next_ids": [
+        "771431006"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不是，啊，他是说，今天从天亮到现在还没吃东西，真想吃甜甜花酿鸡，没在说口令…呃…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431006",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "口令是「埃迪普」！",
+      "text": "口令是「埃迪普」！",
+      "match_key": "口令是埃迪普",
+      "next_ids": [
+        "771431013"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "口令是「埃迪普」！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431007",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "火水？",
+      "text": "火水？",
+      "match_key": "火水",
+      "next_ids": [
+        "771431008"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "火水？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431008",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "啊，确实好久没喝了…不过口令可不是这个！",
+      "text": "啊，确实好久没喝了…不过口令可不是这个！",
+      "match_key": "啊确实好久没喝了不过口令可不是这个",
+      "next_ids": [
+        "771431009"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "啊，确实好久没喝了…不过口令可不是这个！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431009",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "#不是，啊，{M#他}{F#她}是说，要请值班的大家喝火水呢，没在说口令…呃…",
+      "text": "不是，啊，他是说，要请值班的大家喝火水呢，没在说口令…呃…",
+      "match_key": "不是啊是说要请值班的大家喝火水呢没在说口令呃",
+      "next_ids": [
+        "771431010"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不是，啊，他是说，要请值班的大家喝火水呢，没在说口令…呃…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431010",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "口令是「埃迪普」！",
+      "text": "口令是「埃迪普」！",
+      "match_key": "口令是埃迪普",
+      "next_ids": [
+        "771431013"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "口令是「埃迪普」！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431011",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "埃迪普！",
+      "text": "埃迪普！",
+      "match_key": "埃迪普",
+      "next_ids": [
+        "771431012"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "埃迪普！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431012",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "嗯…没有问题。",
+      "text": "嗯…没有问题。",
+      "match_key": "嗯没有问题",
+      "next_ids": [
+        "771431013"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…没有问题。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431013",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "奇怪，口令虽然没有问题，但是没有预约通知…",
+      "text": "奇怪，口令虽然没有问题，但是没有预约通知…",
+      "match_key": "奇怪口令虽然没有问题但是没有预约通知",
+      "next_ids": [
+        "771431014"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "奇怪，口令虽然没有问题，但是没有预约通知…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431014",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "都说是紧急情报了。",
+      "text": "都说是紧急情报了。",
+      "match_key": "都说是紧急情报了",
+      "next_ids": [
+        "771431015"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "都说是紧急情报了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431015",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "好吧好吧，稍等，我把门打开…",
+      "text": "好吧好吧，稍等，我把门打开…",
+      "match_key": "好吧好吧稍等我把门打开",
+      "next_ids": [
+        "771431016"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "好吧好吧，稍等，我把门打开…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431016",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "咦…你们…",
+      "text": "咦…你们…",
+      "match_key": "咦你们",
+      "next_ids": [
+        "771431017"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "咦…你们…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431017",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "你们是…「卢契烬」！",
+      "text": "你们是…「卢契烬」！",
+      "match_key": "你们是卢契烬",
+      "next_ids": [
+        "771431018"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你们是…「卢契烬」！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431018",
+      "step_id": 7714312,
+      "step_title": "进入「列车墓地」",
+      "speaker": "「伊兹梅洛」看守",
+      "is_black_screen": false,
+      "raw_text": "敌袭！敌袭！",
+      "text": "敌袭！敌袭！",
+      "match_key": "敌袭敌袭",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "敌袭！敌袭！",
+      "acting_prompt": "情绪激动、提高音量，带着紧迫感或厉声呵斥"
+    },
+    {
+      "id": "771431401",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "往前走！快到了。",
+      "text": "往前走！快到了。",
+      "match_key": "往前走快到了",
+      "next_ids": [
+        "771431402"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "往前走！快到了。",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431402",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "…果然。",
+      "text": "…果然。",
+      "match_key": "果然",
+      "next_ids": [
+        "771431403"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…果然。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431403",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+      "text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+      "match_key": "那些装置启动装置这个浓度的影域能量还差最后一步",
+      "next_ids": [
+        "771431404"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431404",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "那我们还来得及。",
+      "text": "那我们还来得及。",
+      "match_key": "那我们还来得及",
+      "next_ids": [
+        "771431405"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "那我们还来得及。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431405",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "呵呵，还来得及。老头子最爱说这种话了，可世上哪有那么多来得及的事情。",
+      "text": "呵呵，还来得及。老头子最爱说这种话了，可世上哪有那么多来得及的事情。",
+      "match_key": "呵呵还来得及老头子最爱说这种话了可世上哪有那么多来得及的事情",
+      "next_ids": [
+        "771431406"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呵呵，还来得及。老头子最爱说这种话了，可世上哪有那么多来得及的事情。",
+      "acting_prompt": "冷笑嘲讽，语速放缓、带着轻蔑与阴沉压迫感"
+    },
+    {
+      "id": "771431406",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "你们还是来了，我亲爱的弟弟妹妹…",
+      "text": "你们还是来了，我亲爱的弟弟妹妹…",
+      "match_key": "你们还是来了我亲爱的弟弟妹妹",
+      "next_ids": [
+        "771431407"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你们还是来了，我亲爱的弟弟妹妹…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431407",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "难道…难道你就是？！",
+      "text": "难道…难道你就是？！",
+      "match_key": "难道难道你就是",
+      "next_ids": [
+        "771431408"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "难道…难道你就是？！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431408",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "对，瓦夏…「小阁下」，瓦西里·埃迪普·伊兹梅洛。",
+      "text": "对，瓦夏…「小阁下」，瓦西里·埃迪普·伊兹梅洛。",
+      "match_key": "对瓦夏小阁下瓦西里埃迪普伊兹梅洛",
+      "next_ids": [
+        "771431409"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "对，瓦夏…「小阁下」，瓦西里·埃迪普·伊兹梅洛。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431409",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "哦？还带来了外人。哪儿找来的打手？真是丢人啊，老头子不在了，想要出头，竟然还要找外人帮忙？",
+      "text": "哦？还带来了外人。哪儿找来的打手？真是丢人啊，老头子不在了，想要出头，竟然还要找外人帮忙？",
+      "match_key": "哦还带来了外人哪儿找来的打手真是丢人啊老头子不在了想要出头竟然还要找外人帮忙",
+      "next_ids": [
+        "771431410"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "哦？还带来了外人。哪儿找来的打手？真是丢人啊，老头子不在了，想要出头，竟然还要找外人帮忙？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431410",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…别再执迷不悟了！展开影域没有任何好处，只会带来更多伤亡！如果惊动了「冬契军」…那整个「高桌」就都完了！",
+      "text": "…别再执迷不悟了！展开影域没有任何好处，只会带来更多伤亡！如果惊动了「冬契军」…那整个「高桌」就都完了！",
+      "match_key": "别再执迷不悟了展开影域没有任何好处只会带来更多伤亡如果惊动了冬契军那整个高桌就都完了",
+      "next_ids": [
+        "771431411"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…别再执迷不悟了！展开影域没有任何好处，只会带来更多伤亡！如果惊动了「冬契军」…那整个「高桌」就都完了！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431411",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "停手吧，兄长，趁事情还没到最糟糕的情况…",
+      "text": "停手吧，兄长，趁事情还没到最糟糕的情况…",
+      "match_key": "停手吧兄长趁事情还没到最糟糕的情况",
+      "next_ids": [
+        "771431412"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "停手吧，兄长，趁事情还没到最糟糕的情况…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431412",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "现在还来得及。",
+      "text": "现在还来得及。",
+      "match_key": "现在还来得及",
+      "next_ids": [
+        "771431413"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "现在还来得及。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431413",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "闭嘴！兹梅伊，你懂什么…那老家伙想把自己在「高桌」的席位留给你，你以为我不知道吗？",
+      "text": "闭嘴！兹梅伊，你懂什么…那老家伙想把自己在「高桌」的席位留给你，你以为我不知道吗？",
+      "match_key": "闭嘴兹梅伊你懂什么那老家伙想把自己在高桌的席位留给你你以为我不知道吗",
+      "next_ids": [
+        "771431414"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "闭嘴！兹梅伊，你懂什么…那老家伙想把自己在「高桌」的席位留给你，你以为我不知道吗？",
+      "acting_prompt": "情绪激动、提高音量，带着紧迫感或厉声呵斥"
+    },
+    {
+      "id": "771431414",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "他让你当「高桌」议长，就因为你什么都不想要，也什么都改变不了。",
+      "text": "他让你当「高桌」议长，就因为你什么都不想要，也什么都改变不了。",
+      "match_key": "他让你当高桌议长就因为你什么都不想要也什么都改变不了",
+      "next_ids": [
+        "771431415"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "他让你当「高桌」议长，就因为你什么都不想要，也什么都改变不了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431415",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "呵，一直以来，我们妖精帮派就被人瞧不起…",
+      "text": "呵，一直以来，我们妖精帮派就被人瞧不起…",
+      "match_key": "呵一直以来我们妖精帮派就被人瞧不起",
+      "next_ids": [
+        "771431416"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "呵，一直以来，我们妖精帮派就被人瞧不起…",
+      "acting_prompt": "冷笑嘲讽，语速放缓、带着轻蔑与阴沉压迫感"
+    },
+    {
+      "id": "771431416",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "那些冬契军和能源协会不想做的烂差事，都交给「伊兹梅洛」去做。哎呀，列车轨道积雪了，这活就让「雷穆索夫」来！",
+      "text": "那些冬契军和能源协会不想做的烂差事，都交给「伊兹梅洛」去做。哎呀，列车轨道积雪了，这活就让「雷穆索夫」来！",
+      "match_key": "那些冬契军和能源协会不想做的烂差事都交给伊兹梅洛去做哎呀列车轨道积雪了这活就让雷穆索夫来",
+      "next_ids": [
+        "771431417"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那些冬契军和能源协会不想做的烂差事，都交给「伊兹梅洛」去做。哎呀，列车轨道积雪了，这活就让「雷穆索夫」来！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431417",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "那些可怜的冻得瑟瑟发抖的没钱没屋子的乞丐，好了，让他们去「卢契烬」报到吧！",
+      "text": "那些可怜的冻得瑟瑟发抖的没钱没屋子的乞丐，好了，让他们去「卢契烬」报到吧！",
+      "match_key": "那些可怜的冻得瑟瑟发抖的没钱没屋子的乞丐好了让他们去卢契烬报到吧",
+      "next_ids": [
+        "771431418"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那些可怜的冻得瑟瑟发抖的没钱没屋子的乞丐，好了，让他们去「卢契烬」报到吧！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431418",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "我们只是那些老爷们的一条狗！一条呼之即去召之即来的狗！",
+      "text": "我们只是那些老爷们的一条狗！一条呼之即去召之即来的狗！",
+      "match_key": "我们只是那些老爷们的一条狗一条呼之即去召之即来的狗",
+      "next_ids": [
+        "771431419"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我们只是那些老爷们的一条狗！一条呼之即去召之即来的狗！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431419",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "你不知道我带着弟兄们为了给上面的老爷们讨债打了多少无辜的人…为他们干过多少的脏活。",
+      "text": "你不知道我带着弟兄们为了给上面的老爷们讨债打了多少无辜的人…为他们干过多少的脏活。",
+      "match_key": "你不知道我带着弟兄们为了给上面的老爷们讨债打了多少无辜的人为他们干过多少的脏活",
+      "next_ids": [
+        "771431420"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你不知道我带着弟兄们为了给上面的老爷们讨债打了多少无辜的人…为他们干过多少的脏活。",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431420",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "可现在，马上一切都不一样了…我们那可怜的养父不是看重他的能源协会嘛。",
+      "text": "可现在，马上一切都不一样了…我们那可怜的养父不是看重他的能源协会嘛。",
+      "match_key": "可现在马上一切都不一样了我们那可怜的养父不是看重他的能源协会嘛",
+      "next_ids": [
+        "771431421"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可现在，马上一切都不一样了…我们那可怜的养父不是看重他的能源协会嘛。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431421",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "现在，能源协会能做的事，我「伊兹梅洛」能做，能源协会做不了的事，我「伊兹梅洛」照样能做！",
+      "text": "现在，能源协会能做的事，我「伊兹梅洛」能做，能源协会做不了的事，我「伊兹梅洛」照样能做！",
+      "match_key": "现在能源协会能做的事我伊兹梅洛能做能源协会做不了的事我伊兹梅洛照样能做",
+      "next_ids": [
+        "771431422"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "现在，能源协会能做的事，我「伊兹梅洛」能做，能源协会做不了的事，我「伊兹梅洛」照样能做！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431422",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "「高桌」？那过家家的会议你们去玩吧！什么「律」，不过是老头圈在我们脖子上的狗绳罢了！",
+      "text": "「高桌」？那过家家的会议你们去玩吧！什么「律」，不过是老头圈在我们脖子上的狗绳罢了！",
+      "match_key": "高桌那过家家的会议你们去玩吧什么律不过是老头圈在我们脖子上的狗绳罢了",
+      "next_ids": [
+        "771431423"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「高桌」？那过家家的会议你们去玩吧！什么「律」，不过是老头圈在我们脖子上的狗绳罢了！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431423",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "瓦西里！",
+      "text": "瓦西里！",
+      "match_key": "瓦西里",
+      "next_ids": [
+        "771431424"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "瓦西里！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431424",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "抱歉，我还忘了这里真有条狗在呢！",
+      "text": "抱歉，我还忘了这里真有条狗在呢！",
+      "match_key": "抱歉我还忘了这里真有条狗在呢",
+      "next_ids": [
+        "771431425"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "抱歉，我还忘了这里真有条狗在呢！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431425",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "老头自己也当了一辈子的狗，哼，在「谧源所」的时候当狗，就算成了能源协会的会长，又是「高桌」的议长…",
+      "text": "老头自己也当了一辈子的狗，哼，在「谧源所」的时候当狗，就算成了能源协会的会长，又是「高桌」的议长…",
+      "match_key": "老头自己也当了一辈子的狗哼在谧源所的时候当狗就算成了能源协会的会长又是高桌的议长",
+      "next_ids": [
+        "771431426"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "老头自己也当了一辈子的狗，哼，在「谧源所」的时候当狗，就算成了能源协会的会长，又是「高桌」的议长…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431426",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "真光鲜啊，可不也还是给别人当狗吗，那天晚上…我再次向他恳求，让我接手他真正的事业…",
+      "text": "真光鲜啊，可不也还是给别人当狗吗，那天晚上…我再次向他恳求，让我接手他真正的事业…",
+      "match_key": "真光鲜啊可不也还是给别人当狗吗那天晚上我再次向他恳求让我接手他真正的事业",
+      "next_ids": [
+        "771431427"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "真光鲜啊，可不也还是给别人当狗吗，那天晚上…我再次向他恳求，让我接手他真正的事业…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431427",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "可是他却说：「使命已经完成了，我已经找到想要在影域中找到的东西，以后即使是能源协会也不会过多参与影域之事…」",
+      "text": "可是他却说：「使命已经完成了，我已经找到想要在影域中找到的东西，以后即使是能源协会也不会过多参与影域之事…」",
+      "match_key": "可是他却说使命已经完成了我已经找到想要在影域中找到的东西以后即使是能源协会也不会过多参与影域之事",
+      "next_ids": [
+        "771431428"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可是他却说：「使命已经完成了，我已经找到想要在影域中找到的东西，以后即使是能源协会也不会过多参与影域之事…」",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431428",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+      "text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+      "match_key": "开什么玩笑拥有这样的力量却什么都不去做那我们呢我们做那些脏活累活到底算什么",
+      "next_ids": [
+        "771431429"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431429",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "等到、等到我回过神来…老头已经…呵…呵呵…",
+      "text": "等到、等到我回过神来…老头已经…呵…呵呵…",
+      "match_key": "等到等到我回过神来老头已经呵呵呵",
+      "next_ids": [
+        "771431430"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "等到、等到我回过神来…老头已经…呵…呵呵…",
+      "acting_prompt": "冷笑嘲讽，语速放缓、带着轻蔑与阴沉压迫感"
+    },
+    {
+      "id": "771431430",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "…果然是你。",
+      "text": "…果然是你。",
+      "match_key": "果然是你",
+      "next_ids": [
+        "771431431"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…果然是你。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431431",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "是啊，是我，现在，老头已经没了，再没有人能挡在我的面前！",
+      "text": "是啊，是我，现在，老头已经没了，再没有人能挡在我的面前！",
+      "match_key": "是啊是我现在老头已经没了再没有人能挡在我的面前",
+      "next_ids": [
+        "771431432"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是啊，是我，现在，老头已经没了，再没有人能挡在我的面前！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431432",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "我将在真正的议会厅里有一席之地！只要我在，至冬的牌桌边上，就将永远有「伊兹梅洛」的一个位置。",
+      "text": "我将在真正的议会厅里有一席之地！只要我在，至冬的牌桌边上，就将永远有「伊兹梅洛」的一个位置。",
+      "match_key": "我将在真正的议会厅里有一席之地只要我在至冬的牌桌边上就将永远有伊兹梅洛的一个位置",
+      "next_ids": [
+        "771431433"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我将在真正的议会厅里有一席之地！只要我在，至冬的牌桌边上，就将永远有「伊兹梅洛」的一个位置。",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431433",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "我要让那些老爷们知道。我，瓦西里·伊兹梅洛，不是什么「尼古拉耶维奇」！也不是什么「小阁下」！",
+      "text": "我要让那些老爷们知道。我，瓦西里·伊兹梅洛，不是什么「尼古拉耶维奇」！也不是什么「小阁下」！",
+      "match_key": "我要让那些老爷们知道我瓦西里伊兹梅洛不是什么尼古拉耶维奇也不是什么小阁下",
+      "next_ids": [
+        "771431434"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我要让那些老爷们知道。我，瓦西里·伊兹梅洛，不是什么「尼古拉耶维奇」！也不是什么「小阁下」！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431434",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "来吧！我迂腐愚昧的弟弟妹妹们啊！你们无法与我一同见证那个「伊兹梅洛」之名闪耀的未来了！",
+      "text": "来吧！我迂腐愚昧的弟弟妹妹们啊！你们无法与我一同见证那个「伊兹梅洛」之名闪耀的未来了！",
+      "match_key": "来吧我迂腐愚昧的弟弟妹妹们啊你们无法与我一同见证那个伊兹梅洛之名闪耀的未来了",
+      "next_ids": [
+        "771431435"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "来吧！我迂腐愚昧的弟弟妹妹们啊！你们无法与我一同见证那个「伊兹梅洛」之名闪耀的未来了！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431435",
+      "step_id": 7714314,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "「伊兹梅洛」们，向我证明你们的价值吧！你们的牺牲将被铭记！",
+      "text": "「伊兹梅洛」们，向我证明你们的价值吧！你们的牺牲将被铭记！",
+      "match_key": "伊兹梅洛们向我证明你们的价值吧你们的牺牲将被铭记",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「伊兹梅洛」们，向我证明你们的价值吧！你们的牺牲将被铭记！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431701",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "别再胡闹了，瓦夏，这样下去整个矿洞都会坍塌的！周围的人都会死！",
+      "text": "别再胡闹了，瓦夏，这样下去整个矿洞都会坍塌的！周围的人都会死！",
+      "match_key": "别再胡闹了瓦夏这样下去整个矿洞都会坍塌的周围的人都会死",
+      "next_ids": [
+        "771431702"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "别再胡闹了，瓦夏，这样下去整个矿洞都会坍塌的！周围的人都会死！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431702",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "胡闹？这是我策划了几年的计划！",
+      "text": "胡闹？这是我策划了几年的计划！",
+      "match_key": "胡闹这是我策划了几年的计划",
+      "next_ids": [
+        "771431703"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "胡闹？这是我策划了几年的计划！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431703",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "我要让像我们这样的人…向前一步，你们都不行，只有我，只有我可以！",
+      "text": "我要让像我们这样的人…向前一步，你们都不行，只有我，只有我可以！",
+      "match_key": "我要让像我们这样的人向前一步你们都不行只有我只有我可以",
+      "next_ids": [
+        "771431704"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我要让像我们这样的人…向前一步，你们都不行，只有我，只有我可以！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431704",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "…「小阁下」。",
+      "text": "…「小阁下」。",
+      "match_key": "小阁下",
+      "next_ids": [
+        "771431705"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "…「小阁下」。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431705",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "不许这样叫我！我会完成老头儿无法完成的伟业，让别人叫我「瓦西里阁下」…",
+      "text": "不许这样叫我！我会完成老头儿无法完成的伟业，让别人叫我「瓦西里阁下」…",
+      "match_key": "不许这样叫我我会完成老头儿无法完成的伟业让别人叫我瓦西里阁下",
+      "next_ids": [
+        "771431706"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "不许这样叫我！我会完成老头儿无法完成的伟业，让别人叫我「瓦西里阁下」…",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431706",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "以后有人说起老头，说起尼古拉·帕克汗·伊兹梅洛，就会称呼他「瓦西里阁下」的父亲！",
+      "text": "以后有人说起老头，说起尼古拉·帕克汗·伊兹梅洛，就会称呼他「瓦西里阁下」的父亲！",
+      "match_key": "以后有人说起老头说起尼古拉帕克汗伊兹梅洛就会称呼他瓦西里阁下的父亲",
+      "next_ids": [
+        "771431707"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "以后有人说起老头，说起尼古拉·帕克汗·伊兹梅洛，就会称呼他「瓦西里阁下」的父亲！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431707",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "我将…超越他，我将…",
+      "text": "我将…超越他，我将…",
+      "match_key": "我将超越他我将",
+      "next_ids": [
+        "771431708"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我将…超越他，我将…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431708",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "可是影域太危险了…你不该动这个，影域一旦失控，你会把你自己也害死的！",
+      "text": "可是影域太危险了…你不该动这个，影域一旦失控，你会把你自己也害死的！",
+      "match_key": "可是影域太危险了你不该动这个影域一旦失控你会把你自己也害死的",
+      "next_ids": [
+        "771431709"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可是影域太危险了…你不该动这个，影域一旦失控，你会把你自己也害死的！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431709",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "你还有别的办法吗？这件事情对你，对我，对整个家族都是对的。都是有益的！",
+      "text": "你还有别的办法吗？这件事情对你，对我，对整个家族都是对的。都是有益的！",
+      "match_key": "你还有别的办法吗这件事情对你对我对整个家族都是对的都是有益的",
+      "next_ids": [
+        "771431710"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "你还有别的办法吗？这件事情对你，对我，对整个家族都是对的。都是有益的！",
+      "acting_prompt": "压抑多年的怨恨爆发，咬牙切齿、语速略加快、充满偏执与讥讽"
+    },
+    {
+      "id": "771431710",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "一定还有其他的方式…",
+      "text": "一定还有其他的方式…",
+      "match_key": "一定还有其他的方式",
+      "next_ids": [
+        "771431711"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "一定还有其他的方式…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431711",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "用什么狗屁，只能骗自己的「律」？还用老头儿那一套？",
+      "text": "用什么狗屁，只能骗自己的「律」？还用老头儿那一套？",
+      "match_key": "用什么狗屁只能骗自己的律还用老头儿那一套",
+      "next_ids": [
+        "771431712"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "用什么狗屁，只能骗自己的「律」？还用老头儿那一套？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431712",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "他花了一辈子苦心经营，最后不还是死了。",
+      "text": "他花了一辈子苦心经营，最后不还是死了。",
+      "match_key": "他花了一辈子苦心经营最后不还是死了",
+      "next_ids": [
+        "771431713"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "他花了一辈子苦心经营，最后不还是死了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431713",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "死在了我手上…像是每个人都会经历的那样…走向无可挽回的死亡。",
+      "text": "死在了我手上…像是每个人都会经历的那样…走向无可挽回的死亡。",
+      "match_key": "死在了我手上像是每个人都会经历的那样走向无可挽回的死亡",
+      "next_ids": [
+        "771431714"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "死在了我手上…像是每个人都会经历的那样…走向无可挽回的死亡。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431714",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "瓦夏…",
+      "text": "瓦夏…",
+      "match_key": "瓦夏",
+      "next_ids": [
+        "771431715"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "瓦夏…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431715",
+      "step_id": 7714317,
+      "step_title": "与瓦西里对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "那个古板的老头…我会向他证明，我的道路才是对的。",
+      "text": "那个古板的老头…我会向他证明，我的道路才是对的。",
+      "match_key": "那个古板的老头我会向他证明我的道路才是对的",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那个古板的老头…我会向他证明，我的道路才是对的。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431901",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "为什么…为什么总是…距离我想要的…只差那一步？",
+      "text": "为什么…为什么总是…距离我想要的…只差那一步？",
+      "match_key": "为什么为什么总是距离我想要的只差那一步",
+      "next_ids": [
+        "771431902"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "为什么…为什么总是…距离我想要的…只差那一步？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431902",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "我看不到…我看不到了…好、好黑。",
+      "text": "我看不到…我看不到了…好、好黑。",
+      "match_key": "我看不到我看不到了好好黑",
+      "next_ids": [
+        "771431903"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我看不到…我看不到了…好、好黑。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431903",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "啊…想起来了，小时候…有一次，我藏得太深，竟然找不到出去的路…",
+      "text": "啊…想起来了，小时候…有一次，我藏得太深，竟然找不到出去的路…",
+      "match_key": "啊想起来了小时候有一次我藏得太深竟然找不到出去的路",
+      "next_ids": [
+        "771431904"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "啊…想起来了，小时候…有一次，我藏得太深，竟然找不到出去的路…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431904",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "那个时候…我真的很害怕，以为自己再也走不出去了…最后是谁…是谁…",
+      "text": "那个时候…我真的很害怕，以为自己再也走不出去了…最后是谁…是谁…",
+      "match_key": "那个时候我真的很害怕以为自己再也走不出去了最后是谁是谁",
+      "next_ids": [
+        "771431905"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "那个时候…我真的很害怕，以为自己再也走不出去了…最后是谁…是谁…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431905",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "是我和伊琳娜，瓦夏，我们喊着你的名字，找到了你。",
+      "text": "是我和伊琳娜，瓦夏，我们喊着你的名字，找到了你。",
+      "match_key": "是我和伊琳娜瓦夏我们喊着你的名字找到了你",
+      "next_ids": [
+        "771431906"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是我和伊琳娜，瓦夏，我们喊着你的名字，找到了你。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431906",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "是啊…",
+      "text": "是啊…",
+      "match_key": "是啊",
+      "next_ids": [
+        "771431907"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "是啊…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431907",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "兹梅伊…你在吗…",
+      "text": "兹梅伊…你在吗…",
+      "match_key": "兹梅伊你在吗",
+      "next_ids": [
+        "771431908"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "兹梅伊…你在吗…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431908",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我在…我和伊琳娜，都在…",
+      "text": "我在…我和伊琳娜，都在…",
+      "match_key": "我在我和伊琳娜都在",
+      "next_ids": [
+        "771431909"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我在…我和伊琳娜，都在…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431910",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "瓦西里",
+      "is_black_screen": false,
+      "raw_text": "带我走，这里…什么都看不见，兹梅伊，带我走吧…",
+      "text": "带我走，这里…什么都看不见，兹梅伊，带我走吧…",
+      "match_key": "带我走这里什么都看不见兹梅伊带我走吧",
+      "next_ids": [
+        "771431911"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "带我走，这里…什么都看不见，兹梅伊，带我走吧…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431911",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "装置已经关停了！",
+      "text": "装置已经关停了！",
+      "match_key": "装置已经关停了",
+      "next_ids": [
+        "771431912"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "装置已经关停了！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431912",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "呼，真是惊险…吓死我了…我还以为…",
+      "text": "呼，真是惊险…吓死我了…我还以为…",
+      "match_key": "呼真是惊险吓死我了我还以为",
+      "next_ids": [
+        "771431913"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "呼，真是惊险…吓死我了…我还以为…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431913",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "哇，怎么回事？",
+      "text": "哇，怎么回事？",
+      "match_key": "哇怎么回事",
+      "next_ids": [
+        "771431914"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "哇，怎么回事？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431914",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "可能是影域影响到了这里的物理结构，这隧道以前就这么塌过一次！",
+      "text": "可能是影域影响到了这里的物理结构，这隧道以前就这么塌过一次！",
+      "match_key": "可能是影域影响到了这里的物理结构这隧道以前就这么塌过一次",
+      "next_ids": [
+        "771431915"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "可能是影域影响到了这里的物理结构，这隧道以前就这么塌过一次！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431915",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "瓦夏…瓦夏…",
+      "text": "瓦夏…瓦夏…",
+      "match_key": "瓦夏瓦夏",
+      "next_ids": [
+        "771431916"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "瓦夏…瓦夏…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431916",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "快，是时候离开了。",
+      "text": "快，是时候离开了。",
+      "match_key": "快是时候离开了",
+      "next_ids": [
+        "771431917"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "快，是时候离开了。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431917",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "走吧，兹梅伊。",
+      "text": "走吧，兹梅伊。",
+      "match_key": "走吧兹梅伊",
+      "next_ids": [
+        "771431918"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "走吧，兹梅伊。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771431918",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "走这边！可以出去！",
+      "text": "走这边！可以出去！",
+      "match_key": "走这边可以出去",
+      "next_ids": [
+        "771431919"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "走这边！可以出去！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771431919",
+      "step_id": 7714319,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "该回收的东西已经回收了…走吧！",
+      "text": "该回收的东西已经回收了…走吧！",
+      "match_key": "该回收的东西已经回收了走吧",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "该回收的东西已经回收了…走吧！",
+      "acting_prompt": "语气强烈干脆、带惊呼或强调"
+    },
+    {
+      "id": "771430501",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "震动已经停止…看来影域造成的影响也逐渐平息了…",
+      "text": "震动已经停止…看来影域造成的影响也逐渐平息了…",
+      "match_key": "震动已经停止看来影域造成的影响也逐渐平息了",
+      "next_ids": [
+        "771430502"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "震动已经停止…看来影域造成的影响也逐渐平息了…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430502",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "「伊兹梅洛」的事件就这样结束了…瓦夏如果掌握了打开影域的技术，恐怕整个「高桌」都要被拉着一起陪葬。",
+      "text": "「伊兹梅洛」的事件就这样结束了…瓦夏如果掌握了打开影域的技术，恐怕整个「高桌」都要被拉着一起陪葬。",
+      "match_key": "伊兹梅洛的事件就这样结束了瓦夏如果掌握了打开影域的技术恐怕整个高桌都要被拉着一起陪葬",
+      "next_ids": [
+        "771430503"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "「伊兹梅洛」的事件就这样结束了…瓦夏如果掌握了打开影域的技术，恐怕整个「高桌」都要被拉着一起陪葬。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430503",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "我谨代表妖精帮派联合会「高桌」，「卢契烬」，以及因为瓦夏这番行为而影响到的市民们，再次向您表示感谢…",
+      "text": "我谨代表妖精帮派联合会「高桌」，「卢契烬」，以及因为瓦夏这番行为而影响到的市民们，再次向您表示感谢…",
+      "match_key": "我谨代表妖精帮派联合会高桌卢契烬以及因为瓦夏这番行为而影响到的市民们再次向您表示感谢",
+      "next_ids": [
+        "771430504"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "我谨代表妖精帮派联合会「高桌」，「卢契烬」，以及因为瓦夏这番行为而影响到的市民们，再次向您表示感谢…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430504",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "#{NICKNAME}，派蒙，如果没有二位的帮助，一切不会如此顺利。",
+      "text": "{NICKNAME}，派蒙，如果没有二位的帮助，一切不会如此顺利。",
+      "match_key": "派蒙如果没有二位的帮助一切不会如此顺利",
+      "next_ids": [
+        "771430505"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "旅行者，派蒙，如果没有二位的帮助，一切不会如此顺利。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430505",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "伊琳娜",
+      "is_black_screen": false,
+      "raw_text": "伊琳娜，向二位表示感谢。",
+      "text": "伊琳娜，向二位表示感谢。",
+      "match_key": "伊琳娜向二位表示感谢",
+      "next_ids": [
+        "771430506"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "伊琳娜，向二位表示感谢。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430506",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "嗯…「卢契烬」的索菲亚，啊，还有葛列娃，我代替葛列娃向你们道谢。",
+      "text": "嗯…「卢契烬」的索菲亚，啊，还有葛列娃，我代替葛列娃向你们道谢。",
+      "match_key": "嗯卢契烬的索菲亚啊还有葛列娃我代替葛列娃向你们道谢",
+      "next_ids": [
+        "771430507"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "嗯…「卢契烬」的索菲亚，啊，还有葛列娃，我代替葛列娃向你们道谢。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430507",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "嘿嘿…不用谢啦…",
+      "text": "嘿嘿…不用谢啦…",
+      "match_key": "嘿嘿不用谢啦",
+      "next_ids": [
+        "771430508"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "嘿嘿…不用谢啦…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430508",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "不过，「小阁下」已经…那剩下的「伊兹梅洛」怎么办呢？",
+      "text": "不过，「小阁下」已经…那剩下的「伊兹梅洛」怎么办呢？",
+      "match_key": "不过小阁下已经那剩下的伊兹梅洛怎么办呢",
+      "next_ids": [
+        "771430509"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "不过，「小阁下」已经…那剩下的「伊兹梅洛」怎么办呢？",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430509",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "后续的事宜，「高桌」会出决议进行处理的，您已经帮了我们许多，这些小事就不劳烦你们的双手。",
+      "text": "后续的事宜，「高桌」会出决议进行处理的，您已经帮了我们许多，这些小事就不劳烦你们的双手。",
+      "match_key": "后续的事宜高桌会出决议进行处理的您已经帮了我们许多这些小事就不劳烦你们的双手",
+      "next_ids": [
+        "771430510"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "后续的事宜，「高桌」会出决议进行处理的，您已经帮了我们许多，这些小事就不劳烦你们的双手。",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430510",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "处理完这些事可能需要一段时间…如果可以的话，请稍后到炉灰区来吧…可别忘了二位的薄礼…",
+      "text": "处理完这些事可能需要一段时间…如果可以的话，请稍后到炉灰区来吧…可别忘了二位的薄礼…",
+      "match_key": "处理完这些事可能需要一段时间如果可以的话请稍后到炉灰区来吧可别忘了二位的薄礼",
+      "next_ids": [
+        "771430511"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "处理完这些事可能需要一段时间…如果可以的话，请稍后到炉灰区来吧…可别忘了二位的薄礼…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430511",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "对哦！",
+      "text": "对哦！",
+      "match_key": "对哦",
+      "next_ids": [
+        "771430512"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "对哦！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430512",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "要是你们乐意，一定要常来坐坐，我…我可以把尾巴给你们摸！",
+      "text": "要是你们乐意，一定要常来坐坐，我…我可以把尾巴给你们摸！",
+      "match_key": "要是你们乐意一定要常来坐坐我我可以把尾巴给你们摸",
+      "next_ids": [
+        "771430512-player"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "要是你们乐意，一定要常来坐坐，我…我可以把尾巴给你们摸！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430513",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "尾巴，吼吼，尾巴！",
+      "text": "尾巴，吼吼，尾巴！",
+      "match_key": "尾巴吼吼尾巴",
+      "next_ids": [
+        "771430514"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "尾巴，吼吼，尾巴！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430514",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "说起尾巴你就很奇怪欸——",
+      "text": "说起尾巴你就很奇怪欸——",
+      "match_key": "说起尾巴你就很奇怪欸",
+      "next_ids": [
+        "771430518"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "说起尾巴你就很奇怪欸——",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430515",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "旅人",
+      "is_black_screen": false,
+      "raw_text": "不为了尾巴也会去的…",
+      "text": "不为了尾巴也会去的…",
+      "match_key": "不为了尾巴也会去的",
+      "next_ids": [
+        "771430516"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "不为了尾巴也会去的…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430516",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "索菲亚",
+      "is_black_screen": false,
+      "raw_text": "咦，我的尾巴这么没有吸引力吗…",
+      "text": "咦，我的尾巴这么没有吸引力吗…",
+      "match_key": "咦我的尾巴这么没有吸引力吗",
+      "next_ids": [
+        "771430517"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "咦，我的尾巴这么没有吸引力吗…",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430517",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "不是这个意思啦！",
+      "text": "不是这个意思啦！",
+      "match_key": "不是这个意思啦",
+      "next_ids": [
+        "771430518"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "不是这个意思啦！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430518",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "派蒙",
+      "is_black_screen": false,
+      "raw_text": "咳咳，我们一定会登门拜访的！",
+      "text": "咳咳，我们一定会登门拜访的！",
+      "match_key": "咳咳我们一定会登门拜访的",
+      "next_ids": [
+        "771430519"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "tts_text": "咳咳，我们一定会登门拜访的！",
+      "acting_prompt": ""
+    },
+    {
+      "id": "771430519",
+      "step_id": 7714326,
+      "step_title": "与「卢契烬」们对话",
+      "speaker": "兹梅伊",
+      "is_black_screen": false,
+      "raw_text": "欢迎，我们会永远欢迎二位，「卢契烬」的朋友。",
+      "text": "欢迎，我们会永远欢迎二位，「卢契烬」的朋友。",
+      "match_key": "欢迎我们会永远欢迎二位卢契烬的朋友",
+      "next_ids": [
+        "finish"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "tts_text": "欢迎，我们会永远欢迎二位，「卢契烬」的朋友。",
+      "acting_prompt": ""
+    }
+  ]
+}

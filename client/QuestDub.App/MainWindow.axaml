@@ -1,0 +1,463 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="QuestDub.App.MainWindow"
+        Title="VoxQuest 声途 — 离线支线配音播放器"
+        Width="1080" Height="650"
+        MinWidth="920" MinHeight="560"
+        Background="{DynamicResource WindowBg}">
+
+  <Grid x:Name="RootDropHost" DragDrop.AllowDrop="True">
+    <DockPanel LastChildFill="True">
+      <!-- ==================== 顶部扁平导航栏 (48px) ==================== -->
+      <Border DockPanel.Dock="Top"
+              Height="48"
+              Background="{DynamicResource SurfaceCard}"
+              BorderBrush="{DynamicResource BorderSubtle}"
+              BorderThickness="0,0,0,1"
+              Padding="16,0">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <!-- Brand -->
+          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource AccentPrimary}">
+              <TextBlock Text="V" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="VoxQuest 声途" FontWeight="Bold" FontSize="14"
+                       Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+            <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+              <TextBlock Text="v0.3" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
+            </Border>
+          </StackPanel>
+
+          <!-- 居中导航标签 -->
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Stretch">
+            <Button x:Name="NavPlayer" Classes="nav-tab active" Content="一键配音"/>
+            <Button x:Name="NavLibrary" Classes="nav-tab" Content="语音包库"/>
+            <Button x:Name="NavWorkshop" Classes="nav-tab" Content="试音工坊 [创作]" IsVisible="False"/>
+            <Button x:Name="NavSettings" Classes="nav-tab" Content="设置"/>
+          </StackPanel>
+
+          <!-- 右侧：诊断按钮 + 创作者模式开关 -->
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <Button x:Name="BtnDiagToggle" Classes="subtle" Content="诊断 (F12)" IsVisible="False"/>
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <TextBlock Text="创作者模式" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+              <ToggleSwitch x:Name="SwCreatorMode" AutomationProperties.Name="创作者模式" OnContent="" OffContent="" Margin="0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- ==================== 底部可折叠联调诊断抽屉 (F12, 仅创作者模式) ==================== -->
+      <Border x:Name="DiagDrawer"
+              DockPanel.Dock="Bottom"
+              IsVisible="False"
+              Background="{DynamicResource SurfaceCard}"
+              BorderBrush="{DynamicResource AccentPrimary}"
+              BorderThickness="0,2,0,0"
+              Padding="14,10">
+        <Grid ColumnDefinitions="*,12,*">
+          <!-- 左：门控与实时 OCR 监控 -->
+          <Border Grid.Column="0" Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <StackPanel Spacing="5">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="门控与实时 OCR 监控（开发者诊断）" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource TextPrimary}"/>
+                <CheckBox x:Name="ChkRequireArrowGate" Grid.Column="1" Content="严格校验琥珀箭头门控" IsChecked="False" FontSize="11.5"/>
+              </Grid>
+              <TextBlock x:Name="TxtDiagEngine" Text="OCR 引擎：检测中..." FontSize="11.5" FontFamily="Consolas, Menlo, monospace" Foreground="{DynamicResource AccentPrimary}"/>
+              <TextBlock x:Name="TxtDiagFrame" Text="分辨率：-- | 对话 ROI MAD：--" FontSize="11.5" FontFamily="Consolas, Menlo, monospace" Foreground="{DynamicResource TextSecondary}"/>
+              <TextBlock x:Name="TxtDiagGate" Text="底部琥珀箭头门控 (#ffb703)：--" FontSize="11.5" FontFamily="Consolas, Menlo, monospace" Foreground="{DynamicResource WarningFg}"/>
+              <TextBlock x:Name="TxtDiagOcr" Text="实时识别：（等待画面变化）" FontSize="11.5" FontFamily="Consolas, Menlo, monospace" Foreground="{DynamicResource SuccessFg}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+
+          <!-- 右：手动注入与狂点压测 -->
+          <Border Grid.Column="2" Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="模拟器注入与切句压测" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                <Button x:Name="BtnCloseDiag" Grid.Column="1" Classes="subtle" Content="收起 (F12)" Padding="8,3" FontSize="11"/>
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBox x:Name="TxtSimOcr" Watermark="输入残缺前缀或错别字文本注入测试..." FontSize="12"/>
+                <Button x:Name="BtnInjectOcr" Grid.Column="1" Classes="accent" Content="注入" Margin="6,0,0,0"/>
+              </Grid>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button x:Name="BtnSimStep" Classes="subtle" Content="步进下一句"/>
+                <Button x:Name="BtnSimRapid" Classes="subtle" Content="狂点 5 次压测"/>
+                <Button x:Name="BtnSimHideUi" Classes="subtle" Content="模拟隐藏 UI"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <!-- ==================== 主内容区（4 个视图切换） ==================== -->
+      <Grid>
+        <!-- 视图 1：一键配音（普通玩家首页） -->
+        <Grid x:Name="ViewPlayer">
+          <!-- 首次零门槛引导（无语音包时显示） -->
+          <Grid x:Name="EmptyOnboarding" IsVisible="False" Margin="24">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="18" MaxWidth="660">
+              <StackPanel Spacing="4" HorizontalAlignment="Center">
+                <TextBlock Text="第一次使用？3 步开启支线配音" FontSize="20" FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimary}" HorizontalAlignment="Center"/>
+                <TextBlock Text="无需配置任何参数，把支线语音包（.vpack / .zip）拖进来就能直接玩" FontSize="13"
+                           Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center"/>
+              </StackPanel>
+
+              <Grid ColumnDefinitions="*,12,*,12,*">
+                <Border Grid.Column="0" Classes="panel" Padding="16">
+                  <StackPanel Spacing="6">
+                    <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Left">
+                      <TextBlock Text="1" Foreground="{DynamicResource AccentPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="拖入支线语音包" FontWeight="SemiBold" FontSize="13.5" Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="支持直接拖入 .vpack 或 .zip 压缩包，自动识别任务名与角色。" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Classes="panel" Padding="16">
+                  <StackPanel Spacing="6">
+                    <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Left">
+                      <TextBlock Text="2" Foreground="{DynamicResource AccentPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="打开你的游戏" FontWeight="SemiBold" FontSize="13.5" Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="后台自动发现《原神》等无边框窗口，不用翻找进程列表。" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Classes="panel" Padding="16">
+                  <StackPanel Spacing="6">
+                    <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Left">
+                      <TextBlock Text="3" Foreground="{DynamicResource AccentPrimary}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="点击「开始配音」" FontWeight="SemiBold" FontSize="13.5" Foreground="{DynamicResource TextPrimary}"/>
+                    <TextBlock Text="进入支线对话自动跟读播放，狂点切句 20ms 平滑打断。" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <Button x:Name="BtnEmptyImport" Classes="accent" HorizontalAlignment="Stretch" Height="46" CornerRadius="10"
+                      HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                      Content="+ 选择语音包文件 (.vpack / .zip)  或直接拖拽到本窗口"/>
+            </StackPanel>
+          </Grid>
+
+          <!-- MAA 式三栏主界面 -->
+          <Grid x:Name="PlayerThreeCol" ColumnDefinitions="265,12,*,12,350" Margin="14">
+            <!-- 左栏：支线语音包清单 + 底部 44px 主操作按钮 -->
+            <Border Grid.Column="0" Classes="panel">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Classes="panel-header">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <CheckBox x:Name="ChkSelectAllPacks" Content="支线语音包" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                    <Button x:Name="BtnImportPack" Grid.Column="1" Classes="soft" Content="+ 导入"/>
+                  </Grid>
+                </Border>
+
+                <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,1,0,0" Padding="12">
+                  <Button x:Name="BtnMainCta" Classes="primary-cta" Content="开始配音"/>
+                </Border>
+
+                <ScrollViewer Padding="10">
+                  <StackPanel x:Name="PackListPanel" Spacing="8"/>
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+
+            <!-- 中栏：自动检测状态 + 极简偏好 + 选中包简介 -->
+            <Border Grid.Column="2" Classes="panel">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Classes="panel-header">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="状态与偏好" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    <Border x:Name="PillGameStatus" Grid.Column="1" Classes="pill warning">
+                      <TextBlock x:Name="TxtGameStatusPill" Text="等待游戏" FontSize="11.5" Foreground="{DynamicResource WarningFg}" FontWeight="Medium"/>
+                    </Border>
+                  </Grid>
+                </Border>
+
+                <ScrollViewer Padding="14">
+                  <StackPanel Spacing="14">
+                    <!-- 游戏自动检测卡片 -->
+                    <Border x:Name="CardGameStatus" Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="3" Margin="0,0,10,0">
+                          <TextBlock x:Name="TxtGameTitle" Text="未检测到游戏窗口" FontWeight="SemiBold" FontSize="13.5" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                          <TextBlock x:Name="TxtGameSub" Text="打开《原神》或 16:9 模拟器后会自动连接" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Button x:Name="BtnManualWindow" Grid.Column="1" Classes="subtle" Content="手动指定" VerticalAlignment="Center"/>
+                      </Grid>
+                    </Border>
+
+                    <!-- 手动指定窗口折叠条（默认隐藏，点“手动指定”展开） -->
+                    <Border x:Name="PanelManualWindow" IsVisible="False" Background="{DynamicResource SurfaceSubtle}" CornerRadius="8" Padding="10">
+                      <Grid ColumnDefinitions="*,Auto,Auto">
+                        <ComboBox x:Name="CmbManualWindows" HorizontalAlignment="Stretch" PlaceholderText="选择游戏或模拟器窗口"/>
+                        <Button x:Name="BtnRefreshWin" Grid.Column="1" Classes="subtle" Content="刷新" Margin="6,0,0,0"/>
+                        <Button x:Name="BtnClearManualWin" Grid.Column="2" Classes="subtle" Content="恢复自动" Margin="6,0,0,0"/>
+                      </Grid>
+                    </Border>
+
+                    <!-- 极简偏好列表 -->
+                    <StackPanel Spacing="0">
+                      <!-- 音量 -->
+                      <Border BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="2,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="2">
+                            <TextBlock Text="配音音量" FontWeight="Medium" FontSize="13" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="调节支线角色语音响度" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <Slider x:Name="SldVolume" Minimum="0" Maximum="1" Value="0.9" Width="110" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtVolumePct" Text="90%" Width="36" TextAlignment="Right" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            <Button x:Name="BtnTestTone" Classes="subtle" Content="试听"/>
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+
+                      <!-- 跳过包内预设跳过角色（仅当语音包实际收录可跳过角色音频时显示） -->
+                      <Border x:Name="RowPureNpc" IsVisible="False" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="2,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="2" Margin="0,0,10,0">
+                            <TextBlock x:Name="TxtPureNpcTitle" Text="跳过包内预设跳过角色" FontWeight="Medium" FontSize="13" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="TxtPureNpcSub" Text="当前语音包收录了主角等默认跳过角色的音频，开启后静音跳过" FontSize="11.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"/>
+                          </StackPanel>
+                          <ToggleSwitch x:Name="SwPureNpc" Grid.Column="1" IsChecked="True" OnContent="" OffContent="" VerticalAlignment="Center"/>
+                        </Grid>
+                      </Border>
+
+                      <!-- 切出游戏自动静默 -->
+                      <Border Padding="2,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Spacing="2">
+                            <TextBlock Text="切出游戏自动静默" FontWeight="Medium" FontSize="13" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="Alt+Tab 回桌面或看攻略时不误读文字" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                          </StackPanel>
+                          <ToggleSwitch x:Name="SwAutoMute" Grid.Column="1" IsChecked="False" OnContent="" OffContent="" VerticalAlignment="Center"/>
+                        </Grid>
+                      </Border>
+                    </StackPanel>
+
+                    <!-- 当前选中语音包简介 -->
+                    <Border Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12">
+                      <StackPanel Spacing="5">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock x:Name="TxtSummaryTitle" Text="请选择左侧语音包" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                          <TextBlock x:Name="TxtSummaryMeta" Grid.Column="1" Text="" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                        </Grid>
+                        <TextBlock x:Name="TxtSummaryDesc" Text="导入 .vpack 或 .zip 支线语音包后，点击左侧卡片可在此查看详情。" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </Border>
+                  </StackPanel>
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+
+            <!-- 右栏：拟人化「配音实况」（MAA 作战日报） -->
+            <Border Grid.Column="4" Classes="panel">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Classes="panel-header">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="配音实况" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                    <Button x:Name="BtnClearLiveLog" Grid.Column="1" Classes="subtle" Content="清空" Padding="8,3" FontSize="11.5"/>
+                  </Grid>
+                </Border>
+                <ScrollViewer Padding="10">
+                  <StackPanel x:Name="LiveLogPanel" Spacing="7"/>
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </Grid>
+
+        <!-- 视图 2：语音包库 -->
+        <ScrollViewer x:Name="ViewLibrary" IsVisible="False" Padding="16">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2">
+                <TextBlock Text="本地语音包库" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                <TextBlock Text="按支线任务独立管理，支持拖入 .vpack / .zip 自动校验归档，卸载不影响游戏本体" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+              </StackPanel>
+              <Button x:Name="BtnLibImport" Grid.Column="1" Classes="accent" Content="+ 导入支线语音包 (.vpack / .zip)"/>
+            </Grid>
+            <WrapPanel x:Name="LibraryCardsPanel" Orientation="Horizontal"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- 视图 3：创作者试音工坊（开启创作者模式可见） -->
+        <DockPanel x:Name="ViewWorkshop" IsVisible="False">
+          <!-- 工坊顶部数据源选择与导入条 -->
+          <Border DockPanel.Dock="Top" Background="{DynamicResource SurfaceCard}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="14,9">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Text="语音包：" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                <ComboBox x:Name="CmbWsPack" MinWidth="240" MaxWidth="340" FontSize="12.5" PlaceholderText="选择要审听的语音包..."/>
+                <Button x:Name="BtnWsImport" Classes="soft" Content="+ 导入"/>
+                <Button x:Name="BtnWsRefresh" Classes="subtle" Content="刷新"/>
+              </StackPanel>
+              <TextBlock x:Name="TxtWsStatus" Grid.Column="1" Text="" FontSize="12" Foreground="{DynamicResource AccentPrimary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="12,0"/>
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Text="Space 播 · J 下句 · P 通过 · R 重配 · Z 撤销" FontSize="11.5" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center"/>
+                <Button x:Name="BtnExportRework" Classes="subtle" Content="导出待重配清单 (0)"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <!-- 工坊三栏工作台 -->
+          <Grid ColumnDefinitions="215,12,*,12,348" Margin="14">
+            <!-- 左：按角色聚合 -->
+            <Border Grid.Column="0" Classes="panel">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Classes="panel-header">
+                  <TextBlock x:Name="TxtWsSpeakerHeader" Text="角色列表" FontWeight="SemiBold" FontSize="13"/>
+                </Border>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="8,8,8,4">
+                  <Button x:Name="BtnWsFilterAll" Classes="chip active" Content="全部"/>
+                  <Button x:Name="BtnWsFilterAudio" Classes="chip" Content="有音频"/>
+                  <Button x:Name="BtnWsFilterRework" Classes="chip" Content="重配"/>
+                </StackPanel>
+                <ListBox x:Name="LstWsSpeakers" Background="Transparent" Margin="4"/>
+              </DockPanel>
+            </Border>
+
+            <!-- 中：紧凑台词列表 -->
+            <Border Grid.Column="2" Classes="panel">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Classes="panel-header">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock x:Name="TxtWsLineHeader" Text="台词列表" FontWeight="SemiBold" FontSize="13"/>
+                    <TextBox x:Name="TxtWsSearch" Grid.Column="1" Watermark="搜台词/角色..." Width="160" FontSize="12"/>
+                  </Grid>
+                </Border>
+                <ListBox x:Name="LstWsLines" Background="Transparent" Margin="4"/>
+              </DockPanel>
+            </Border>
+
+            <!-- 右：试音与审听台 -->
+            <Border Grid.Column="4" Classes="panel">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Classes="panel-header">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="试音与审听台" FontWeight="SemiBold" FontSize="13"/>
+                    <Border x:Name="PillWsReview" Grid.Column="1" Classes="pill">
+                      <TextBlock x:Name="TxtWsReviewStatus" Text="待审核" FontSize="11"/>
+                    </Border>
+                  </Grid>
+                </Border>
+
+                <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="12">
+                  <Grid ColumnDefinitions="*,6,*,6,Auto">
+                    <Button x:Name="BtnWsPlay" Grid.Column="0" Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,7" Content="▶ 播放" ToolTip.Tip="播放当前句 (Space)"/>
+                    <Button x:Name="BtnWsNext" Grid.Column="2" Classes="subtle" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,7" Content="⏭ 下一句" ToolTip.Tip="切到下一句并测 20ms 淡出打断 (J)"/>
+                    <Button x:Name="BtnWsStop" Grid.Column="4" Classes="subtle" Padding="10,7" Content="⏹ 停止" ToolTip.Tip="20ms 平滑淡出停止"/>
+                  </Grid>
+                  <Grid ColumnDefinitions="*,6,*,6,Auto">
+                    <Button x:Name="BtnWsMarkPass" Grid.Column="0" Classes="subtle" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,7" Content="✓ 通过" ToolTip.Tip="标记通过 (快捷键 P)"/>
+                    <Button x:Name="BtnWsMarkRework" Grid.Column="2" Classes="subtle" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="8,7" Content="✕ 重配" ToolTip.Tip="标记需重配 (快捷键 R)"/>
+                    <Button x:Name="BtnWsMarkUndo" Grid.Column="4" Classes="subtle" Padding="10,7" Content="↺ 撤销" ToolTip.Tip="撤销审核标记 (快捷键 Z / Backspace)" IsEnabled="False"/>
+                  </Grid>
+                </StackPanel>
+
+                <ScrollViewer Padding="12">
+                  <StackPanel Spacing="10">
+                    <StackPanel Spacing="2">
+                      <TextBlock x:Name="TxtWsSpeaker" Text="请选择左侧台词" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource AccentPrimary}"/>
+                      <TextBlock x:Name="TxtWsMeta" Text="" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                    </StackPanel>
+                    <Border Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="8" Padding="12">
+                      <TextBlock x:Name="TxtWsBody" Text="点击左侧任意台词即可试听；按 J 或 ↓ 可连续切句实测 20ms 平滑淡出打断。" TextWrapping="Wrap" FontSize="14" LineHeight="22" Foreground="{DynamicResource TextPrimary}"/>
+                    </Border>
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="戏感提示 (acting_prompt)" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                      <TextBlock x:Name="TxtWsActing" Text="（无）" FontSize="12.5" Foreground="{DynamicResource SuccessFg}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="角色音色设定 (voice_design_prompt)" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                      <TextBlock x:Name="TxtWsVoice" Text="（无）" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Spacing="3">
+                      <TextBlock Text="返工备注（标记需重配时自动导出）" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                      <TextBox x:Name="TxtWsNote" Watermark="如：尾音偏平、咬字过快..." FontSize="12"/>
+                    </StackPanel>
+                  </StackPanel>
+                </ScrollViewer>
+              </DockPanel>
+            </Border>
+          </Grid>
+        </DockPanel>
+
+        <!-- 视图 4：设置 -->
+        <ScrollViewer x:Name="ViewSettings" IsVisible="False" Padding="20">
+          <StackPanel MaxWidth="660" HorizontalAlignment="Center" Spacing="14">
+            <Border Classes="panel">
+              <StackPanel>
+                <Border Classes="panel-header">
+                  <TextBlock Text="外观与常规" FontWeight="SemiBold" FontSize="13.5"/>
+                </Border>
+                <StackPanel Margin="14,4">
+                  <Border BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="0,12">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="界面主题" FontWeight="Medium" FontSize="13"/>
+                        <TextBlock Text="默认采用清爽浅色风格，也可一键切换深色" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Button x:Name="BtnThemeLight" Classes="chip active" Content="浅色"/>
+                        <Button x:Name="BtnThemeDark" Classes="chip" Content="深色"/>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+
+                  <Border BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="0,12">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="切句平滑淡出时长" FontWeight="Medium" FontSize="13"/>
+                        <TextBlock Text="狂点跳过对话时自动线性淡出，零爆音零重叠" FontSize="11.5" Foreground="{DynamicResource TextMuted}"/>
+                      </StackPanel>
+                      <Border Grid.Column="1" Classes="pill">
+                        <TextBlock Text="20 ms" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                      </Border>
+                    </Grid>
+                  </Border>
+
+                  <Border Padding="0,12">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <StackPanel Spacing="2" Margin="0,0,12,0">
+                        <TextBlock Text="本地语音包存储目录" FontWeight="Medium" FontSize="13"/>
+                        <TextBlock x:Name="TxtPacksDir" Text="data\packs\" FontSize="11.5" Foreground="{DynamicResource TextMuted}" TextTrimming="CharacterEllipsis"/>
+                      </StackPanel>
+                      <Button x:Name="BtnOpenPacksDir" Grid.Column="1" Classes="subtle" Content="打开目录" VerticalAlignment="Center"/>
+                    </Grid>
+                  </Border>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+
+    <!-- 全局拖拽导入遮罩 -->
+    <Border x:Name="DragOverlay"
+            IsVisible="False"
+            IsHitTestVisible="False"
+            Background="{DynamicResource DragOverlayBg}"
+            Padding="28">
+      <Grid>
+        <Rectangle Stroke="{DynamicResource AccentPrimary}"
+                   StrokeThickness="2.5"
+                   StrokeDashArray="6,4"
+                   RadiusX="12" RadiusY="12"/>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+          <TextBlock Text="松开鼠标导入支线语音包 (.vpack / .zip)"
+                     FontSize="18" FontWeight="Bold"
+                     Foreground="{DynamicResource AccentPrimary}"
+                     HorizontalAlignment="Center"/>
+          <TextBlock Text="自动按 VPACK v1.0 规范校验并归档，导入后即可勾选开玩"
+                     FontSize="13" Foreground="{DynamicResource TextSecondary}"
+                     HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

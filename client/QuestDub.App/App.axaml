@@ -1,0 +1,73 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="QuestDub.App.App"
+             RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <!-- 浅色模式（默认，致敬 MAA 极简通透质感） -->
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="WindowBg" Color="#F6F7F8"/>
+          <SolidColorBrush x:Key="SurfaceCard" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="SurfaceSubtle" Color="#F2F4F5"/>
+          <SolidColorBrush x:Key="SurfaceHover" Color="#EAEEEF"/>
+          <SolidColorBrush x:Key="BorderSubtle" Color="#E0E3E6"/>
+          <SolidColorBrush x:Key="BorderStrong" Color="#C9CFD6"/>
+
+          <SolidColorBrush x:Key="AccentPrimary" Color="#208090"/>
+          <SolidColorBrush x:Key="AccentHover" Color="#1B6E7C"/>
+          <SolidColorBrush x:Key="AccentSoft" Color="#E8F4F6"/>
+
+          <SolidColorBrush x:Key="SuccessBg" Color="#E8F8E8"/>
+          <SolidColorBrush x:Key="SuccessFg" Color="#1F7A3A"/>
+          <SolidColorBrush x:Key="SuccessBorder" Color="#B7E4C0"/>
+
+          <SolidColorBrush x:Key="WarningBg" Color="#FFF4E5"/>
+          <SolidColorBrush x:Key="WarningFg" Color="#B25E09"/>
+
+          <SolidColorBrush x:Key="DangerBg" Color="#FDECEC"/>
+          <SolidColorBrush x:Key="DangerFg" Color="#C0392B"/>
+
+          <SolidColorBrush x:Key="TextPrimary" Color="#202020"/>
+          <SolidColorBrush x:Key="TextSecondary" Color="#5C636A"/>
+          <SolidColorBrush x:Key="TextMuted" Color="#868E96"/>
+          <SolidColorBrush x:Key="DragOverlayBg" Color="#F0E8F4F6"/>
+        </ResourceDictionary>
+
+        <!-- 深色模式（可选，同色系低饱和对比度） -->
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="WindowBg" Color="#121417"/>
+          <SolidColorBrush x:Key="SurfaceCard" Color="#1B1E23"/>
+          <SolidColorBrush x:Key="SurfaceSubtle" Color="#242830"/>
+          <SolidColorBrush x:Key="SurfaceHover" Color="#2C313C"/>
+          <SolidColorBrush x:Key="BorderSubtle" Color="#2F3540"/>
+          <SolidColorBrush x:Key="BorderStrong" Color="#414957"/>
+
+          <SolidColorBrush x:Key="AccentPrimary" Color="#3BA4B5"/>
+          <SolidColorBrush x:Key="AccentHover" Color="#4BB5C6"/>
+          <SolidColorBrush x:Key="AccentSoft" Color="#1B343A"/>
+
+          <SolidColorBrush x:Key="SuccessBg" Color="#183322"/>
+          <SolidColorBrush x:Key="SuccessFg" Color="#6AD187"/>
+          <SolidColorBrush x:Key="SuccessBorder" Color="#265436"/>
+
+          <SolidColorBrush x:Key="WarningBg" Color="#382A14"/>
+          <SolidColorBrush x:Key="WarningFg" Color="#F0B15E"/>
+
+          <SolidColorBrush x:Key="DangerBg" Color="#3A1D1D"/>
+          <SolidColorBrush x:Key="DangerFg" Color="#F28B82"/>
+
+          <SolidColorBrush x:Key="TextPrimary" Color="#ECEFF2"/>
+          <SolidColorBrush x:Key="TextSecondary" Color="#A6B0BD"/>
+          <SolidColorBrush x:Key="TextMuted" Color="#77818F"/>
+          <SolidColorBrush x:Key="DragOverlayBg" Color="#F01B343A"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://VoxQuest/Styles/Controls.axaml"/>
+  </Application.Styles>
+</Application>

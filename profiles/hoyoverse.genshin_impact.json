@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "game_id": "hoyoverse.genshin_impact",
+  "display_name": {
+    "zh-CN": "原神",
+    "en": "Genshin Impact"
+  },
+  "process_names": ["YuanShen.exe", "GenshinImpact.exe", "Genshin Impact Cloud Game.exe"],
+  "reference_resolution": [1920, 1080],
+  "dpi_scaling": "height_relative",
+  "capture": {
+    "preferred_backend": "dxgi",
+    "fallback_backend": "wgc",
+    "poll_interval_ms": 100
+  },
+  "gates": {
+    "dialogue_anchor_top_left": {
+      "rect": [0.052, 0.032, 0.095, 0.032],
+      "type": "ocr_or_template",
+      "expected_keywords": ["播放", "暂停", "继续"]
+    },
+    "bottom_arrow_hsv": {
+      "rect": [0.492, 0.962, 0.016, 0.019],
+      "hsv_lower": [0, 222, 173],
+      "hsv_upper": [33, 255, 255]
+    }
+  },
+  "regions": {
+    "speaker": {
+      "rect": [0.35, 0.77, 0.30, 0.045],
+      "preprocess": "gold_or_white_text_mask"
+    },
+    "dialogue": {
+      "rect": [0.16, 0.82, 0.68, 0.13],
+      "preprocess": "white_text_with_dark_stroke_mask",
+      "diff_mad_threshold": 2.5
+    }
+  },
+  "matching": {
+    "min_prefix_chars": 5,
+    "min_prefix_ratio": 0.80,
+    "lookahead_window": 12,
+    "skip_debounce_ms": 150,
+    "fade_out_ms": 20
+  }
+}

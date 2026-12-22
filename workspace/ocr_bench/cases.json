@@ -1,0 +1,882 @@
+[
+  {
+    "file": "case_00_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420102",
+    "expected_speaker": "伊绍古",
+    "expected_text": "——有人动了货！快来人啊！",
+    "is_noise": false
+  },
+  {
+    "file": "case_00_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420102",
+    "expected_speaker": "伊绍古",
+    "expected_text": "——有人动了货！快来人啊！",
+    "is_noise": false
+  },
+  {
+    "file": "case_00_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420102",
+    "expected_speaker": "伊绍古",
+    "expected_text": "——有人动了货！快来人啊！",
+    "is_noise": false
+  },
+  {
+    "file": "case_00_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420102",
+    "expected_speaker": "伊绍古",
+    "expected_text": "——有人动了货！快来人啊！",
+    "is_noise": false
+  },
+  {
+    "file": "case_00_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420102",
+    "expected_speaker": "伊绍古",
+    "expected_text": "——有人动了货！",
+    "is_noise": false
+  },
+  {
+    "file": "case_01_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420220",
+    "expected_speaker": "林德诺维奇",
+    "expected_text": "喂！别说那么多废话了，那些被要债的人总是在重复那些一样的卖惨话术，我早就听腻了。",
+    "is_noise": false
+  },
+  {
+    "file": "case_01_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420220",
+    "expected_speaker": "林德诺维奇",
+    "expected_text": "喂！别说那么多废话了，那些被要债的人总是在重复那些一样的卖惨话术，我早就听腻了。",
+    "is_noise": false
+  },
+  {
+    "file": "case_01_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420220",
+    "expected_speaker": "林德诺维奇",
+    "expected_text": "喂！别说那么多废话了，那些被要债的人总是在重复那些一样的卖惨话术，我早就听腻了。",
+    "is_noise": false
+  },
+  {
+    "file": "case_01_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420220",
+    "expected_speaker": "林德诺维奇",
+    "expected_text": "喂！别说那么多废话了，那些被要债的人总是在重复那些一样的卖惨话术，我早就听腻了。",
+    "is_noise": false
+  },
+  {
+    "file": "case_01_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420220",
+    "expected_speaker": "林德诺维奇",
+    "expected_text": "喂！别说那么多废",
+    "is_noise": false
+  },
+  {
+    "file": "case_02_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420407",
+    "expected_speaker": "西斯里",
+    "expected_text": "啊，对了，感谢二位出手相助！要不是你们愿意出手，连这一次的难关都过不了…",
+    "is_noise": false
+  },
+  {
+    "file": "case_02_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420407",
+    "expected_speaker": "西斯里",
+    "expected_text": "啊，对了，感谢二位出手相助！要不是你们愿意出手，连这一次的难关都过不了…",
+    "is_noise": false
+  },
+  {
+    "file": "case_02_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420407",
+    "expected_speaker": "西斯里",
+    "expected_text": "啊，对了，感谢二位出手相助！要不是你们愿意出手，连这一次的难关都过不了…",
+    "is_noise": false
+  },
+  {
+    "file": "case_02_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420407",
+    "expected_speaker": "西斯里",
+    "expected_text": "啊，对了，感谢二位出手相助！要不是你们愿意出手，连这一次的难关都过不了…",
+    "is_noise": false
+  },
+  {
+    "file": "case_02_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420407",
+    "expected_speaker": "西斯里",
+    "expected_text": "啊，对了，感谢二",
+    "is_noise": false
+  },
+  {
+    "file": "case_03_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420438",
+    "expected_speaker": "索菲亚",
+    "expected_text": "当然了，薄礼只是一种谦辞，应该还是有…令人满足的重量的吧。",
+    "is_noise": false
+  },
+  {
+    "file": "case_03_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420438",
+    "expected_speaker": "索菲亚",
+    "expected_text": "当然了，薄礼只是一种谦辞，应该还是有…令人满足的重量的吧。",
+    "is_noise": false
+  },
+  {
+    "file": "case_03_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420438",
+    "expected_speaker": "索菲亚",
+    "expected_text": "当然了，薄礼只是一种谦辞，应该还是有…令人满足的重量的吧。",
+    "is_noise": false
+  },
+  {
+    "file": "case_03_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420438",
+    "expected_speaker": "索菲亚",
+    "expected_text": "当然了，薄礼只是一种谦辞，应该还是有…令人满足的重量的吧。",
+    "is_noise": false
+  },
+  {
+    "file": "case_03_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420438",
+    "expected_speaker": "索菲亚",
+    "expected_text": "当然了，薄礼只是",
+    "is_noise": false
+  },
+  {
+    "file": "case_04_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420613",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "噢，那还真是…这真是我最近听到的最好的消息了，真的？二位愿意出手帮忙？",
+    "is_noise": false
+  },
+  {
+    "file": "case_04_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420613",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "噢，那还真是…这真是我最近听到的最好的消息了，真的？二位愿意出手帮忙？",
+    "is_noise": false
+  },
+  {
+    "file": "case_04_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420613",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "噢，那还真是…这真是我最近听到的最好的消息了，真的？二位愿意出手帮忙？",
+    "is_noise": false
+  },
+  {
+    "file": "case_04_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420613",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "噢，那还真是…这真是我最近听到的最好的消息了，真的？二位愿意出手帮忙？",
+    "is_noise": false
+  },
+  {
+    "file": "case_04_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420613",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "噢，那还真是…这",
+    "is_noise": false
+  },
+  {
+    "file": "case_05_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420653",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "这倒不必，虽然不知道运送的列车是哪一辆，但是我们知道了这次运送工作的负责人，是一名叫洛里的矮小兽怪…",
+    "is_noise": false
+  },
+  {
+    "file": "case_05_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420653",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "这倒不必，虽然不知道运送的列车是哪一辆，但是我们知道了这次运送工作的负责人，是一名叫洛里的矮小兽怪…",
+    "is_noise": false
+  },
+  {
+    "file": "case_05_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420653",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "这倒不必，虽然不知道运送的列车是哪一辆，但是我们知道了这次运送工作的负责人，是一名叫洛里的矮小兽怪…",
+    "is_noise": false
+  },
+  {
+    "file": "case_05_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420653",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "这倒不必，虽然不知道运送的列车是哪一辆，但是我们知道了这次运送工作的负责人，是一名叫洛里的矮小兽怪…",
+    "is_noise": false
+  },
+  {
+    "file": "case_05_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420653",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "这倒不必，虽然不",
+    "is_noise": false
+  },
+  {
+    "file": "case_06_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771420913",
+    "expected_speaker": "运输局安全员",
+    "expected_text": "女士们，先生们，请保持冷静！",
+    "is_noise": false
+  },
+  {
+    "file": "case_06_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771420913",
+    "expected_speaker": "运输局安全员",
+    "expected_text": "女士们，先生们，请保持冷静！",
+    "is_noise": false
+  },
+  {
+    "file": "case_06_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771420913",
+    "expected_speaker": "运输局安全员",
+    "expected_text": "女士们，先生们，请保持冷静！",
+    "is_noise": false
+  },
+  {
+    "file": "case_06_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771420913",
+    "expected_speaker": "运输局安全员",
+    "expected_text": "女士们，先生们，请保持冷静！",
+    "is_noise": false
+  },
+  {
+    "file": "case_06_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771420913",
+    "expected_speaker": "运输局安全员",
+    "expected_text": "女士们，先生们，",
+    "is_noise": false
+  },
+  {
+    "file": "case_07_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430108",
+    "expected_speaker": "伊琳娜",
+    "expected_text": "更坏的消息？",
+    "is_noise": false
+  },
+  {
+    "file": "case_07_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430108",
+    "expected_speaker": "伊琳娜",
+    "expected_text": "更坏的消息？",
+    "is_noise": false
+  },
+  {
+    "file": "case_07_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430108",
+    "expected_speaker": "伊琳娜",
+    "expected_text": "更坏的消息？",
+    "is_noise": false
+  },
+  {
+    "file": "case_07_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430108",
+    "expected_speaker": "伊琳娜",
+    "expected_text": "更坏的消息？",
+    "is_noise": false
+  },
+  {
+    "file": "case_07_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430108",
+    "expected_speaker": "伊琳娜",
+    "expected_text": "更坏的消息？",
+    "is_noise": false
+  },
+  {
+    "file": "case_08_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430139",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+    "is_noise": false
+  },
+  {
+    "file": "case_08_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430139",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+    "is_noise": false
+  },
+  {
+    "file": "case_08_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430139",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+    "is_noise": false
+  },
+  {
+    "file": "case_08_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430139",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "很有可能，这就很糟糕了，她潜入的是「小阁下」二把手的据点…",
+    "is_noise": false
+  },
+  {
+    "file": "case_08_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430139",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "很有可能，这就很",
+    "is_noise": false
+  },
+  {
+    "file": "case_09_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430170",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "事不可成，就立刻撤退。",
+    "is_noise": false
+  },
+  {
+    "file": "case_09_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430170",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "事不可成，就立刻撤退。",
+    "is_noise": false
+  },
+  {
+    "file": "case_09_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430170",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "事不可成，就立刻撤退。",
+    "is_noise": false
+  },
+  {
+    "file": "case_09_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430170",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "事不可成，就立刻撤退。",
+    "is_noise": false
+  },
+  {
+    "file": "case_09_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430170",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "事不可成，就立刻",
+    "is_noise": false
+  },
+  {
+    "file": "case_10_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430608",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_10_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430608",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_10_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430608",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_10_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430608",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "只是纯粹的能量晶块罢了，留在我们手上稍显压手，而说不定你会有用到的地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_10_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430608",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "只是纯粹的能量晶",
+    "is_noise": false
+  },
+  {
+    "file": "case_11_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430717",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_11_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430717",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_11_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430717",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_11_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430717",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "其实这倒是一桩旧事了…据说从前有一伙专门黑吃黑的盗贼，他们四处劫帮派的财，最后藏在了某个地方。",
+    "is_noise": false
+  },
+  {
+    "file": "case_11_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430717",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "其实这倒是一桩旧",
+    "is_noise": false
+  },
+  {
+    "file": "case_12_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430826",
+    "expected_speaker": "葛列娃",
+    "expected_text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+    "is_noise": false
+  },
+  {
+    "file": "case_12_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430826",
+    "expected_speaker": "葛列娃",
+    "expected_text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+    "is_noise": false
+  },
+  {
+    "file": "case_12_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430826",
+    "expected_speaker": "葛列娃",
+    "expected_text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+    "is_noise": false
+  },
+  {
+    "file": "case_12_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430826",
+    "expected_speaker": "葛列娃",
+    "expected_text": "我呀，是个被人骂就要立刻还嘴，被人打了就要立刻还手的人。所以怎么能就这样灰溜溜地逃走…",
+    "is_noise": false
+  },
+  {
+    "file": "case_12_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430826",
+    "expected_speaker": "葛列娃",
+    "expected_text": "我呀，是个被人骂",
+    "is_noise": false
+  },
+  {
+    "file": "case_13_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771430922",
+    "expected_speaker": "？？？",
+    "expected_text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝… 而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+    "is_noise": false
+  },
+  {
+    "file": "case_13_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771430922",
+    "expected_speaker": "？？？",
+    "expected_text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝… 而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+    "is_noise": false
+  },
+  {
+    "file": "case_13_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771430922",
+    "expected_speaker": "？？？",
+    "expected_text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝… 而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+    "is_noise": false
+  },
+  {
+    "file": "case_13_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771430922",
+    "expected_speaker": "？？？",
+    "expected_text": "你听到沉重的呼吸随着逐渐微弱的挣扎，如水面的波纹消逝… 而后，是尚且温热却生机丧尽的肉体跌落在地的沉闷声响。",
+    "is_noise": false
+  },
+  {
+    "file": "case_13_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771430922",
+    "expected_speaker": "？？？",
+    "expected_text": "你听到沉重的呼吸",
+    "is_noise": false
+  },
+  {
+    "file": "case_14_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771431103",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "不管感谢多少次也不为过。",
+    "is_noise": false
+  },
+  {
+    "file": "case_14_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771431103",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "不管感谢多少次也不为过。",
+    "is_noise": false
+  },
+  {
+    "file": "case_14_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771431103",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "不管感谢多少次也不为过。",
+    "is_noise": false
+  },
+  {
+    "file": "case_14_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771431103",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "不管感谢多少次也不为过。",
+    "is_noise": false
+  },
+  {
+    "file": "case_14_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771431103",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "不管感谢多少次也",
+    "is_noise": false
+  },
+  {
+    "file": "case_15_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771431131",
+    "expected_speaker": "葛列娃",
+    "expected_text": "在列车公墓…进门的口令我也打听到了，是「埃迪普」。",
+    "is_noise": false
+  },
+  {
+    "file": "case_15_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771431131",
+    "expected_speaker": "葛列娃",
+    "expected_text": "在列车公墓…进门的口令我也打听到了，是「埃迪普」。",
+    "is_noise": false
+  },
+  {
+    "file": "case_15_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771431131",
+    "expected_speaker": "葛列娃",
+    "expected_text": "在列车公墓…进门的口令我也打听到了，是「埃迪普」。",
+    "is_noise": false
+  },
+  {
+    "file": "case_15_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771431131",
+    "expected_speaker": "葛列娃",
+    "expected_text": "在列车公墓…进门的口令我也打听到了，是「埃迪普」。",
+    "is_noise": false
+  },
+  {
+    "file": "case_15_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771431131",
+    "expected_speaker": "葛列娃",
+    "expected_text": "在列车公墓…进门",
+    "is_noise": false
+  },
+  {
+    "file": "case_16_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771431816",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+    "is_noise": false
+  },
+  {
+    "file": "case_16_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771431816",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+    "is_noise": false
+  },
+  {
+    "file": "case_16_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771431816",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+    "is_noise": false
+  },
+  {
+    "file": "case_16_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771431816",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "没人能定义他人的道路是否歪斜…我们可是帮派，一只脚踏在影子里的货色，我们又有什么权力去定义他人？",
+    "is_noise": false
+  },
+  {
+    "file": "case_16_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771431816",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "没人能定义他人的",
+    "is_noise": false
+  },
+  {
+    "file": "case_17_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771431403",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+    "is_noise": false
+  },
+  {
+    "file": "case_17_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771431403",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+    "is_noise": false
+  },
+  {
+    "file": "case_17_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771431403",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+    "is_noise": false
+  },
+  {
+    "file": "case_17_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771431403",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "那些装置…启动装置，这个浓度的「影域能量」…还差最后一步…",
+    "is_noise": false
+  },
+  {
+    "file": "case_17_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771431403",
+    "expected_speaker": "兹梅伊",
+    "expected_text": "那些装置…启动装",
+    "is_noise": false
+  },
+  {
+    "file": "case_18_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771431428",
+    "expected_speaker": "瓦西里",
+    "expected_text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+    "is_noise": false
+  },
+  {
+    "file": "case_18_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771431428",
+    "expected_speaker": "瓦西里",
+    "expected_text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+    "is_noise": false
+  },
+  {
+    "file": "case_18_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771431428",
+    "expected_speaker": "瓦西里",
+    "expected_text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+    "is_noise": false
+  },
+  {
+    "file": "case_18_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771431428",
+    "expected_speaker": "瓦西里",
+    "expected_text": "开什么玩笑！拥有这样的力量却什么都不去做，那我们呢…我们做那些脏活累活，到底算什么？",
+    "is_noise": false
+  },
+  {
+    "file": "case_18_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771431428",
+    "expected_speaker": "瓦西里",
+    "expected_text": "开什么玩笑！拥有",
+    "is_noise": false
+  },
+  {
+    "file": "case_19_tavern.png",
+    "scenario": "tavern",
+    "expected_id": "771431901",
+    "expected_speaker": "瓦西里",
+    "expected_text": "为什么…为什么总是…距离我想要的…只差那一步？",
+    "is_noise": false
+  },
+  {
+    "file": "case_19_snow_glare.png",
+    "scenario": "snow_glare",
+    "expected_id": "771431901",
+    "expected_speaker": "瓦西里",
+    "expected_text": "为什么…为什么总是…距离我想要的…只差那一步？",
+    "is_noise": false
+  },
+  {
+    "file": "case_19_vfx_bloom.png",
+    "scenario": "vfx_bloom",
+    "expected_id": "771431901",
+    "expected_speaker": "瓦西里",
+    "expected_text": "为什么…为什么总是…距离我想要的…只差那一步？",
+    "is_noise": false
+  },
+  {
+    "file": "case_19_clutter_brick.png",
+    "scenario": "clutter_brick",
+    "expected_id": "771431901",
+    "expected_speaker": "瓦西里",
+    "expected_text": "为什么…为什么总是…距离我想要的…只差那一步？",
+    "is_noise": false
+  },
+  {
+    "file": "case_19_typewriter_prefix.png",
+    "scenario": "typewriter_prefix",
+    "expected_id": "771431901",
+    "expected_speaker": "瓦西里",
+    "expected_text": "为什么…为什么总",
+    "is_noise": false
+  },
+  {
+    "file": "noise_00.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_01.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_02.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_03.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_04.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_05.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_06.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_07.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_08.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  },
+  {
+    "file": "noise_09.png",
+    "scenario": "combat_noise",
+    "expected_id": "",
+    "expected_speaker": "",
+    "expected_text": "",
+    "is_noise": true
+  }
+]

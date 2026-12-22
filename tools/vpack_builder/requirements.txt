@@ -1,0 +1,3 @@
+# 离线语音包生产工具依赖（本地提取与打包）
+# 注意：TTS 推理依赖在 Colab Notebook 中按需安装，本地无需装 PyTorch
+requests>=2.31.0
