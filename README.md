@@ -143,6 +143,16 @@ powershell -ExecutionPolicy Bypass -File tools/run_regression.ps1
 
 ---
 
+## 致谢（Acknowledgements）
+
+感谢以下社区资料库与开源项目为 VoxQuest 提供的支持与灵感：
+
+- **游戏剧情 Wiki 与社区资料站**：感谢 **[Project Amber（gi.yatta.moe）](https://gi.yatta.moe/)**、**原神 Wiki / 米游社观测枢**、**[PRTS Wiki（prts.wiki）](https://prts.wiki/)** 以及所有长期维护游戏剧情文本、任务分支与角色资料的社区贡献者们，没有你们的整理就没有离线语音包的剧本基础。
+- **开源语音与多媒体生态**：感谢 **[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)**、**[Avalonia UI](https://github.com/AvaloniaUI/Avalonia)**、**[NAudio](https://github.com/naudio/NAudio)**、**[Concentus](https://github.com/lostromb/concentus)** 与 **[FFmpeg](https://ffmpeg.org/)** 开源社区。
+- **社区工具灵感**：客户端内「画面与识别框检验」的直观交互思路参考了 **[MAA（MaaAssistantArknights）](https://github.com/MaaAssistantArknights/MaaAssistantArknights)** 等优秀开源社区工具的设计理念。
+
+---
+
 ## 合规与开源协议
 
 - 本项目源码基于 **[MIT License](./LICENSE)** 开源；项目 Logo、第三方依赖与社区语音包各自遵循其独立权利声明。
