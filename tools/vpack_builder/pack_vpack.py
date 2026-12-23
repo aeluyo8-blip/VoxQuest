@@ -42,12 +42,15 @@ def build_vpack(
     game_display_name: str = "",
     tts_engine: str = "Qwen3-TTS-12Hz-1.7B",
     description: str = "",
+    license_name: str = "",
+    voice_policy: str = "npc_only_original_voices",
+    min_client_version: str = "",
 ) -> None:
     script = json.loads(script_path.read_text(encoding="utf-8-sig"))
     lines = script.get("lines", [])
     speakers = script.get("speakers", {})
 
-    game_id = str(script.get("game_id") or "hoyoverse.genshin_impact")
+    game_id = str(script.get("game_id") or "unknown.game")
     chapter_id = script.get("chapter_id")
     if chapter_id is None:
         chapter_id = script.get("quest_id", "custom")
@@ -116,6 +119,9 @@ def build_vpack(
         "author": author,
         "description": description or f"包含《{title}》{voiced_count} 句纯 NPC 离线配音。",
         "tts_engine": tts_engine,
+        "voice_policy": voice_policy,
+        "license": license_name,
+        "min_client_version": min_client_version,
         "audio_dir": "audio",
         "audio_format": audio_format,
         "sample_rate": 48000 if audio_format == "opus" else 24000,
@@ -158,6 +164,9 @@ def main() -> None:
     parser.add_argument("--game-display-name", type=str, default="", help="游戏/版本展示标签")
     parser.add_argument("--tts-engine", type=str, default="Qwen3-TTS-12Hz-1.7B", help="TTS 引擎标识")
     parser.add_argument("--description", type=str, default="", help="语音包简介")
+    parser.add_argument("--license", type=str, default="", help="语音包授权声明（可选，如 CC-BY-NC-4.0）")
+    parser.add_argument("--voice-policy", type=str, default="npc_only_original_voices", help="音色合规策略声明")
+    parser.add_argument("--min-client-version", type=str, default="", help="最低兼容客户端版本（可选，如 0.3.4）")
     args = parser.parse_args()
 
     build_vpack(
@@ -170,6 +179,9 @@ def main() -> None:
         game_display_name=args.game_display_name,
         tts_engine=args.tts_engine,
         description=args.description,
+        license_name=args.license,
+        voice_policy=args.voice_policy,
+        min_client_version=args.min_client_version,
     )
 
 

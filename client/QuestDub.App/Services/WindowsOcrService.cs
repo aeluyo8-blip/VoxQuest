@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text.RegularExpressions;
 using Windows.Globalization;
@@ -14,6 +15,9 @@ namespace QuestDub.App.Services;
 public sealed partial class WindowsOcrService : IOcrEngine
 {
     private readonly OcrEngine? _engine;
+    // WinRT Windows.Media.Ocr.OcrEngine 非重入：同一实例并发 RecognizeAsync 会抛 E_ABORT
+    // ("Another RecognizeAsync operation is already running!")，必须串行化保护。
+    private readonly SemaphoreSlim _ocrGate = new(1, 1);
     public bool IsAvailable => _engine is not null;
     public string EngineName { get; }
 
@@ -55,17 +59,74 @@ public sealed partial class WindowsOcrService : IOcrEngine
         if (cropW < 8 || cropH < 8) return "";
 
         int srcStride = frame.Width * 4;
+        byte[]? isDark = null;
+        byte[]? horiz = null;
         byte[]? nearDark = null;
+        byte[]? bgra = null;
+        SoftwareBitmap? bitmap = null;
 
-        bool needsHalo = mode is OcrPreprocessMode.WhiteSubtitle or OcrPreprocessMode.GoldSpeaker;
-        if (needsHalo)
+        try
         {
-            // O(W*H) 分离滑窗计算：每个像素 2px 紧邻域内是否存在暗色描边/阴影（lum <= 85）
-            const int radius = 2;
-            int total = cropW * cropH;
-            byte[] isDark = new byte[total];
-            byte[] horiz = new byte[total];
-            nearDark = new byte[total];
+            bool needsHalo = mode is OcrPreprocessMode.WhiteSubtitle or OcrPreprocessMode.GoldSpeaker;
+            if (needsHalo)
+            {
+                // O(W*H) 分离滑窗计算：每个像素 2px 紧邻域内是否存在暗色描边/阴影（lum <= 85）
+                const int radius = 2;
+                int total = cropW * cropH;
+                isDark = ArrayPool<byte>.Shared.Rent(total);
+                horiz = ArrayPool<byte>.Shared.Rent(total);
+                nearDark = ArrayPool<byte>.Shared.Rent(total);
+                Array.Clear(isDark, 0, total);
+                Array.Clear(horiz, 0, total);
+                Array.Clear(nearDark, 0, total);
+
+                for (int y = 0; y < cropH; y++)
+                {
+                    int srcRow = (y0 + y) * srcStride;
+                    int rowOff = y * cropW;
+                    for (int x = 0; x < cropW; x++)
+                    {
+                        int sIdx = srcRow + (x0 + x) * 4;
+                        int lum = (frame.BgraPixels[sIdx] + frame.BgraPixels[sIdx + 1] * 2 + frame.BgraPixels[sIdx + 2]) >> 2;
+                        if (lum <= 85) isDark[rowOff + x] = 1;
+                    }
+
+                    // 水平滑窗
+                    int count = 0;
+                    for (int x = 0; x <= Math.Min(radius, cropW - 1); x++) count += isDark[rowOff + x];
+                    for (int x = 0; x < cropW; x++)
+                    {
+                        if (count > 0) horiz[rowOff + x] = 1;
+                        int add = x + radius + 1;
+                        int rem = x - radius;
+                        if (add < cropW) count += isDark[rowOff + add];
+                        if (rem >= 0) count -= isDark[rowOff + rem];
+                    }
+                }
+
+                // 垂直滑窗
+                for (int x = 0; x < cropW; x++)
+                {
+                    int count = 0;
+                    for (int y = 0; y <= Math.Min(radius, cropH - 1); y++) count += horiz[y * cropW + x];
+                    for (int y = 0; y < cropH; y++)
+                    {
+                        if (count > 0) nearDark[y * cropW + x] = 1;
+                        int add = y + radius + 1;
+                        int rem = y - radius;
+                        if (add < cropH) count += horiz[add * cropW + x];
+                        if (rem >= 0) count -= horiz[rem * cropW + x];
+                    }
+                }
+            }
+
+            // 720p/1080p 字幕区放大 2 倍，显著提升小字识别率
+            int scale = cropH < 160 ? 2 : 1;
+            int outW = cropW * scale;
+            int outH = cropH * scale;
+            int bgraLen = outW * outH * 4;
+            bgra = ArrayPool<byte>.Shared.Rent(bgraLen);
+            int dstStride = outW * 4;
 
             for (int y = 0; y < cropH; y++)
             {
@@ -74,115 +135,86 @@ public sealed partial class WindowsOcrService : IOcrEngine
                 for (int x = 0; x < cropW; x++)
                 {
                     int sIdx = srcRow + (x0 + x) * 4;
-                    int lum = (frame.BgraPixels[sIdx] + frame.BgraPixels[sIdx + 1] * 2 + frame.BgraPixels[sIdx + 2]) >> 2;
-                    if (lum <= 85) isDark[rowOff + x] = 1;
-                }
+                    byte b = frame.BgraPixels[sIdx];
+                    byte g = frame.BgraPixels[sIdx + 1];
+                    byte r = frame.BgraPixels[sIdx + 2];
 
-                // 水平滑窗
-                int count = 0;
-                for (int x = 0; x <= Math.Min(radius, cropW - 1); x++) count += isDark[rowOff + x];
-                for (int x = 0; x < cropW; x++)
-                {
-                    if (count > 0) horiz[rowOff + x] = 1;
-                    int add = x + radius + 1;
-                    int rem = x - radius;
-                    if (add < cropW) count += isDark[rowOff + add];
-                    if (rem >= 0) count -= isDark[rowOff + rem];
-                }
-            }
-
-            // 垂直滑窗
-            for (int x = 0; x < cropW; x++)
-            {
-                int count = 0;
-                for (int y = 0; y <= Math.Min(radius, cropH - 1); y++) count += horiz[y * cropW + x];
-                for (int y = 0; y < cropH; y++)
-                {
-                    if (count > 0) nearDark[y * cropW + x] = 1;
-                    int add = y + radius + 1;
-                    int rem = y - radius;
-                    if (add < cropH) count += horiz[add * cropW + x];
-                    if (rem >= 0) count -= horiz[rem * cropW + x];
-                }
-            }
-        }
-
-        // 720p/1080p 字幕区放大 2 倍，显著提升小字识别率
-        int scale = cropH < 160 ? 2 : 1;
-        int outW = cropW * scale;
-        int outH = cropH * scale;
-        byte[] bgra = new byte[outW * outH * 4];
-        int dstStride = outW * 4;
-
-        for (int y = 0; y < cropH; y++)
-        {
-            int srcRow = (y0 + y) * srcStride;
-            int rowOff = y * cropW;
-            for (int x = 0; x < cropW; x++)
-            {
-                int sIdx = srcRow + (x0 + x) * 4;
-                byte b = frame.BgraPixels[sIdx];
-                byte g = frame.BgraPixels[sIdx + 1];
-                byte r = frame.BgraPixels[sIdx + 2];
-
-                byte ob, og, orr;
-                if (mode == OcrPreprocessMode.WhiteSubtitle)
-                {
-                    int max = Math.Max(r, Math.Max(g, b));
-                    int min = Math.Min(r, Math.Min(g, b));
-                    bool hasHalo = nearDark![rowOff + x] != 0;
-                    // 游戏 UI 纯白字幕核心（>=225, 低饱和）且紧贴黑描边，彻底过滤亮雪背景（170~205）
-                    bool isText = hasHalo && max >= 225 && (max - min) <= 45;
-                    byte v = isText ? (byte)0 : (byte)255;
-                    ob = og = orr = v;
-                }
-                else if (mode == OcrPreprocessMode.GoldSpeaker)
-                {
-                    int max = Math.Max(r, Math.Max(g, b));
-                    bool hasHalo = nearDark![rowOff + x] != 0;
-                    bool isGold = r >= 180 && g >= 140 && b <= 155;
-                    bool isWhite = max >= 205 && (max - Math.Min(r, Math.Min(g, b))) <= 50;
-                    byte v = (hasHalo && (isGold || isWhite)) ? (byte)0 : (byte)255;
-                    ob = og = orr = v;
-                }
-                else if (mode is OcrPreprocessMode.WhiteOnDark or OcrPreprocessMode.DarkOnLight)
-                {
-                    byte v = BinarizePixelSimple(r, g, b, mode);
-                    ob = og = orr = v;
-                }
-                else
-                {
-                    ob = b; og = g; orr = r;
-                }
-
-                for (int sy = 0; sy < scale; sy++)
-                {
-                    int dstRow = (y * scale + sy) * dstStride;
-                    for (int sx = 0; sx < scale; sx++)
+                    byte ob, og, orr;
+                    if (mode == OcrPreprocessMode.WhiteSubtitle)
                     {
-                        int dIdx = dstRow + (x * scale + sx) * 4;
-                        bgra[dIdx] = ob;
-                        bgra[dIdx + 1] = og;
-                        bgra[dIdx + 2] = orr;
-                        bgra[dIdx + 3] = 255;
+                        int max = Math.Max(r, Math.Max(g, b));
+                        int min = Math.Min(r, Math.Min(g, b));
+                        bool hasHalo = nearDark![rowOff + x] != 0;
+                        // 游戏 UI 纯白字幕核心（>=225, 低饱和）且紧贴黑描边，彻底过滤亮雪背景（170~205）
+                        bool isText = hasHalo && max >= 225 && (max - min) <= 45;
+                        byte v = isText ? (byte)0 : (byte)255;
+                        ob = og = orr = v;
+                    }
+                    else if (mode == OcrPreprocessMode.GoldSpeaker)
+                    {
+                        int max = Math.Max(r, Math.Max(g, b));
+                        bool hasHalo = nearDark![rowOff + x] != 0;
+                        bool isGold = r >= 180 && g >= 140 && b <= 155;
+                        bool isWhite = max >= 205 && (max - Math.Min(r, Math.Min(g, b))) <= 50;
+                        byte v = (hasHalo && (isGold || isWhite)) ? (byte)0 : (byte)255;
+                        ob = og = orr = v;
+                    }
+                    else if (mode is OcrPreprocessMode.WhiteOnDark or OcrPreprocessMode.DarkOnLight)
+                    {
+                        byte v = BinarizePixelSimple(r, g, b, mode);
+                        ob = og = orr = v;
+                    }
+                    else
+                    {
+                        ob = b; og = g; orr = r;
+                    }
+
+                    for (int sy = 0; sy < scale; sy++)
+                    {
+                        int dstRow = (y * scale + sy) * dstStride;
+                        for (int sx = 0; sx < scale; sx++)
+                        {
+                            int dIdx = dstRow + (x * scale + sx) * 4;
+                            bgra[dIdx] = ob;
+                            bgra[dIdx + 1] = og;
+                            bgra[dIdx + 2] = orr;
+                            bgra[dIdx + 3] = 255;
+                        }
                     }
                 }
             }
+
+            ct.ThrowIfCancellationRequested();
+
+            bitmap = SoftwareBitmap.CreateCopyFromBuffer(
+                bgra.AsBuffer(0, bgraLen),
+                BitmapPixelFormat.Bgra8,
+                outW,
+                outH,
+                BitmapAlphaMode.Premultiplied);
+        }
+        finally
+        {
+            if (isDark is not null) ArrayPool<byte>.Shared.Return(isDark);
+            if (horiz is not null) ArrayPool<byte>.Shared.Return(horiz);
+            if (nearDark is not null) ArrayPool<byte>.Shared.Return(nearDark);
+            if (bgra is not null) ArrayPool<byte>.Shared.Return(bgra);
         }
 
-        ct.ThrowIfCancellationRequested();
-
-        using var bitmap = SoftwareBitmap.CreateCopyFromBuffer(
-            bgra.AsBuffer(),
-            BitmapPixelFormat.Bgra8,
-            outW,
-            outH,
-            BitmapAlphaMode.Premultiplied);
-
-        var result = await _engine.RecognizeAsync(bitmap).AsTask(ct).ConfigureAwait(false);
-        if (result is null || string.IsNullOrWhiteSpace(result.Text)) return "";
-
-        return CleanCjkSpaces(result.Text);
+        using (bitmap)
+        {
+            await _ocrGate.WaitAsync(ct).ConfigureAwait(false);
+            try
+            {
+                var result = await _engine.RecognizeAsync(bitmap).AsTask(ct).ConfigureAwait(false);
+                if (result is null || string.IsNullOrWhiteSpace(result.Text)) return "";
+                return CleanCjkSpaces(result.Text);
+            }
+            finally
+            {
+                _ocrGate.Release();
+            }
+        }
     }
 
     internal static byte BinarizePixelSimple(byte r, byte g, byte b, OcrPreprocessMode mode)

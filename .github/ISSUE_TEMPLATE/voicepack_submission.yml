@@ -7,9 +7,9 @@ body:
     attributes:
       label: 合规与质量自检（必选）
       options:
-        - label: 全部角色均为 100% 原创或合法授权音色，未克隆任何官方 CV 或未授权真人声音
+        - label: 全部角色均为 100% 原创或合法授权音色，不侵犯未授权真人声音权益
           required: true
-        - label: 面向无官方配音的纯 NPC 支线，派蒙/自机角色已标记 skip
+        - label: 面向无配音剧情或支线任务，无需配音的角色已按需标记 skip
           required: true
         - label: 已通过 python tools/vpack_validate.py 校验（errors 为空、missing_audio 为 0）
           required: true

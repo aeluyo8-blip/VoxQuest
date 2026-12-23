@@ -93,7 +93,9 @@ public sealed partial class DialogueMatcher
     public static string NormalizeTargetWithSentinel(string raw)
     {
         if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
-        var s = HtmlTagRegex().Replace(raw, string.Empty).Replace("{NICKNAME}", "\uE000", StringComparison.Ordinal);
+        var s = HtmlTagRegex().Replace(raw, string.Empty)
+            .Replace("{NICKNAME}", "\uE000", StringComparison.OrdinalIgnoreCase)
+            .Replace("{@nickname}", "\uE000", StringComparison.OrdinalIgnoreCase);
         s = PlaceholderRegex().Replace(s, string.Empty);
         var sb = new StringBuilder(s.Length);
         foreach (char c in s)

@@ -1,0 +1,2165 @@
+{
+  "schema_version": "1.1",
+  "game_id": "hypergryph.arknights",
+  "chapter_id": 1501,
+  "quest_id": 1501,
+  "title": "15-1 过去与现在的终点",
+  "description": "主线第15章《离解复合》开篇纯剧情关（level_st_15-01），含角色对话与旁白叙述。",
+  "language": "zh-CN",
+  "quests": [
+    {
+      "quest_id": 1501,
+      "title": "15-1 过去与现在的终点",
+      "description": "伦蒂尼姆外围战场、无名避难所与源石内化宇宙开篇剧情。",
+      "total_lines": 109,
+      "npc_voiced_lines": 99,
+      "skipped_lines": 10,
+      "total_chars_to_synth": 2229
+    }
+  ],
+  "stats": {
+    "total_lines": 109,
+    "npc_voiced_lines": 99,
+    "skipped_lines": 10,
+    "total_chars_to_synth": 2229
+  },
+  "speakers": {
+    "旁白": {
+      "line_count": 28,
+      "skip": false,
+      "voice_design_prompt": "低沉克制、富有电影叙事感的中性偏低沉成年人旁白声音，吐字清晰温润，节奏从容沉静，适合文学性与史诗感兼具的剧情叙述。",
+      "seed_text": "远处炮火正响，小小的身影穿过废墟与烟尘，继续向着天际线上的那座城市静静前行。"
+    },
+    "坚强的感染者": {
+      "line_count": 23,
+      "skip": false,
+      "voice_design_prompt": "清澈温柔而坚定的年轻女性声音，略带一丝疲惫与虔诚的怜悯，语速平和自然，吐字清晰，透着历经苦难却依然善良的韧性。",
+      "seed_text": "不用担心我，修士们教会了我很多避开危险的办法。只要能再多救一个人，任何一个人，我都愿意试一试。"
+    },
+    "疲惫的伤员": {
+      "line_count": 13,
+      "skip": false,
+      "voice_design_prompt": "低沉略带沙哑的中年男性军人声音，透着负伤后的疲惫与沧桑，但语气温厚坦然、重情重义，带着父亲般的柔和与豁达。",
+      "seed_text": "有你帮忙治疗，我已经能走动路了。无论如何，谢谢你，孩子，这片战场还能遇到你这样的好心人真不容易。"
+    },
+    "主教": {
+      "line_count": 10,
+      "skip": false,
+      "voice_design_prompt": "慈祥沉稳的老年男性声音，嗓音温润厚重、富有共鸣，语速舒缓从容，像河畔教堂里娓娓道来的长者，饱含智慧与抚慰人心的力量。",
+      "seed_text": "信仰不在经文上，也不在祷告词和赞美诗当中，而是在我们的生命里，在心脏每一次律动与一呼一吸之中。"
+    },
+    "兴奋的军人": {
+      "line_count": 5,
+      "skip": false,
+      "voice_design_prompt": "洪亮干脆的年轻男性士兵声音，充满干劲与自信，语速偏快而利落，带着前线胜利在望时的昂扬与直率。",
+      "seed_text": "请相信，这场混乱马上就会结束了。我们小队刚刚收到消息，得立刻赶往西部大堂的前线阵地支援！"
+    },
+    "阿米娅": {
+      "line_count": 5,
+      "skip": false,
+      "voice_design_prompt": "清亮柔和的少女声音，语气温柔诚挚而带着沉静的责任感，语速平稳，在悲伤与凝重中依然保持着温柔的坚定。",
+      "seed_text": "博士，这段时间我们已经见过太多离去的人了。我们走吧，该去面对最后的一切，结束这场战争了。"
+    },
+    "特雷西斯": {
+      "line_count": 5,
+      "skip": false,
+      "voice_design_prompt": "极具威严与压迫感的成熟男性声音，低沉冷峻、磁性沉稳，吐字克制而有力，带着统帅千军、直面命运的决绝与孤高。",
+      "seed_text": "一如过往，你为我指引方向，我的剑会开辟前路。最后这段路，我会亲自替你走完，绝不食言。"
+    },
+    "满脸厌恶的孩子": {
+      "line_count": 4,
+      "skip": false,
+      "voice_design_prompt": "嗓音清脆略带倔强的少年声音，语气起初带着防备与不情愿，说话干脆直接，但骨子里仍守着答应别人的承诺。",
+      "seed_text": "我答应过帮你忙，刚才情况太突然，我也没有别的地方能藏他了，跟我来吧。"
+    },
+    "整合运动成员": {
+      "line_count": 4,
+      "skip": false,
+      "voice_design_prompt": "冷静务实的成年男性声音，略带风霜感，语调克制温和却不失关切，像久经战火的同伴在临别前认真叮嘱。",
+      "seed_text": "放心吧，那个孩子我们会照顾好的。这些抑制剂和防护装备我留给你，外面的局势很危险，你自己多加小心。"
+    },
+    "恐惧的孩子": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "胆怯细弱的孩童声音，带着明显的紧张与不安，语速稍急且有些结巴，透着小心翼翼的歉意与脆弱。",
+      "seed_text": "对、对不起，我不是故意的，我以前很少接触外面的人，我会乖乖躲在这里不发出声音的。"
+    },
+    "沉默的孩子": {
+      "line_count": 1,
+      "skip": false,
+      "voice_design_prompt": "安静沉闷的少年声音，语调平淡简短、缺乏起伏，带着与年龄不符的冷静与疏离感。",
+      "seed_text": "外面的士兵随时可能搜到这里，他不能继续留在这里，你得尽快带他离开。"
+    }
+  },
+  "lines": [
+    {
+      "id": "ak_1501_0001",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "源石……",
+      "text": "源石……",
+      "tts_text": "源石……",
+      "match_key": "源石",
+      "next_ids": [
+        "ak_1501_0002"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0002",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "这些该死的源石真的斩断了这艘旗舰。我必须留在这里，加入这里的驻军继续战斗……",
+      "text": "这些该死的源石真的斩断了这艘旗舰。我必须留在这里，加入这里的驻军继续战斗……",
+      "tts_text": "这些该死的源石真的斩断了这艘旗舰。我必须留在这里，加入这里的驻军继续战斗……",
+      "match_key": "这些该死的源石真的斩断了这艘旗舰我必须留在这里加入这里的驻军继续战斗",
+      "next_ids": [
+        "ak_1501_0003"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0003",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "抱歉，我不能继续陪你往前走了，孩子。",
+      "text": "抱歉，我不能继续陪你往前走了，孩子。",
+      "tts_text": "抱歉，我不能继续陪你往前走了，孩子。",
+      "match_key": "抱歉我不能继续陪你往前走了孩子",
+      "next_ids": [
+        "ak_1501_0004"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0004",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "我们一路过来，只有废墟和那些死去的……我没有看到任何驻军。",
+      "text": "我们一路过来，只有废墟和那些死去的……我没有看到任何驻军。",
+      "tts_text": "我们一路过来，只有废墟和那些死去的……我没有看到任何驻军。",
+      "match_key": "我们一路过来只有废墟和那些死去的我没有看到任何驻军",
+      "next_ids": [
+        "ak_1501_0005"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0005",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "还有，请不要叫我孩子！修道院的大伙已经为我的成年庆祝过了——",
+      "text": "还有，请不要叫我孩子！修道院的大伙已经为我的成年庆祝过了——",
+      "tts_text": "还有，请不要叫我孩子！修道院的大伙已经为我的成年庆祝过了——",
+      "match_key": "还有请不要叫我孩子修道院的大伙已经为我的成年庆祝过了",
+      "next_ids": [
+        "ak_1501_0006"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0006",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "哈哈，你的脾气还真像我的女儿。",
+      "text": "哈哈，你的脾气还真像我的女儿。",
+      "tts_text": "哈哈，你的脾气还真像我的女儿。",
+      "match_key": "哈哈你的脾气还真像我的女儿",
+      "next_ids": [
+        "ak_1501_0007"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0007",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "看到那边高处还闪着光芒的地方了吗？那是开斯特公爵阁下的“荣光”号的一部分。",
+      "text": "看到那边高处还闪着光芒的地方了吗？那是开斯特公爵阁下的“荣光”号的一部分。",
+      "tts_text": "看到那边高处还闪着光芒的地方了吗？那是开斯特公爵阁下的“荣光”号的一部分。",
+      "match_key": "看到那边高处还闪着光芒的地方了吗那是开斯特公爵阁下的荣光号的一部分",
+      "next_ids": [
+        "ak_1501_0008"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0008",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "那门舰炮还在运作，说明我从广播里接收到的通讯是真的。我原先的队伍既然隶属开斯特公爵阁下，现在自然该归队了。",
+      "text": "那门舰炮还在运作，说明我从广播里接收到的通讯是真的。我原先的队伍既然隶属开斯特公爵阁下，现在自然该归队了。",
+      "tts_text": "那门舰炮还在运作，说明我从广播里接收到的通讯是真的。我原先的队伍既然隶属开斯特公爵阁下，现在自然该归队了。",
+      "match_key": "那门舰炮还在运作说明我从广播里接收到的通讯是真的我原先的队伍既然隶属开斯特公爵阁下现在自然该归队了",
+      "next_ids": [
+        "ak_1501_0009"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0009",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "可你的伤势……",
+      "text": "可你的伤势……",
+      "tts_text": "可你的伤势……",
+      "match_key": "可你的伤势",
+      "next_ids": [
+        "ak_1501_0010"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0010",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "有你帮忙治疗，我已经能走动路了。",
+      "text": "有你帮忙治疗，我已经能走动路了。",
+      "tts_text": "有你帮忙治疗，我已经能走动路了。",
+      "match_key": "有你帮忙治疗我已经能走动路了",
+      "next_ids": [
+        "ak_1501_0011"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0011",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "倒是你，你确定要继续往城里走吗？那是污染最严重的地方，活性源石环境会害死你的。",
+      "text": "倒是你，你确定要继续往城里走吗？那是污染最严重的地方，活性源石环境会害死你的。",
+      "tts_text": "倒是你，你确定要继续往城里走吗？那是污染最严重的地方，活性源石环境会害死你的。",
+      "match_key": "倒是你你确定要继续往城里走吗那是污染最严重的地方活性源石环境会害死你的",
+      "next_ids": [
+        "ak_1501_0012"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0012",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "主教爷爷说过，那位从矿场救下我的好心人为了送我回修道院，也吃了很多的苦，走过很多的路。",
+      "text": "主教爷爷说过，那位从矿场救下我的好心人为了送我回修道院，也吃了很多的苦，走过很多的路。",
+      "tts_text": "主教爷爷说过，那位从矿场救下我的好心人为了送我回修道院，也吃了很多的苦，走过很多的路。",
+      "match_key": "主教爷爷说过那位从矿场救下我的好心人为了送我回修道院也吃了很多的苦走过很多的路",
+      "next_ids": [
+        "ak_1501_0013"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0013",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "救赎从来不是毫无代价的，我很早就清楚。",
+      "text": "救赎从来不是毫无代价的，我很早就清楚。",
+      "tts_text": "救赎从来不是毫无代价的，我很早就清楚。",
+      "match_key": "救赎从来不是毫无代价的我很早就清楚",
+      "next_ids": [
+        "ak_1501_0014"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0014",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "不用担心我，修士们教会了我很多避开危险的办法。",
+      "text": "不用担心我，修士们教会了我很多避开危险的办法。",
+      "tts_text": "不用担心我，修士们教会了我很多避开危险的办法。",
+      "match_key": "不用担心我修士们教会了我很多避开危险的办法",
+      "next_ids": [
+        "ak_1501_0015"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0015",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "在我走到终点之前，只要能再多救一个人，任何一个人……",
+      "text": "在我走到终点之前，只要能再多救一个人，任何一个人……",
+      "tts_text": "在我走到终点之前，只要能再多救一个人，任何一个人……",
+      "match_key": "在我走到终点之前只要能再多救一个人任何一个人",
+      "next_ids": [
+        "ak_1501_0016"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0016",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "说实话，我从来没有见过有哪一位修道院里的修士像你这样虔诚……谢谢你，维多利亚以你的善良为荣。",
+      "text": "说实话，我从来没有见过有哪一位修道院里的修士像你这样虔诚……谢谢你，维多利亚以你的善良为荣。",
+      "tts_text": "说实话，我从来没有见过有哪一位修道院里的修士像你这样虔诚……谢谢你，维多利亚以你的善良为荣。",
+      "match_key": "说实话我从来没有见过有哪一位修道院里的修士像你这样虔诚谢谢你维多利亚以你的善良为荣",
+      "next_ids": [
+        "ak_1501_0017"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0017",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "主教爷爷说，信仰并不是为了一己的荣誉……怀有信仰的人，是虔诚地相信，善举会将这片大地变得更好……",
+      "text": "主教爷爷说，信仰并不是为了一己的荣誉……怀有信仰的人，是虔诚地相信，善举会将这片大地变得更好……",
+      "tts_text": "主教爷爷说，信仰并不是为了一己的荣誉……怀有信仰的人，是虔诚地相信，善举会将这片大地变得更好……",
+      "match_key": "主教爷爷说信仰并不是为了一己的荣誉怀有信仰的人是虔诚地相信善举会将这片大地变得更好",
+      "next_ids": [
+        "ak_1501_0018"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0018",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "变得更好吗……哈，或许吧。",
+      "text": "变得更好吗……哈，或许吧。",
+      "tts_text": "变得更好吗……哈，或许吧。",
+      "match_key": "变得更好吗哈或许吧",
+      "next_ids": [
+        "ak_1501_0019"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0019",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "但无论如何，谢谢你，小兔子，为你做的一切。",
+      "text": "但无论如何，谢谢你，小兔子，为你做的一切。",
+      "tts_text": "但无论如何，谢谢你，小兔子，为你做的一切。",
+      "match_key": "但无论如何谢谢你小兔子为你做的一切",
+      "next_ids": [
+        "ak_1501_0020"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0020",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "能最后帮我一个忙吗，孩子？如果你回到了城里，我的家还在，我的女儿……也还在……",
+      "text": "能最后帮我一个忙吗，孩子？如果你回到了城里，我的家还在，我的女儿……也还在……",
+      "tts_text": "能最后帮我一个忙吗，孩子？如果你回到了城里，我的家还在，我的女儿……也还在……",
+      "match_key": "能最后帮我一个忙吗孩子如果你回到了城里我的家还在我的女儿也还在",
+      "next_ids": [
+        "ak_1501_0021"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0021",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "疲惫的伤员",
+      "is_black_screen": false,
+      "raw_text": "麻烦告诉她，爸爸一直在保护着她。",
+      "text": "麻烦告诉她，爸爸一直在保护着她。",
+      "tts_text": "麻烦告诉她，爸爸一直在保护着她。",
+      "match_key": "麻烦告诉她爸爸一直在保护着她",
+      "next_ids": [
+        "ak_1501_0022"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0022",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "维多利亚军人努力抬起受伤的手臂，向卡特斯敬了一个不甚标准的军礼，然后坦然地转身走向远处军舰的残骸，消失在源石的丛林里。",
+      "text": "维多利亚军人努力抬起受伤的手臂，向卡特斯敬了一个不甚标准的军礼，然后坦然地转身走向远处军舰的残骸，消失在源石的丛林里。",
+      "tts_text": "维多利亚军人努力抬起受伤的手臂，向卡特斯敬了一个不甚标准的军礼，然后坦然地转身走向远处军舰的残骸，消失在源石的丛林里。",
+      "match_key": "维多利亚军人努力抬起受伤的手臂向卡特斯敬了一个不甚标准的军礼然后坦然地转身走向远处军舰的残骸消失在源石的丛林里",
+      "next_ids": [
+        "ak_1501_0023"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0023",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "卡特斯望着远处舰炮上那抹淡淡的金光，不由得叹了一口气。",
+      "text": "卡特斯望着远处舰炮上那抹淡淡的金光，不由得叹了一口气。",
+      "tts_text": "卡特斯望着远处舰炮上那抹淡淡的金光，不由得叹了一口气。",
+      "match_key": "卡特斯望着远处舰炮上那抹淡淡的金光不由得叹了一口气",
+      "next_ids": [
+        "ak_1501_0024"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0024",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "远处炮火正响，小小的卡特斯继续向着天际线上的那座城市——伦蒂尼姆进发。",
+      "text": "远处炮火正响，小小的卡特斯继续向着天际线上的那座城市——伦蒂尼姆进发。",
+      "tts_text": "远处炮火正响，小小的卡特斯继续向着天际线上的那座城市——伦蒂尼姆进发。",
+      "match_key": "远处炮火正响小小的卡特斯继续向着天际线上的那座城市伦蒂尼姆进发",
+      "next_ids": [
+        "ak_1501_0025"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0025",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "玛丽，戴维，请不要把这孩子藏在这里的事情告诉其他人。",
+      "text": "玛丽，戴维，请不要把这孩子藏在这里的事情告诉其他人。",
+      "tts_text": "玛丽，戴维，请不要把这孩子藏在这里的事情告诉其他人。",
+      "match_key": "玛丽戴维请不要把这孩子藏在这里的事情告诉其他人",
+      "next_ids": [
+        "ak_1501_0026"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0026",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "我在城墙下遇到了他，他已经没有其他地方能去。他的父母都是伦蒂尼姆人，他说，很久以前你们在公园里见过面，不是吗？",
+      "text": "我在城墙下遇到了他，他已经没有其他地方能去。他的父母都是伦蒂尼姆人，他说，很久以前你们在公园里见过面，不是吗？",
+      "tts_text": "我在城墙下遇到了他，他已经没有其他地方能去。他的父母都是伦蒂尼姆人，他说，很久以前你们在公园里见过面，不是吗？",
+      "match_key": "我在城墙下遇到了他他已经没有其他地方能去他的父母都是伦蒂尼姆人他说很久以前你们在公园里见过面不是吗",
+      "next_ids": [
+        "ak_1501_0027"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0027",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "恐惧的孩子",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0028"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0028",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "满脸厌恶的孩子",
+      "is_black_screen": false,
+      "raw_text": "我不记得了。但你帮了我们，我答应帮你忙。是帮你，不是帮他！",
+      "text": "我不记得了。但你帮了我们，我答应帮你忙。是帮你，不是帮他！",
+      "tts_text": "我不记得了。但你帮了我们，我答应帮你忙。是帮你，不是帮他！",
+      "match_key": "我不记得了但你帮了我们我答应帮你忙是帮你不是帮他",
+      "next_ids": [
+        "ak_1501_0029"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0029",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "沉默的孩子",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0030"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0030",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "谢谢你们。他只会躲在这，不会乱跑，也不会出声。我保证他不会吓到任何人。",
+      "text": "谢谢你们。他只会躲在这，不会乱跑，也不会出声。我保证他不会吓到任何人。",
+      "tts_text": "谢谢你们。他只会躲在这，不会乱跑，也不会出声。我保证他不会吓到任何人。",
+      "match_key": "谢谢你们他只会躲在这不会乱跑也不会出声我保证他不会吓到任何人",
+      "next_ids": [
+        "ak_1501_0031"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0031",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "恐惧的孩子",
+      "is_black_screen": false,
+      "raw_text": "（快速地点头）",
+      "text": "（快速地点头）",
+      "tts_text": "",
+      "match_key": "快速地点头",
+      "next_ids": [
+        "ak_1501_0032"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0032",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "我很快就回来，我答应了一个人，要找到他的女儿。",
+      "text": "我很快就回来，我答应了一个人，要找到他的女儿。",
+      "tts_text": "我很快就回来，我答应了一个人，要找到他的女儿。",
+      "match_key": "我很快就回来我答应了一个人要找到他的女儿",
+      "next_ids": [
+        "ak_1501_0033"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0033",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "我没法在外面保护你，外面街道上到处都是充满敌意的人——",
+      "text": "我没法在外面保护你，外面街道上到处都是充满敌意的人——",
+      "tts_text": "我没法在外面保护你，外面街道上到处都是充满敌意的人——",
+      "match_key": "我没法在外面保护你外面街道上到处都是充满敌意的人",
+      "next_ids": [
+        "ak_1501_0034"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0034",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "抱歉，我也找不到更好的地方暂时安置你。至少，这里许多人都接受过我的帮助，我相信这些孩子。",
+      "text": "抱歉，我也找不到更好的地方暂时安置你。至少，这里许多人都接受过我的帮助，我相信这些孩子。",
+      "tts_text": "抱歉，我也找不到更好的地方暂时安置你。至少，这里许多人都接受过我的帮助，我相信这些孩子。",
+      "match_key": "抱歉我也找不到更好的地方暂时安置你至少这里许多人都接受过我的帮助我相信这些孩子",
+      "next_ids": [
+        "ak_1501_0035"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0035",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "小萨卡兹紧紧拽住了卡特斯的手臂，却摸到了那些尖锐的源石结晶。",
+      "text": "小萨卡兹紧紧拽住了卡特斯的手臂，却摸到了那些尖锐的源石结晶。",
+      "tts_text": "小萨卡兹紧紧拽住了卡特斯的手臂，却摸到了那些尖锐的源石结晶。",
+      "match_key": "小萨卡兹紧紧拽住了卡特斯的手臂却摸到了那些尖锐的源石结晶",
+      "next_ids": [
+        "ak_1501_0036"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0036",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "他下意识地缩回了手。",
+      "text": "他下意识地缩回了手。",
+      "tts_text": "他下意识地缩回了手。",
+      "match_key": "他下意识地缩回了手",
+      "next_ids": [
+        "ak_1501_0037"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0037",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "恐惧的孩子",
+      "is_black_screen": false,
+      "raw_text": "（小声）对，对不起！我和爸爸妈妈在一起的时候……很少接触感染者。",
+      "text": "（小声）对，对不起！我和爸爸妈妈在一起的时候……很少接触感染者。",
+      "tts_text": "对，对不起！我和爸爸妈妈在一起的时候……很少接触感染者。",
+      "match_key": "小声对对不起我和爸爸妈妈在一起的时候很少接触感染者",
+      "next_ids": [
+        "ak_1501_0038"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0038",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "……我会回来找你的。",
+      "text": "……我会回来找你的。",
+      "tts_text": "……我会回来找你的。",
+      "match_key": "我会回来找你的",
+      "next_ids": [
+        "ak_1501_0039"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0039",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "恐惧的孩子",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0040"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0040",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "满脸厌恶的孩子",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0041"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0041",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "沉默的孩子",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0042"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0042",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "请问……刚刚是你们在那些佣兵骚扰避难所时保护了这些人吗？",
+      "text": "请问……刚刚是你们在那些佣兵骚扰避难所时保护了这些人吗？",
+      "tts_text": "请问……刚刚是你们在那些佣兵骚扰避难所时保护了这些人吗？",
+      "match_key": "请问刚刚是你们在那些佣兵骚扰避难所时保护了这些人吗",
+      "next_ids": [
+        "ak_1501_0043"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0043",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "兴奋的军人",
+      "is_black_screen": false,
+      "raw_text": "是的。我们这支小队里典范军和公爵联军的士兵都有，准备去圣王会西部大堂阵地时突然收到了求救。",
+      "text": "是的。我们这支小队里典范军和公爵联军的士兵都有，准备去圣王会西部大堂阵地时突然收到了求救。",
+      "tts_text": "是的。我们这支小队里典范军和公爵联军的士兵都有，准备去圣王会西部大堂阵地时突然收到了求救。",
+      "match_key": "是的我们这支小队里典范军和公爵联军的士兵都有准备去圣王会西部大堂阵地时突然收到了求救",
+      "next_ids": [
+        "ak_1501_0044"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0044",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "兴奋的军人",
+      "is_black_screen": false,
+      "raw_text": "请相信，这场混乱马上就会结束了。也感谢您照顾这些孩子和避难的人。",
+      "text": "请相信，这场混乱马上就会结束了。也感谢您照顾这些孩子和避难的人。",
+      "tts_text": "请相信，这场混乱马上就会结束了。也感谢您照顾这些孩子和避难的人。",
+      "match_key": "请相信这场混乱马上就会结束了也感谢您照顾这些孩子和避难的人",
+      "next_ids": [
+        "ak_1501_0045"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0045",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0046"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0046",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "兴奋的军人",
+      "is_black_screen": false,
+      "raw_text": "欸，您在找什么人吗？",
+      "text": "欸，您在找什么人吗？",
+      "tts_text": "欸，您在找什么人吗？",
+      "match_key": "欸您在找什么人吗",
+      "next_ids": [
+        "ak_1501_0047"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0047",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "卡特斯摇了摇头。",
+      "text": "卡特斯摇了摇头。",
+      "tts_text": "卡特斯摇了摇头。",
+      "match_key": "卡特斯摇了摇头",
+      "next_ids": [
+        "ak_1501_0048"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0048",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "兴奋的军人",
+      "is_black_screen": false,
+      "raw_text": "对了，我们顺便也清理了一下周围躲着的魔族佬，他们眼看快败了，也想躲起来。",
+      "text": "对了，我们顺便也清理了一下周围躲着的魔族佬，他们眼看快败了，也想躲起来。",
+      "tts_text": "对了，我们顺便也清理了一下周围躲着的魔族佬，他们眼看快败了，也想躲起来。",
+      "match_key": "对了我们顺便也清理了一下周围躲着的魔族佬他们眼看快败了也想躲起来",
+      "next_ids": [
+        "ak_1501_0049"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0049",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "——！",
+      "text": "——！",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0050"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0050",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "兴奋的军人",
+      "is_black_screen": false,
+      "raw_text": "再会，我们得赶去前线了。",
+      "text": "再会，我们得赶去前线了。",
+      "tts_text": "再会，我们得赶去前线了。",
+      "match_key": "再会我们得赶去前线了",
+      "next_ids": [
+        "ak_1501_0051"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0051",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "……我没看到那个孩子。",
+      "text": "……我没看到那个孩子。",
+      "tts_text": "……我没看到那个孩子。",
+      "match_key": "我没看到那个孩子",
+      "next_ids": [
+        "ak_1501_0052"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0052",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "沉默的孩子",
+      "is_black_screen": false,
+      "raw_text": "……",
+      "text": "……",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0053"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0053",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "满脸厌恶的孩子",
+      "is_black_screen": false,
+      "raw_text": "……跟我来。",
+      "text": "……跟我来。",
+      "tts_text": "……跟我来。",
+      "match_key": "跟我来",
+      "next_ids": [
+        "ak_1501_0054"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0054",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "孩子带着卡特斯穿过工厂层层叠叠的掩体，卡特斯看到避难所的其他人沉默地搬运着萨卡兹的尸体。",
+      "text": "孩子带着卡特斯穿过工厂层层叠叠的掩体，卡特斯看到避难所的其他人沉默地搬运着萨卡兹的尸体。",
+      "tts_text": "孩子带着卡特斯穿过工厂层层叠叠的掩体，卡特斯看到避难所的其他人沉默地搬运着萨卡兹的尸体。",
+      "match_key": "孩子带着卡特斯穿过工厂层层叠叠的掩体卡特斯看到避难所的其他人沉默地搬运着萨卡兹的尸体",
+      "next_ids": [
+        "ak_1501_0055"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0055",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "走到一堆集装箱之前，孩子费力地挪开了凌乱的遮掩。",
+      "text": "走到一堆集装箱之前，孩子费力地挪开了凌乱的遮掩。",
+      "tts_text": "走到一堆集装箱之前，孩子费力地挪开了凌乱的遮掩。",
+      "match_key": "走到一堆集装箱之前孩子费力地挪开了凌乱的遮掩",
+      "next_ids": [
+        "ak_1501_0056"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0056",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "那个蜷缩的萨卡兹孩子惊恐地看着他们。",
+      "text": "那个蜷缩的萨卡兹孩子惊恐地看着他们。",
+      "tts_text": "那个蜷缩的萨卡兹孩子惊恐地看着他们。",
+      "match_key": "那个蜷缩的萨卡兹孩子惊恐地看着他们",
+      "next_ids": [
+        "ak_1501_0057"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0057",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "满脸厌恶的孩子",
+      "is_black_screen": false,
+      "raw_text": "她来了。",
+      "text": "她来了。",
+      "tts_text": "她来了。",
+      "match_key": "她来了",
+      "next_ids": [
+        "ak_1501_0058"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0058",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "满脸厌恶的孩子",
+      "is_black_screen": false,
+      "raw_text": "我答应过帮你。刚才事情比较突然，我也没有其他地方能藏他了。",
+      "text": "我答应过帮你。刚才事情比较突然，我也没有其他地方能藏他了。",
+      "tts_text": "我答应过帮你。刚才事情比较突然，我也没有其他地方能藏他了。",
+      "match_key": "我答应过帮你刚才事情比较突然我也没有其他地方能藏他了",
+      "next_ids": [
+        "ak_1501_0059"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0059",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "沉默的孩子",
+      "is_black_screen": false,
+      "raw_text": "但他不能继续留在这里。",
+      "text": "但他不能继续留在这里。",
+      "tts_text": "但他不能继续留在这里。",
+      "match_key": "但他不能继续留在这里",
+      "next_ids": [
+        "ak_1501_0060"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0060",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "……回来的路上我遇到了一支名叫整合运动的队伍，他们可以收留这个孩子。",
+      "text": "……回来的路上我遇到了一支名叫整合运动的队伍，他们可以收留这个孩子。",
+      "tts_text": "……回来的路上我遇到了一支名叫整合运动的队伍，他们可以收留这个孩子。",
+      "match_key": "回来的路上我遇到了一支名叫整合运动的队伍他们可以收留这个孩子",
+      "next_ids": [
+        "ak_1501_0061"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0061",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "整合运动成员",
+      "is_black_screen": false,
+      "raw_text": "放心，那个孩子我们会照顾好的——但是你呢？",
+      "text": "放心，那个孩子我们会照顾好的——但是你呢？",
+      "tts_text": "放心，那个孩子我们会照顾好的——但是你呢？",
+      "match_key": "放心那个孩子我们会照顾好的但是你呢",
+      "next_ids": [
+        "ak_1501_0062"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0062",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "整合运动成员",
+      "is_black_screen": false,
+      "raw_text": "你的感染状况很糟糕……你应该和我们一起走。",
+      "text": "你的感染状况很糟糕……你应该和我们一起走。",
+      "tts_text": "你的感染状况很糟糕……你应该和我们一起走。",
+      "match_key": "你的感染状况很糟糕你应该和我们一起走",
+      "next_ids": [
+        "ak_1501_0063"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0063",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "我……还有其他的事没有做完。",
+      "text": "我……还有其他的事没有做完。",
+      "tts_text": "我……还有其他的事没有做完。",
+      "match_key": "我还有其他的事没有做完",
+      "next_ids": [
+        "ak_1501_0064"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0064",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "整合运动成员",
+      "is_black_screen": false,
+      "raw_text": "好吧，我不会勉强你，你和我认识的很多同伴很像。",
+      "text": "好吧，我不会勉强你，你和我认识的很多同伴很像。",
+      "tts_text": "好吧，我不会勉强你，你和我认识的很多同伴很像。",
+      "match_key": "好吧我不会勉强你你和我认识的很多同伴很像",
+      "next_ids": [
+        "ak_1501_0065"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0065",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "整合运动成员",
+      "is_black_screen": false,
+      "raw_text": "这些抑制剂和防护装备我留给你了。再见。",
+      "text": "这些抑制剂和防护装备我留给你了。再见。",
+      "tts_text": "这些抑制剂和防护装备我留给你了。再见。",
+      "match_key": "这些抑制剂和防护装备我留给你了再见",
+      "next_ids": [
+        "ak_1501_0066"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0066",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "……再见。",
+      "text": "……再见。",
+      "tts_text": "……再见。",
+      "match_key": "再见",
+      "next_ids": [
+        "ak_1501_0067"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0067",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "远处，维多利亚人前仆后继地向食腐者之王最后的阵地走去，生命在消逝。",
+      "text": "远处，维多利亚人前仆后继地向食腐者之王最后的阵地走去，生命在消逝。",
+      "tts_text": "远处，维多利亚人前仆后继地向食腐者之王最后的阵地走去，生命在消逝。",
+      "match_key": "远处维多利亚人前仆后继地向食腐者之王最后的阵地走去生命在消逝",
+      "next_ids": [
+        "ak_1501_0068"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0068",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "那不是她的战争，她感到恐惧，她也无法理解支撑这些人克服死亡恐惧的力量来源于何处。",
+      "text": "那不是她的战争，她感到恐惧，她也无法理解支撑这些人克服死亡恐惧的力量来源于何处。",
+      "tts_text": "那不是她的战争，她感到恐惧，她也无法理解支撑这些人克服死亡恐惧的力量来源于何处。",
+      "match_key": "那不是她的战争她感到恐惧她也无法理解支撑这些人克服死亡恐惧的力量来源于何处",
+      "next_ids": [
+        "ak_1501_0069"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0069",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "但她希望救下更多的人，继续麻木地救下更多的人……一个又一个。",
+      "text": "但她希望救下更多的人，继续麻木地救下更多的人……一个又一个。",
+      "tts_text": "但她希望救下更多的人，继续麻木地救下更多的人……一个又一个。",
+      "match_key": "但她希望救下更多的人继续麻木地救下更多的人一个又一个",
+      "next_ids": [
+        "ak_1501_0070"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0070",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "……哪怕只是徒劳。",
+      "text": "……哪怕只是徒劳。",
+      "tts_text": "……哪怕只是徒劳。",
+      "match_key": "哪怕只是徒劳",
+      "next_ids": [
+        "ak_1501_0071"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0071",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "她想起离开修道院那天，主教与她坐在河畔教堂外的告别。",
+      "text": "她想起离开修道院那天，主教与她坐在河畔教堂外的告别。",
+      "tts_text": "她想起离开修道院那天，主教与她坐在河畔教堂外的告别。",
+      "match_key": "她想起离开修道院那天主教与她坐在河畔教堂外的告别",
+      "next_ids": [
+        "ak_1501_0072"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0072",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "你问，何为信仰？",
+      "text": "你问，何为信仰？",
+      "tts_text": "你问，何为信仰？",
+      "match_key": "你问何为信仰",
+      "next_ids": [
+        "ak_1501_0073"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0073",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "呵呵……我年轻游历时曾去过伊比利亚，我亲眼目睹过大静谧下身边人生活的崩溃，但那个顽强的国家却从未彻底屈服。",
+      "text": "呵呵……我年轻游历时曾去过伊比利亚，我亲眼目睹过大静谧下身边人生活的崩溃，但那个顽强的国家却从未彻底屈服。",
+      "tts_text": "呵呵……我年轻游历时曾去过伊比利亚，我亲眼目睹过大静谧下身边人生活的崩溃，但那个顽强的国家却从未彻底屈服。",
+      "match_key": "呵呵我年轻游历时曾去过伊比利亚我亲眼目睹过大静谧下身边人生活的崩溃但那个顽强的国家却从未彻底屈服",
+      "next_ids": [
+        "ak_1501_0074"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0074",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "起初，我只是在为那个国家的生命力而赞叹，但随着我活过的岁月越来越久，我才逐渐醒悟……",
+      "text": "起初，我只是在为那个国家的生命力而赞叹，但随着我活过的岁月越来越久，我才逐渐醒悟……",
+      "tts_text": "起初，我只是在为那个国家的生命力而赞叹，但随着我活过的岁月越来越久，我才逐渐醒悟……",
+      "match_key": "起初我只是在为那个国家的生命力而赞叹但随着我活过的岁月越来越久我才逐渐醒悟",
+      "next_ids": [
+        "ak_1501_0075"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0075",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "那样的生命力，就是信仰。",
+      "text": "那样的生命力，就是信仰。",
+      "tts_text": "那样的生命力，就是信仰。",
+      "match_key": "那样的生命力就是信仰",
+      "next_ids": [
+        "ak_1501_0076"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0076",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "有谁教育过我，或是其他那些伊比利亚人，我们应该何去何从？有谁曾许诺过，我们一定会跨过那样恐怖的灾难？",
+      "text": "有谁教育过我，或是其他那些伊比利亚人，我们应该何去何从？有谁曾许诺过，我们一定会跨过那样恐怖的灾难？",
+      "tts_text": "有谁教育过我，或是其他那些伊比利亚人，我们应该何去何从？有谁曾许诺过，我们一定会跨过那样恐怖的灾难？",
+      "match_key": "有谁教育过我或是其他那些伊比利亚人我们应该何去何从有谁曾许诺过我们一定会跨过那样恐怖的灾难",
+      "next_ids": [
+        "ak_1501_0077"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0077",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "没有，但我们总会在灾难面前说服我们自己。我们经历的一切总有意义，苦难终有尽头，我们会有一个美好的未来。",
+      "text": "没有，但我们总会在灾难面前说服我们自己。我们经历的一切总有意义，苦难终有尽头，我们会有一个美好的未来。",
+      "tts_text": "没有，但我们总会在灾难面前说服我们自己。我们经历的一切总有意义，苦难终有尽头，我们会有一个美好的未来。",
+      "match_key": "没有但我们总会在灾难面前说服我们自己我们经历的一切总有意义苦难终有尽头我们会有一个美好的未来",
+      "next_ids": [
+        "ak_1501_0078"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0078",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "这就是信仰。",
+      "text": "这就是信仰。",
+      "tts_text": "这就是信仰。",
+      "match_key": "这就是信仰",
+      "next_ids": [
+        "ak_1501_0079"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0079",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "信仰不在经文上，也不在祷告词和赞美诗当中，而是在我们的生命中。",
+      "text": "信仰不在经文上，也不在祷告词和赞美诗当中，而是在我们的生命中。",
+      "tts_text": "信仰不在经文上，也不在祷告词和赞美诗当中，而是在我们的生命中。",
+      "match_key": "信仰不在经文上也不在祷告词和赞美诗当中而是在我们的生命中",
+      "next_ids": [
+        "ak_1501_0080"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0080",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "信仰在我们的身体和思维中，在我们的心脏的每一次律动中，在一呼一吸之中。是我们一切力量的来源。",
+      "text": "信仰在我们的身体和思维中，在我们的心脏的每一次律动中，在一呼一吸之中。是我们一切力量的来源。",
+      "tts_text": "信仰在我们的身体和思维中，在我们的心脏的每一次律动中，在一呼一吸之中。是我们一切力量的来源。",
+      "match_key": "信仰在我们的身体和思维中在我们的心脏的每一次律动中在一呼一吸之中是我们一切力量的来源",
+      "next_ids": [
+        "ak_1501_0081"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0081",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "主教",
+      "is_black_screen": false,
+      "raw_text": "……只因为我们相信。",
+      "text": "……只因为我们相信。",
+      "tts_text": "……只因为我们相信。",
+      "match_key": "只因为我们相信",
+      "next_ids": [
+        "ak_1501_0082"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0082",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "主教爷爷。如果真如您所说，一切苦难终归是有尽头的，那个美好的将来，又在何处呢……",
+      "text": "主教爷爷。如果真如您所说，一切苦难终归是有尽头的，那个美好的将来，又在何处呢……",
+      "tts_text": "主教爷爷。如果真如您所说，一切苦难终归是有尽头的，那个美好的将来，又在何处呢……",
+      "match_key": "主教爷爷如果真如您所说一切苦难终归是有尽头的那个美好的将来又在何处呢",
+      "next_ids": [
+        "ak_1501_0083"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0083",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "主教爷爷……我应该，已经尽力了。",
+      "text": "主教爷爷……我应该，已经尽力了。",
+      "tts_text": "主教爷爷……我应该，已经尽力了。",
+      "match_key": "主教爷爷我应该已经尽力了",
+      "next_ids": [
+        "ak_1501_0084"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0084",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "卡特斯疲惫地倒在废墟中，听到远处传来的炮火声和隐隐的哭喊。",
+      "text": "卡特斯疲惫地倒在废墟中，听到远处传来的炮火声和隐隐的哭喊。",
+      "tts_text": "卡特斯疲惫地倒在废墟中，听到远处传来的炮火声和隐隐的哭喊。",
+      "match_key": "卡特斯疲惫地倒在废墟中听到远处传来的炮火声和隐隐的哭喊",
+      "next_ids": [
+        "ak_1501_0085"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0085",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "剧烈的疼痛提醒着她这副身体已经行至终点的残酷事实。",
+      "text": "剧烈的疼痛提醒着她这副身体已经行至终点的残酷事实。",
+      "tts_text": "剧烈的疼痛提醒着她这副身体已经行至终点的残酷事实。",
+      "match_key": "剧烈的疼痛提醒着她这副身体已经行至终点的残酷事实",
+      "next_ids": [
+        "ak_1501_0086"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0086",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "她向周围那些被她从死亡前救下的人招了招手，独自留在远离其他人的空旷处。",
+      "text": "她向周围那些被她从死亡前救下的人招了招手，独自留在远离其他人的空旷处。",
+      "tts_text": "她向周围那些被她从死亡前救下的人招了招手，独自留在远离其他人的空旷处。",
+      "match_key": "她向周围那些被她从死亡前救下的人招了招手独自留在远离其他人的空旷处",
+      "next_ids": [
+        "ak_1501_0087"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0087",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "她的身体开始崩解。",
+      "text": "她的身体开始崩解。",
+      "tts_text": "她的身体开始崩解。",
+      "match_key": "她的身体开始崩解",
+      "next_ids": [
+        "ak_1501_0088"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0088",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "坚强的感染者",
+      "is_black_screen": false,
+      "raw_text": "……我愿意去相信……",
+      "text": "……我愿意去相信……",
+      "tts_text": "……我愿意去相信……",
+      "match_key": "我愿意去相信",
+      "next_ids": [
+        "ak_1501_0089"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0089",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "卡特斯眼睛所能捕捉到的光越来越黯淡，直至陷入漫长的黑夜。",
+      "text": "卡特斯眼睛所能捕捉到的光越来越黯淡，直至陷入漫长的黑夜。",
+      "tts_text": "卡特斯眼睛所能捕捉到的光越来越黯淡，直至陷入漫长的黑夜。",
+      "match_key": "卡特斯眼睛所能捕捉到的光越来越黯淡直至陷入漫长的黑夜",
+      "next_ids": [
+        "ak_1501_0090"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0090",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "然后她看到似乎有人握住了她近乎破碎的手，光线开始重新涌回她的眼睛。",
+      "text": "然后她看到似乎有人握住了她近乎破碎的手，光线开始重新涌回她的眼睛。",
+      "tts_text": "然后她看到似乎有人握住了她近乎破碎的手，光线开始重新涌回她的眼睛。",
+      "match_key": "然后她看到似乎有人握住了她近乎破碎的手光线开始重新涌回她的眼睛",
+      "next_ids": [
+        "ak_1501_0091"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0091",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "阿米娅",
+      "is_black_screen": false,
+      "raw_text": "……！",
+      "text": "……！",
+      "tts_text": "",
+      "match_key": "",
+      "next_ids": [
+        "ak_1501_0092"
+      ],
+      "emotion": "neutral",
+      "skip": true,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0092",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "阿米娅",
+      "is_black_screen": false,
+      "raw_text": "我好像听到了，感染者发生崩解的声音……又一次。",
+      "text": "我好像听到了，感染者发生崩解的声音……又一次。",
+      "tts_text": "我好像听到了，感染者发生崩解的声音……又一次。",
+      "match_key": "我好像听到了感染者发生崩解的声音又一次",
+      "next_ids": [
+        "ak_1501_0093"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0093",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "阿米娅",
+      "is_black_screen": false,
+      "raw_text": "我几乎都能远远看见离去的人最后时刻迸发的光芒，距离我们并不远。",
+      "text": "我几乎都能远远看见离去的人最后时刻迸发的光芒，距离我们并不远。",
+      "tts_text": "我几乎都能远远看见离去的人最后时刻迸发的光芒，距离我们并不远。",
+      "match_key": "我几乎都能远远看见离去的人最后时刻迸发的光芒距离我们并不远",
+      "next_ids": [
+        "ak_1501_0094"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0094",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "阿米娅",
+      "is_black_screen": false,
+      "raw_text": "这段时间，我们已经见过太多次……",
+      "text": "这段时间，我们已经见过太多次……",
+      "tts_text": "这段时间，我们已经见过太多次……",
+      "match_key": "这段时间我们已经见过太多次",
+      "next_ids": [
+        "ak_1501_0095"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0095",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "阿米娅",
+      "is_black_screen": false,
+      "raw_text": "博士，走吧。",
+      "text": "博士，走吧。",
+      "tts_text": "博士，走吧。",
+      "match_key": "博士走吧",
+      "next_ids": [
+        "ak_1501_0096"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0096",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "阿米娅",
+      "is_black_screen": false,
+      "raw_text": "博士？",
+      "text": "博士？",
+      "tts_text": "博士？",
+      "match_key": "博士",
+      "next_ids": [
+        "ak_1501_0097"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0097",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "信息的浪涌冲击着他，试图将他吞没。",
+      "text": "信息的浪涌冲击着他，试图将他吞没。",
+      "tts_text": "信息的浪涌冲击着他，试图将他吞没。",
+      "match_key": "信息的浪涌冲击着他试图将他吞没",
+      "next_ids": [
+        "ak_1501_0098"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0098",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "但特雷西斯屹立不动。",
+      "text": "但特雷西斯屹立不动。",
+      "tts_text": "但特雷西斯屹立不动。",
+      "match_key": "但特雷西斯屹立不动",
+      "next_ids": [
+        "ak_1501_0099"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0099",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "特雷西斯",
+      "is_black_screen": false,
+      "raw_text": "我终于亲眼看到了你创造的伟绩，特蕾西娅。",
+      "text": "我终于亲眼看到了你创造的伟绩，特蕾西娅。",
+      "tts_text": "我终于亲眼看到了你创造的伟绩，特蕾西娅。",
+      "match_key": "我终于亲眼看到了你创造的伟绩特蕾西娅",
+      "next_ids": [
+        "ak_1501_0100"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0100",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "他抬头望向矗立在虚空中的高塔，崩溃的碎屑重新化作无序的信息回归虚空。",
+      "text": "他抬头望向矗立在虚空中的高塔，崩溃的碎屑重新化作无序的信息回归虚空。",
+      "tts_text": "他抬头望向矗立在虚空中的高塔，崩溃的碎屑重新化作无序的信息回归虚空。",
+      "match_key": "他抬头望向矗立在虚空中的高塔崩溃的碎屑重新化作无序的信息回归虚空",
+      "next_ids": [
+        "ak_1501_0101"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0101",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "特雷西斯握住了飘散而下的碎屑，可手中转瞬却又一无所有。",
+      "text": "特雷西斯握住了飘散而下的碎屑，可手中转瞬却又一无所有。",
+      "tts_text": "特雷西斯握住了飘散而下的碎屑，可手中转瞬却又一无所有。",
+      "match_key": "特雷西斯握住了飘散而下的碎屑可手中转瞬却又一无所有",
+      "next_ids": [
+        "ak_1501_0102"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0102",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "特雷西斯",
+      "is_black_screen": false,
+      "raw_text": "你为我打开了这扇门，最后这段路，我会替你走完，特蕾西娅。",
+      "text": "你为我打开了这扇门，最后这段路，我会替你走完，特蕾西娅。",
+      "tts_text": "你为我打开了这扇门，最后这段路，我会替你走完，特蕾西娅。",
+      "match_key": "你为我打开了这扇门最后这段路我会替你走完特蕾西娅",
+      "next_ids": [
+        "ak_1501_0103"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0103",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "特雷西斯",
+      "is_black_screen": false,
+      "raw_text": "夺下这枚属于萨卡兹的源石，萨卡兹将第一次拥有自己主宰自己命运的权力。",
+      "text": "夺下这枚属于萨卡兹的源石，萨卡兹将第一次拥有自己主宰自己命运的权力。",
+      "tts_text": "夺下这枚属于萨卡兹的源石，萨卡兹将第一次拥有自己主宰自己命运的权力。",
+      "match_key": "夺下这枚属于萨卡兹的源石萨卡兹将第一次拥有自己主宰自己命运的权力",
+      "next_ids": [
+        "ak_1501_0104"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0104",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "他握紧了手中的剑，冷冷地注视着虚空中那逐渐靠近的巨大菱形。",
+      "text": "他握紧了手中的剑，冷冷地注视着虚空中那逐渐靠近的巨大菱形。",
+      "tts_text": "他握紧了手中的剑，冷冷地注视着虚空中那逐渐靠近的巨大菱形。",
+      "match_key": "他握紧了手中的剑冷冷地注视着虚空中那逐渐靠近的巨大菱形",
+      "next_ids": [
+        "ak_1501_0105"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0105",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "随即，他走向了崩溃的塔。他很清楚，他将要面对的存在就在那里。",
+      "text": "随即，他走向了崩溃的塔。他很清楚，他将要面对的存在就在那里。",
+      "tts_text": "随即，他走向了崩溃的塔。他很清楚，他将要面对的存在就在那里。",
+      "match_key": "随即他走向了崩溃的塔他很清楚他将要面对的存在就在那里",
+      "next_ids": [
+        "ak_1501_0106"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0106",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "毁灭些什么，来铸造阶梯。特蕾西娅已为他留下了道路。",
+      "text": "毁灭些什么，来铸造阶梯。特蕾西娅已为他留下了道路。",
+      "tts_text": "毁灭些什么，来铸造阶梯。特蕾西娅已为他留下了道路。",
+      "match_key": "毁灭些什么来铸造阶梯特蕾西娅已为他留下了道路",
+      "next_ids": [
+        "ak_1501_0107"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0107",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "特雷西斯",
+      "is_black_screen": false,
+      "raw_text": "一如过往，你为我指引方向，我的剑会开辟前路。",
+      "text": "一如过往，你为我指引方向，我的剑会开辟前路。",
+      "tts_text": "一如过往，你为我指引方向，我的剑会开辟前路。",
+      "match_key": "一如过往你为我指引方向我的剑会开辟前路",
+      "next_ids": [
+        "ak_1501_0108"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0108",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "特雷西斯",
+      "is_black_screen": false,
+      "raw_text": "我未曾食言，特蕾西娅——",
+      "text": "我未曾食言，特蕾西娅——",
+      "tts_text": "我未曾食言，特蕾西娅——",
+      "match_key": "我未曾食言特蕾西娅",
+      "next_ids": [
+        "ak_1501_0109"
+      ],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    },
+    {
+      "id": "ak_1501_0109",
+      "step_id": 150101,
+      "step_title": "15-1 过去与现在的终点",
+      "speaker": "旁白",
+      "is_black_screen": false,
+      "raw_text": "他走上了阶梯，走向了濒临崩毁的塔之巅。",
+      "text": "他走上了阶梯，走向了濒临崩毁的塔之巅。",
+      "tts_text": "他走上了阶梯，走向了濒临崩毁的塔之巅。",
+      "match_key": "他走上了阶梯走向了濒临崩毁的塔之巅",
+      "next_ids": [],
+      "emotion": "neutral",
+      "skip": false,
+      "quest_id": 1501,
+      "quest_title": "15-1 过去与现在的终点",
+      "acting_prompt": ""
+    }
+  ]
+}

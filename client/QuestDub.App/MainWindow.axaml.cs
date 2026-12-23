@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using Avalonia;
@@ -6,14 +7,18 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using QuestDub.App.Services;
+using QuestDub.Core.Capture;
 using QuestDub.Core.Engine;
 using QuestDub.Core.Matching;
 using QuestDub.Core.Models;
 using QuestDub.Core.Profiles;
+using QuestDub.Core.Workshop;
 
 namespace QuestDub.App;
 
@@ -89,6 +94,10 @@ public partial class MainWindow : Window
     private WindowTarget? _manualWindow;
     private CancellationTokenSource? _detectorCts;
     private CancellationTokenSource? _captureCts;
+    private CancellationTokenSource? _previewCts;
+    private WriteableBitmap? _previewBitmap;
+    private readonly object _liveFrameLock = new();
+    private CapturedFrame? _lastLiveFrame;
     private volatile bool _autoOcrEnabled = true;
     private volatile bool _requireArrowGate = false;
     private volatile bool _autoMuteOnBlur = true;
@@ -111,6 +120,8 @@ public partial class MainWindow : Window
     private List<WsLineItem> _wsFilteredLines = new();
     private readonly Dictionary<string, string> _reviewStatus = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _reviewNotes = new(StringComparer.Ordinal);
+    private string? _wsLoadedReviewPackKey;
+    private bool _wsSuppressNoteSave;
     private DialogueMatcher? _devMatcher;
     private DialogueStateMachine? _devStateMachine;
     private int _simCursor;
@@ -233,7 +244,23 @@ public partial class MainWindow : Window
         SwAutoMute.IsChecked = _autoMuteOnBlur;
         SwCreatorMode.IsChecked = cfg.CreatorMode;
         ApplyTheme(cfg.Theme);
+        ApplyCaptureBackend(cfg.CaptureBackend);
         ApplyCreatorModeUi(cfg.CreatorMode);
+    }
+
+    private void ApplyCaptureBackend(string? mode)
+    {
+        string raw = (mode ?? "dwm").Trim().ToLowerInvariant();
+        // 旧版 "auto" 在黑屏转场时会悄悄回退 WGC 导致鼠标拖影，升级后统一迁移到纯 DWM 离屏
+        string norm = raw == "wgc" ? "wgc" : "dwm";
+        if (raw == "auto" && _library.Config.CaptureBackend != "dwm")
+        {
+            _library.Config.CaptureBackend = "dwm";
+            _library.SaveConfig();
+        }
+        _capture.PreferredBackend = norm;
+        BtnCapDwm.Classes.Set("active", norm == "dwm");
+        BtnCapWgc.Classes.Set("active", norm == "wgc");
     }
 
     private void WireEvents()
@@ -277,6 +304,18 @@ public partial class MainWindow : Window
 
         BtnMainCta.Click += (_, _) => ToggleDubbing();
 
+        BtnCapturePreview.Click += (_, _) =>
+        {
+            PanelCapturePreview.IsVisible = true;
+            TriggerCapturePreview(debounceMs: 0);
+        };
+        BtnRefreshPreview.Click += (_, _) => TriggerCapturePreview(debounceMs: 0);
+        BtnClosePreview.Click += (_, _) =>
+        {
+            CancelPreviewTask();
+            PanelCapturePreview.IsVisible = false;
+        };
+
         BtnManualWindow.Click += (_, _) =>
         {
             PanelManualWindow.IsVisible = !PanelManualWindow.IsVisible;
@@ -297,6 +336,8 @@ public partial class MainWindow : Window
                 _manualWindow = wt;
                 UpdateGameConnectionUi();
                 AddLiveLog($"已手动锁定窗口：{wt.Title}", "highlight");
+                PanelCapturePreview.IsVisible = true;
+                TriggerCapturePreview(debounceMs: 150);
             }
         };
 
@@ -383,10 +424,14 @@ public partial class MainWindow : Window
         BtnWsMarkUndo.Click += (_, _) => MarkCurrentWorkshopLine("pending");
         TxtWsNote.TextChanged += (_, _) =>
         {
+            if (_wsSuppressNoteSave) return;
             if (LstWsLines.SelectedItem is WsLineItem item)
+            {
                 _reviewNotes[item.Line.Id] = TxtWsNote.Text ?? "";
+                SaveCurrentWorkshopReviewState();
+            }
         };
-        BtnExportRework.Click += (_, _) => ExportReworkList();
+        BtnExportRework.Click += async (_, _) => await ExportReworkListAsync();
 
         // 诊断抽屉控件
         ChkRequireArrowGate.IsCheckedChanged += (_, _) => _requireArrowGate = ChkRequireArrowGate.IsChecked == true;
@@ -398,6 +443,8 @@ public partial class MainWindow : Window
         // 设置页
         BtnThemeLight.Click += (_, _) => { ApplyTheme("Light"); _library.Config.Theme = "Light"; _library.SaveConfig(); };
         BtnThemeDark.Click += (_, _) => { ApplyTheme("Dark"); _library.Config.Theme = "Dark"; _library.SaveConfig(); };
+        BtnCapDwm.Click += (_, _) => { _capture.StopSession(); ApplyCaptureBackend("dwm"); _library.Config.CaptureBackend = "dwm"; _library.SaveConfig(); AddLiveLog("抓屏模式已切换为：DWM 离屏（零鼠标拖影，黑屏转场不回退 WGC）"); };
+        BtnCapWgc.Click += (_, _) => { _capture.StopSession(); ApplyCaptureBackend("wgc"); _library.Config.CaptureBackend = "wgc"; _library.SaveConfig(); AddLiveLog("抓屏模式已切换为：WGC (GPU)"); };
         BtnOpenPacksDir.Click += (_, _) =>
         {
             try { Process.Start(new ProcessStartInfo("explorer.exe", _library.PacksDir) { UseShellExecute = true }); }
@@ -410,6 +457,10 @@ public partial class MainWindow : Window
         Closed += (_, _) =>
         {
             _isClosed = true;
+            CancelPreviewTask();
+            ImgCapturePreview.Source = null;
+            _previewBitmap?.Dispose();
+            _previewBitmap = null;
             StopDubbing();
             try { _detectorCts?.Cancel(); _detectorCts?.Dispose(); } catch { }
             _capture.Dispose();
@@ -646,6 +697,9 @@ public partial class MainWindow : Window
             {
                 Text = $"{pack.Manifest.GameDisplayName} · {pack.Manifest.VoicedLines} 句",
                 FontSize = 11.5,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                Margin = new Thickness(0, 0, 6, 0),
+                VerticalAlignment = VerticalAlignment.Center,
                 [!TextBlock.ForegroundProperty] = this.GetResourceObservable("TextSecondary").ToBinding()
             });
             var badge = new Border
@@ -854,23 +908,17 @@ public partial class MainWindow : Window
             {
                 try
                 {
-                    var profileProcs = _profiles.GetAllProcessNames();
-                    var wins = _capture.EnumerateVisibleWindows(profileProcs);
+                    var activeProcs = WindowFiltering.BuildNormalizedProcessSet(_profile.ProcessNames);
+                    var allProfileProcs = _profiles.GetAllProcessNames();
+                    var wins = _capture.EnumerateVisibleWindows(activeProcs, allProfileProcs);
 
                     WindowTarget? found = wins.FirstOrDefault(w =>
+                        !w.IsIconic &&
                         !w.ProcessName.Equals("VoxQuest", StringComparison.OrdinalIgnoreCase) &&
-                        (profileProcs.Contains(w.ProcessName) ||
-                         w.ProcessName.Equals("YuanShen", StringComparison.OrdinalIgnoreCase) ||
-                         w.ProcessName.Equals("GenshinImpact", StringComparison.OrdinalIgnoreCase) ||
-                         w.ProcessName.Equals("Genshin Impact Cloud Game", StringComparison.OrdinalIgnoreCase) ||
+                        (WindowFiltering.ComputeRankTier(w.ProcessName, w.Title, activeProcs, allProfileProcs) >= 1 ||
                          w.ProcessName.Contains("CloudGame", StringComparison.OrdinalIgnoreCase) ||
-                         w.Title.Contains("云·原神", StringComparison.OrdinalIgnoreCase) ||
-                         w.Title.Contains("云原神", StringComparison.OrdinalIgnoreCase) ||
-                         w.Title.Equals("原神", StringComparison.OrdinalIgnoreCase) ||
-                         w.Title.Equals("Genshin Impact", StringComparison.OrdinalIgnoreCase) ||
                          w.Title.Contains("原神对话模拟器", StringComparison.OrdinalIgnoreCase) ||
-                         w.Title.Contains("模拟原神", StringComparison.OrdinalIgnoreCase) ||
-                         w.Title.Contains("VoxQuest 实时识别测试页", StringComparison.OrdinalIgnoreCase)));
+                         w.Title.Contains("模拟原神", StringComparison.OrdinalIgnoreCase)));
 
                     bool changed = found?.Hwnd != _detectedWindow?.Hwnd;
                     _detectedWindow = found;
@@ -924,8 +972,269 @@ public partial class MainWindow : Window
 
     private void RefreshManualWindowList()
     {
-        var wins = _capture.EnumerateVisibleWindows(_profiles.GetAllProcessNames());
+        SyncActiveProfileFromEnabledPacks();
+        var activeProcs = WindowFiltering.BuildNormalizedProcessSet(_profile.ProcessNames);
+        var wins = _capture.EnumerateVisibleWindows(activeProcs, _profiles.GetAllProcessNames());
         CmbManualWindows.ItemsSource = wins;
+    }
+
+    private void CancelPreviewTask()
+    {
+        var old = Interlocked.Exchange(ref _previewCts, null);
+        if (old is not null)
+        {
+            try { old.Cancel(); } catch { }
+            try { old.Dispose(); } catch { }
+        }
+    }
+
+    /// <summary>
+    /// 类似 MAA 的「画面与识别框检验」：截取当前锁定/检测到的窗口画面，
+    /// 叠加 speaker/dialogue ROI 框，并运行只读 OCR + 语音包匹配预览（不播放、不推进状态机）。
+    /// </summary>
+    private void TriggerCapturePreview(int debounceMs)
+    {
+        CancelPreviewTask();
+        SyncActiveProfileFromEnabledPacks();
+
+        var target = _manualWindow ?? _detectedWindow;
+        if (target is null)
+        {
+            TxtPreviewPlaceholder.Text = "未检测到游戏窗口，请先启动游戏或手动指定窗口。";
+            TxtPreviewPlaceholder.IsVisible = true;
+            TxtPreviewMeta.Text = "状态：未连接任何窗口";
+            TxtPreviewOcr.Text = "";
+            TxtPreviewMatch.Text = "";
+            return;
+        }
+
+        if (!WindowCaptureService.IsWindowAlive(target.Hwnd))
+        {
+            TxtPreviewPlaceholder.Text = "目标窗口已关闭，请点击「刷新」重新选择。";
+            TxtPreviewPlaceholder.IsVisible = true;
+            TxtPreviewMeta.Text = $"状态：窗口 [{target.ProcessName}] 已失效";
+            TxtPreviewOcr.Text = "";
+            TxtPreviewMatch.Text = "";
+            return;
+        }
+
+        if (WindowCaptureService.IsWindowMinimized(target.Hwnd))
+        {
+            TxtPreviewPlaceholder.Text = "目标窗口已最小化，请先还原窗口后再截取。";
+            TxtPreviewPlaceholder.IsVisible = true;
+            TxtPreviewMeta.Text = $"状态：[{target.ProcessName}] {target.Title} 已最小化";
+            TxtPreviewOcr.Text = "";
+            TxtPreviewMatch.Text = "";
+            return;
+        }
+
+        var cts = new CancellationTokenSource();
+        _previewCts = cts;
+        var token = cts.Token;
+
+        var profile = _profile;
+        bool hasDlgRegion = profile.Regions.TryGetValue("dialogue", out var dr) && dr.Enabled && dr.Rect.Length >= 4;
+        double[] dlgRect = hasDlgRegion ? dr!.Rect : [0.16, 0.82, 0.68, 0.13];
+        OcrPreprocessMode dlgMode = OcrPreprocessModeParser.Parse(dr?.Preprocess, OcrPreprocessMode.WhiteSubtitle);
+
+        bool hasSpeakerRegion = profile.Regions.TryGetValue("speaker", out var sr) && sr.Enabled && sr.Rect.Length >= 4;
+        double[] spkRect = hasSpeakerRegion ? sr!.Rect : Array.Empty<double>();
+        OcrPreprocessMode spkMode = OcrPreprocessModeParser.Parse(sr?.Preprocess, OcrPreprocessMode.GoldSpeaker);
+
+        bool hasArrowGate = profile.Gates.TryGetValue("bottom_arrow_hsv", out var ag) && ag.Rect.Length >= 4;
+        double[] arrowRect = hasArrowGate ? ag!.Rect : Array.Empty<double>();
+
+        TxtPreviewMeta.Text = $"正在截取 [{target.ProcessName}] {Truncate(target.Title, 26)} …";
+        TxtPreviewOcr.Text = "";
+        TxtPreviewMatch.Text = "";
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                if (debounceMs > 0)
+                    await Task.Delay(debounceMs, token).ConfigureAwait(false);
+                if (token.IsCancellationRequested || _isClosed) return;
+
+                var sw = Stopwatch.StartNew();
+                CapturedFrame? frame = null;
+
+                // 若配音循环正在运行，直接克隆最近一帧，避免与正在运行的 WGC 会话争抢
+                if (_captureCts is not null && !_captureCts.IsCancellationRequested)
+                {
+                    lock (_liveFrameLock)
+                    {
+                        if (_lastLiveFrame is not null)
+                        {
+                            int len = _lastLiveFrame.Width * _lastLiveFrame.Height * 4;
+                            var copy = new byte[len];
+                            Buffer.BlockCopy(_lastLiveFrame.BgraPixels, 0, copy, 0, len);
+                            frame = new CapturedFrame(_lastLiveFrame.Width, _lastLiveFrame.Height, copy);
+                        }
+                    }
+                }
+
+                frame ??= _capture.CaptureSnapshotClone(target.Hwnd);
+                if (token.IsCancellationRequested || _isClosed) return;
+
+                if (frame is null)
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() =>
+                    {
+                        if (token.IsCancellationRequested || _isClosed) return;
+                        TxtPreviewPlaceholder.Text = "截屏失败（可能为独占全屏或受保护窗口），建议切无边框窗口。";
+                        TxtPreviewPlaceholder.IsVisible = true;
+                        TxtPreviewMeta.Text = $"截取失败 · [{target.ProcessName}] {target.Title}";
+                    });
+                    return;
+                }
+
+                var luma = WindowFiltering.AnalyzeFrameLuma(frame.BgraPixels, frame.Width, frame.Height);
+                string backend = _capture.ActiveBackend;
+                long captureMs = sw.ElapsedMilliseconds;
+
+                // 先把缩略图与识别框渲染出来，让用户立刻看到画面是否正确
+                await Dispatcher.UIThread.InvokeAsync(() =>
+                {
+                    if (token.IsCancellationRequested || _isClosed) return;
+                    RenderPreviewFrameAndRois(frame, hasSpeakerRegion ? spkRect : null, dlgRect, hasArrowGate ? arrowRect : null);
+                    string lumaTag = luma.IsNearBlack
+                        ? "⚠️ 画面接近全黑（可能选错了透明层/启动器，或游戏为独占全屏）"
+                        : $"✓ 画面正常（亮度 {luma.MeanLuma:F0}）";
+                    TxtPreviewMeta.Text = $"{frame.Width}×{frame.Height} · {backend} ({captureMs}ms) · 配置：{profile.GameId} · {lumaTag}";
+                    TxtPreviewOcr.Text = luma.IsNearBlack ? "OCR：画面全黑，已跳过识别" : "OCR：正在识别框内文字…";
+                });
+
+                if (luma.IsNearBlack || !_ocr.IsAvailable || token.IsCancellationRequested || _isClosed)
+                    return;
+
+                var ocrSw = Stopwatch.StartNew();
+                var dlgTask = _ocr.RecognizeRoiAsync(frame, dlgRect, dlgMode, token);
+                Task<string>? spkTask = hasSpeakerRegion
+                    ? _ocr.RecognizeRoiAsync(frame, spkRect, spkMode, token)
+                    : null;
+                string dlgText = await dlgTask.ConfigureAwait(false);
+                string spkText = spkTask is not null ? await spkTask.ConfigureAwait(false) : "";
+
+                if ((string.IsNullOrWhiteSpace(dlgText) || !AnyPackMatches(dlgText, spkText)) &&
+                    dlgMode != OcrPreprocessMode.Raw)
+                {
+                    var rawDlg = await _ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.Raw, token).ConfigureAwait(false);
+                    var rawSpk = hasSpeakerRegion
+                        ? await _ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.Raw, token).ConfigureAwait(false)
+                        : "";
+                    if (!string.IsNullOrWhiteSpace(rawDlg) &&
+                        (string.IsNullOrWhiteSpace(dlgText) || AnyPackMatches(rawDlg, rawSpk)))
+                    {
+                        dlgText = rawDlg;
+                        spkText = rawSpk;
+                    }
+                }
+                ocrSw.Stop();
+
+                // 纯只读语音包匹配检验（不触发音频播放、不推进状态机）
+                LoadedPack? hitPack = null;
+                MatchResult? hitMatch = null;
+                if (!string.IsNullOrWhiteSpace(dlgText))
+                {
+                    foreach (var p in _library.Packs)
+                    {
+                        if (!p.Enabled || p.Matcher is null) continue;
+                        var m = p.Matcher.Match(dlgText, spkText);
+                        if (m is not null && (hitMatch is null || m.Score > hitMatch.Score))
+                        {
+                            hitPack = p;
+                            hitMatch = m;
+                        }
+                    }
+                }
+
+                await Dispatcher.UIThread.InvokeAsync(() =>
+                {
+                    if (token.IsCancellationRequested || _isClosed) return;
+                    string spkShow = string.IsNullOrWhiteSpace(spkText) ? "（无/旁白）" : spkText;
+                    string dlgShow = string.IsNullOrWhiteSpace(dlgText) ? "（未识别到文字，请确认游戏处于剧情对话界面）" : Truncate(dlgText, 48);
+                    TxtPreviewOcr.Text = $"OCR ({ocrSw.ElapsedMilliseconds}ms)：说话人【{spkShow}】| 台词「{dlgShow}」";
+                    TxtPreviewMatch.Text = hitPack is not null && hitMatch is not null
+                        ? $"✓ 已命中《{hitPack.Manifest.Title}》· {hitMatch.Line.Speaker}「{Truncate(hitMatch.Line.Text, 28)}」({hitMatch.Score:P0})"
+                        : "○ 暂未命中已勾选的语音包（确认蓝框盖住台词、且当前剧情已导入对应语音包）";
+                });
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex)
+            {
+                if (!_isClosed)
+                {
+                    await Dispatcher.UIThread.InvokeAsync(() =>
+                        TxtPreviewMeta.Text = $"画面检验异常：{ex.Message}");
+                }
+            }
+        }, token);
+    }
+
+    private void RenderPreviewFrameAndRois(CapturedFrame frame, double[]? spkRect, double[] dlgRect, double[]? arrowRect)
+    {
+        var needed = new PixelSize(frame.Width, frame.Height);
+        if (_previewBitmap is null || _previewBitmap.PixelSize != needed)
+        {
+            ImgCapturePreview.Source = null;
+            _previewBitmap?.Dispose();
+            _previewBitmap = new WriteableBitmap(
+                needed,
+                new Vector(96, 96),
+                PixelFormat.Bgra8888,
+                AlphaFormat.Opaque);
+        }
+
+        using (var fb = _previewBitmap.Lock())
+        {
+            int srcStride = frame.Width * 4;
+            if (fb.RowBytes == srcStride)
+            {
+                Marshal.Copy(frame.BgraPixels, 0, fb.Address, srcStride * frame.Height);
+            }
+            else
+            {
+                for (int y = 0; y < frame.Height; y++)
+                    Marshal.Copy(frame.BgraPixels, y * srcStride, fb.Address + y * fb.RowBytes, srcStride);
+            }
+        }
+
+        PreviewStage.Width = frame.Width;
+        PreviewStage.Height = frame.Height;
+        OverlayRoiCanvas.Width = frame.Width;
+        OverlayRoiCanvas.Height = frame.Height;
+        ImgCapturePreview.Source = null;
+        ImgCapturePreview.Source = _previewBitmap;
+        TxtPreviewPlaceholder.IsVisible = false;
+
+        double hostW = PreviewViewportHost.Bounds.Width > 32 ? PreviewViewportHost.Bounds.Width : 340;
+        double hostH = PreviewViewportHost.Bounds.Height > 32 ? PreviewViewportHost.Bounds.Height : 200;
+        double scale = Math.Min(hostW / frame.Width, hostH / frame.Height);
+        double stroke = Math.Clamp(2.0 / Math.Max(scale, 0.05), 1.5, 8.0);
+
+        PositionRoiBox(RoiSpeaker, spkRect, frame.Width, frame.Height, stroke);
+        PositionRoiBox(RoiDialogue, dlgRect, frame.Width, frame.Height, stroke);
+        PositionRoiBox(RoiArrowGate, arrowRect, frame.Width, frame.Height, stroke);
+    }
+
+    private static void PositionRoiBox(Border box, double[]? normRect, int w, int h, double stroke)
+    {
+        if (normRect is null || normRect.Length < 4 || normRect[2] <= 0 || normRect[3] <= 0)
+        {
+            box.IsVisible = false;
+            return;
+        }
+        double x = Math.Clamp(normRect[0], 0, 1) * w;
+        double y = Math.Clamp(normRect[1], 0, 1) * h;
+        double rw = Math.Clamp(normRect[2], 0, 1 - Math.Clamp(normRect[0], 0, 1)) * w;
+        double rh = Math.Clamp(normRect[3], 0, 1 - Math.Clamp(normRect[1], 0, 1)) * h;
+        Canvas.SetLeft(box, x);
+        Canvas.SetTop(box, y);
+        box.Width = rw;
+        box.Height = rh;
+        box.BorderThickness = new Thickness(stroke);
+        box.IsVisible = true;
     }
 
     private void ToggleDubbing()
@@ -978,6 +1287,7 @@ public partial class MainWindow : Window
         {
             CapturedFrame? prevFrame = null;
             long lastOcrAtMs = -1000;
+            long lastRawFallbackAtMs = -1000;
             string lastOcrDlg = "";
             string lastOcrSpk = "";
             long lastOcrCostMs = 0;
@@ -997,8 +1307,11 @@ public partial class MainWindow : Window
                             {
                                 _isMutedByBlur = true;
                                 _audio.FadeOutAndStop(_profile.Matching.FadeOutMs);
-                                await Dispatcher.UIThread.InvokeAsync(() =>
-                                    AddLiveLog("你切换到了其他窗口，配音已自动进入静默，回到游戏会立刻恢复。", "warn"));
+                                Dispatcher.UIThread.Post(() =>
+                                {
+                                    if (!_isClosed)
+                                        AddLiveLog("你切换到了其他窗口，配音已自动进入静默，回到游戏会立刻恢复。", "warn");
+                                });
                             }
                             await Task.Delay(150, token).ConfigureAwait(false);
                             continue;
@@ -1007,8 +1320,11 @@ public partial class MainWindow : Window
                         {
                             _isMutedByBlur = false;
                             _blurMissStreak = 0;
-                            await Dispatcher.UIThread.InvokeAsync(() =>
-                                AddLiveLog("已切回游戏窗口，自动配音恢复。", "highlight"));
+                            Dispatcher.UIThread.Post(() =>
+                            {
+                                if (!_isClosed)
+                                    AddLiveLog("已切回游戏窗口，自动配音恢复。", "highlight");
+                            });
                         }
                         _blurMissStreak = 0;
                     }
@@ -1016,57 +1332,66 @@ public partial class MainWindow : Window
                     var frame = _capture.CaptureClientArea(target.Hwnd);
                     if (token.IsCancellationRequested || _isClosed) break;
 
-                    int pollDelay = intervalMs;
+                    int pollDelay = Math.Min(intervalMs, 85);
                     if (frame is not null)
                     {
+                        lock (_liveFrameLock)
+                        {
+                            _lastLiveFrame = frame;
+                        }
                         long nowMs = _clock.ElapsedMilliseconds;
                         double mad = WindowCaptureService.ComputeRoiMad(prevFrame, frame, dlgRect);
                         double arrowRatio = hasArrowGate
                             ? WindowCaptureService.ComputeHsvMatchRatio(frame, arrowRect, hsvLow, hsvHigh)
                             : 0.0;
                         prevFrame = frame;
-                        // 冷启动待机（尚无有效字幕）或画面正在变化时加速至 50ms 轮询，静止画面保持 100ms 省电
-                        pollDelay = (mad >= 1.2 || string.IsNullOrWhiteSpace(lastOcrDlg))
-                            ? Math.Min(50, intervalMs)
-                            : intervalMs;
 
+                        bool inDialogueSession = _stickyPackId is not null && nowMs <= _stickyUntilMs;
                         bool arrowHit = !hasArrowGate || arrowRatio >= 0.008;
                         bool uiVisible = !_requireArrowGate || arrowHit;
                         (LoadedPack? Pack, PlaybackCommand Cmd) decision = (null, new PlaybackCommand(PlaybackCommandKind.None));
 
                         if (_autoOcrEnabled && _ocr.IsAvailable)
                         {
+                            int heartbeatOcrMs = inDialogueSession ? 200 : 350;
                             if (!uiVisible)
                             {
                                 decision = RouteFrameAcrossPacks(false, null, null, nowMs);
                             }
-                            else if (mad >= 1.2 || nowMs - lastOcrAtMs >= 350)
+                            else if (mad >= 0.9 || nowMs - lastOcrAtMs >= heartbeatOcrMs)
                             {
                                 var sw = Stopwatch.StartNew();
-                                var dlgTask = _ocr.RecognizeRoiAsync(frame, dlgRect, dlgMode, token);
-                                Task<string>? spkTask = hasSpeakerRegion
-                                    ? _ocr.RecognizeRoiAsync(frame, spkRect, spkMode, token)
-                                    : null;
-                                string dlgText = await dlgTask.ConfigureAwait(false);
-                                string spkText = spkTask is not null
-                                    ? await spkTask.ConfigureAwait(false)
-                                    : "";
+                                // 台词优先 OCR：先识别台词框，高置信唯一命中或空文本时直接跳过说话人 OCR，耗时减半
+                                string dlgText = await _ocr.RecognizeRoiAsync(frame, dlgRect, dlgMode, token).ConfigureAwait(false);
+                                string spkText = "";
+                                bool highConfWithoutSpk = !string.IsNullOrWhiteSpace(dlgText) &&
+                                                          HasHighConfidenceMatchWithoutSpeaker(dlgText);
 
-                                if ((string.IsNullOrWhiteSpace(dlgText) || !AnyPackMatches(dlgText, spkText)) &&
-                                    dlgMode != OcrPreprocessMode.Raw)
+                                if (!string.IsNullOrWhiteSpace(dlgText) && !highConfWithoutSpk && hasSpeakerRegion)
                                 {
-                                    var rawDlgTask = _ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.Raw, token);
-                                    Task<string>? rawSpkTask = hasSpeakerRegion
-                                        ? _ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.Raw, token)
-                                        : null;
-                                    var rawDlg = await rawDlgTask.ConfigureAwait(false);
-                                    var rawSpk = rawSpkTask is not null
-                                        ? await rawSpkTask.ConfigureAwait(false)
-                                        : "";
-                                    if (!string.IsNullOrWhiteSpace(rawDlg) && AnyPackMatches(rawDlg, rawSpk))
+                                    spkText = await _ocr.RecognizeRoiAsync(frame, spkRect, spkMode, token).ConfigureAwait(false);
+                                }
+
+                                // 智能原图兜底：仅预处理丢字（<5 字）或节流周期内未命中时触发，避免非配音画面双倍 OCR
+                                if (dlgMode != OcrPreprocessMode.Raw && !highConfWithoutSpk)
+                                {
+                                    bool needRaw = string.IsNullOrWhiteSpace(dlgText) || dlgText.Length < 5 ||
+                                                   (!AnyPackMatches(dlgText, spkText) && nowMs - lastRawFallbackAtMs >= 400);
+                                    if (needRaw)
                                     {
-                                        dlgText = rawDlg;
-                                        spkText = rawSpk;
+                                        lastRawFallbackAtMs = nowMs;
+                                        var rawDlg = await _ocr.RecognizeRoiAsync(frame, dlgRect, OcrPreprocessMode.Raw, token).ConfigureAwait(false);
+                                        if (!string.IsNullOrWhiteSpace(rawDlg))
+                                        {
+                                            string rawSpk = "";
+                                            if (!HasHighConfidenceMatchWithoutSpeaker(rawDlg) && hasSpeakerRegion)
+                                                rawSpk = await _ocr.RecognizeRoiAsync(frame, spkRect, OcrPreprocessMode.Raw, token).ConfigureAwait(false);
+                                            if (AnyPackMatches(rawDlg, rawSpk))
+                                            {
+                                                dlgText = rawDlg;
+                                                spkText = rawSpk;
+                                            }
+                                        }
                                     }
                                 }
                                 sw.Stop();
@@ -1086,31 +1411,44 @@ public partial class MainWindow : Window
                             }
                         }
 
-                        var capDecision = decision;
+                        // 零 UI 排队延迟：音频播放与淡出直接在后台线程即时触发，不等待 UI 线程渲染
+                        if (decision.Cmd.Kind == PlaybackCommandKind.PlayLine && decision.Pack is not null && decision.Cmd.Line is not null)
+                        {
+                            PlayLineFromPack(decision.Pack, decision.Cmd.Line, decision.Cmd.FadeOutMs);
+                        }
+                        else if (decision.Cmd.Kind == PlaybackCommandKind.FadeOutAndStop)
+                        {
+                            Interlocked.Increment(ref _playSeq);
+                            _audio.FadeOutAndStop(decision.Cmd.FadeOutMs);
+                        }
+
+                        // 自适应轮询：待确认防抖 20ms > 字幕变化 30ms > 对话进行中 45ms > 空闲 85ms
+                        bool anyPending = AnyPackHasPending();
+                        pollDelay = anyPending
+                            ? 20
+                            : mad >= 0.9
+                                ? 30
+                                : inDialogueSession
+                                    ? 45
+                                    : Math.Min(intervalMs, 85);
+
                         string showSpk = lastOcrSpk;
                         string showDlg = lastOcrDlg;
                         long showCost = lastOcrCostMs;
+                        int frameW = frame.Width;
+                        int frameH = frame.Height;
+                        string backendName = _capture.ActiveBackend;
 
-                        await Dispatcher.UIThread.InvokeAsync(() =>
+                        Dispatcher.UIThread.Post(() =>
                         {
                             if (token.IsCancellationRequested || _isClosed) return;
-                            TxtDiagFrame.Text = $"抓屏：{_capture.ActiveBackend} | 分辨率：{frame.Width}x{frame.Height} | MAD：{mad:F2}";
+                            TxtDiagFrame.Text = $"抓屏：{backendName} | 分辨率：{frameW}x{frameH} | MAD：{mad:F2}";
                             TxtDiagGate.Text = hasArrowGate
-                                ? $"底部琥珀箭头门控 (#ffb703)：{(arrowHit ? "PASS" : "未命中")} ({arrowRatio * 100:F2}%)"
-                                : "底部箭头门控：当前游戏配置未启用（自动跳过）";
+                                ? $"UI 门控（{_profile.GameId}）：{(arrowHit ? "PASS" : "未命中")} ({arrowRatio * 100:F2}%)"
+                                : "UI 门控：当前游戏配置未启用（自动跳过）";
                             TxtDiagOcr.Text = string.IsNullOrWhiteSpace(showDlg)
                                 ? $"实时识别 ({showCost}ms)：（无有效字幕）"
                                 : $"实时识别 ({showCost}ms)：[{showSpk}] {Truncate(showDlg, 42)}";
-
-                            if (capDecision.Cmd.Kind == PlaybackCommandKind.PlayLine && capDecision.Pack is not null && capDecision.Cmd.Line is not null)
-                            {
-                                PlayLineFromPack(capDecision.Pack, capDecision.Cmd.Line, capDecision.Cmd.FadeOutMs);
-                            }
-                            else if (capDecision.Cmd.Kind == PlaybackCommandKind.FadeOutAndStop)
-                            {
-                                Interlocked.Increment(ref _playSeq);
-                                _audio.FadeOutAndStop(capDecision.Cmd.FadeOutMs);
-                            }
                         });
                     }
 
@@ -1122,7 +1460,12 @@ public partial class MainWindow : Window
             {
                 if (!_isClosed)
                 {
-                    await Dispatcher.UIThread.InvokeAsync(() => AddLiveLog($"自动跟读出现异常：{ex.Message}", "warn"));
+                    await Dispatcher.UIThread.InvokeAsync(() =>
+                    {
+                        AddLiveLog($"自动跟读出现异常：{ex.Message}", "warn");
+                        if (ReferenceEquals(_captureCts, cts))
+                            StopDubbing();
+                    });
                 }
             }
         }, token);
@@ -1140,6 +1483,7 @@ public partial class MainWindow : Window
         try { cts.Cancel(); } catch { }
         try { cts.Dispose(); } catch { }
         _capture.StopSession();
+        lock (_liveFrameLock) { _lastLiveFrame = null; }
         _audio.FadeOutAndStop(_profile.Matching.FadeOutMs);
         _audio.Cache.Clear();
         if (!_isClosed)
@@ -1154,6 +1498,28 @@ public partial class MainWindow : Window
         foreach (var p in _library.Packs)
         {
             if (p.Enabled && p.Matcher is not null && p.Matcher.Match(dlg, spk) is not null)
+                return true;
+        }
+        return false;
+    }
+
+    private bool HasHighConfidenceMatchWithoutSpeaker(string dlg)
+    {
+        foreach (var p in _library.Packs)
+        {
+            if (!p.Enabled || p.Matcher is null) continue;
+            var m = p.Matcher.Match(dlg, null);
+            if (m is not null && !m.IsSingleCharMatch && m.Score >= 0.90 && m.Margin >= 0.08 && m.QueryLength >= 4)
+                return true;
+        }
+        return false;
+    }
+
+    private bool AnyPackHasPending()
+    {
+        foreach (var p in _library.Packs)
+        {
+            if (p.Enabled && p.StateMachine is not null && p.StateMachine.HasPending)
                 return true;
         }
         return false;
@@ -1228,12 +1594,16 @@ public partial class MainWindow : Window
         float speed = _audio.PlaybackSpeed;
         var key = new AudioCacheKey(pack.Manifest.PackId, line.Id);
 
-        // 快路径：命中 L1/L2 前瞻预热缓存，UI 线程零解码、零 WSOLA 瞬间发声
+        // 快路径：命中 L1/L2 前瞻预热缓存，零解码、零 WSOLA、不经过 UI 线程排队瞬间发声
         if (_audio.Cache.TryGetReadyMono48k(key, speed, out float[] readyMono))
         {
             _audio.PlayMono48k(readyMono, fadeOutMs);
-            AddLiveLog($"正在播放「{pack.Manifest.Title}」：{line.Speaker}「{Truncate(line.Text, 24)}」", "highlight");
             TriggerLookaheadPrefetch(pack, speed, seq);
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (!_isClosed && seq == Volatile.Read(ref _playSeq))
+                    AddLiveLog($"正在播放「{pack.Manifest.Title}」：{line.Speaker}「{Truncate(line.Text, 24)}」", "highlight");
+            });
             return;
         }
 
@@ -1456,6 +1826,9 @@ public partial class MainWindow : Window
                 : "暂无语音包，请点击「+ 导入」";
         }
 
+        string packKey = _wsUseLocal ? "local_dev" : (vpack?.Manifest.PackId ?? "none");
+        EnsureWorkshopReviewStateLoaded(packKey);
+
         _wsAllLines = new List<WsLineItem>();
         if (script is not null)
         {
@@ -1550,7 +1923,12 @@ public partial class MainWindow : Window
         else
             TxtWsVoice.Text = "（跳过角色或暂无音色设定）";
 
-        TxtWsNote.Text = _reviewNotes.TryGetValue(line.Id, out var note) ? note : "";
+        _wsSuppressNoteSave = true;
+        try
+        {
+            TxtWsNote.Text = _reviewNotes.TryGetValue(line.Id, out var note) ? note : "";
+        }
+        finally { _wsSuppressNoteSave = false; }
         UpdateWorkshopReviewButtons(item.ReviewStatus);
 
         if (!autoPlay) return;
@@ -1607,6 +1985,8 @@ public partial class MainWindow : Window
         else
             _reviewStatus[item.Line.Id] = nextStatus;
 
+        SaveCurrentWorkshopReviewState();
+
         int prevIdx = LstWsLines.SelectedIndex;
         RefreshWorkshopSourceUi();
         if (_wsFilteredLines.Count > 0)
@@ -1618,39 +1998,116 @@ public partial class MainWindow : Window
         }
     }
 
+    private void EnsureWorkshopReviewStateLoaded(string packKey)
+    {
+        if (string.Equals(_wsLoadedReviewPackKey, packKey, StringComparison.Ordinal))
+            return;
+
+        _wsLoadedReviewPackKey = packKey;
+        _reviewStatus.Clear();
+        _reviewNotes.Clear();
+        if (packKey == "none") return;
+
+        var state = WorkshopReviewService.LoadState(_library.AppDataDir, packKey);
+        foreach (var (k, v) in state.StatusByLine) _reviewStatus[k] = v;
+        foreach (var (k, v) in state.NotesByLine) _reviewNotes[k] = v;
+    }
+
+    private void SaveCurrentWorkshopReviewState()
+    {
+        if (string.IsNullOrWhiteSpace(_wsLoadedReviewPackKey) || _wsLoadedReviewPackKey == "none")
+            return;
+        try
+        {
+            WorkshopReviewService.SaveState(_library.AppDataDir, _wsLoadedReviewPackKey, _reviewStatus, _reviewNotes);
+        }
+        catch { }
+    }
+
     private void UpdateReworkCounter()
     {
-        int cnt = _reviewStatus.Count(kv => kv.Value == "rework");
+        int cnt = _wsAllLines.Count(x => _reviewStatus.TryGetValue(x.Line.Id, out var st) && st == "rework");
         BtnExportRework.Content = $"导出待重配清单 ({cnt})";
     }
 
-    private void ExportReworkList()
+    private async Task ExportReworkListAsync()
     {
-        var items = _wsAllLines
-            .Where(x => _reviewStatus.TryGetValue(x.Line.Id, out var st) && st == "rework")
-            .Select(x => new
-            {
-                line_id = x.Line.Id,
-                speaker = x.Line.Speaker,
-                text = x.Line.Text,
-                note = _reviewNotes.TryGetValue(x.Line.Id, out var n) ? n : ""
-            })
-            .ToList();
-
-        string outDir = FindRepoRoot() is string r
-            ? Path.Combine(r, "workspace", "audition")
-            : _library.AppDataDir;
-        Directory.CreateDirectory(outDir);
-        string outPath = Path.Combine(outDir, "rework_list.json");
-        var payload = new
+        int reworkCount = _wsAllLines.Count(x => _reviewStatus.TryGetValue(x.Line.Id, out var st) && st == "rework");
+        if (reworkCount == 0)
         {
-            schema_version = "1.0",
-            generated_at = DateTime.UtcNow.ToString("O"),
-            total_rework = items.Count,
-            items
-        };
-        File.WriteAllText(outPath, JsonSerializer.Serialize(payload, new JsonSerializerOptions { WriteIndented = true }), new UTF8Encoding(false));
-        AddLiveLog($"已导出待重配清单（共 {items.Count} 句）：{outPath}", "highlight");
+            TxtWsStatus.Text = "暂无待重配台词：请先按 R 或点「✕ 重配」标记需要返工的台词";
+            return;
+        }
+
+        QuestScript? script;
+        string packId;
+        string gameId;
+        string packTitle;
+        string? vpackPath;
+
+        if (_wsUseLocal && _devLoader.Script is not null)
+        {
+            script = _devLoader.Script;
+            packId = $"local_dev_{script.ChapterId}";
+            gameId = string.IsNullOrWhiteSpace(script.GameId) ? _profile.GameId : script.GameId;
+            packTitle = string.IsNullOrWhiteSpace(script.Title) ? "本地实时构建稿" : script.Title;
+            vpackPath = null;
+        }
+        else
+        {
+            var pack = _library.Packs.FirstOrDefault(p => p.Manifest.PackId == _wsSelectedPackId) ?? _library.Packs.FirstOrDefault();
+            if (pack is null)
+            {
+                TxtWsStatus.Text = "未找到当前语音包，无法导出";
+                return;
+            }
+            script = pack.Script;
+            packId = pack.Manifest.PackId;
+            gameId = pack.Manifest.GameId;
+            packTitle = pack.Manifest.Title;
+            vpackPath = pack.FilePath;
+        }
+
+        string defaultRoot = WorkshopReviewService.ResolveDefaultExportRoot(FindRepoRoot(), _library.AppDataDir);
+        Directory.CreateDirectory(defaultRoot);
+        string chosenRoot = defaultRoot;
+
+        if (StorageProvider is not null)
+        {
+            var startFolder = await StorageProvider.TryGetFolderFromPathAsync(defaultRoot);
+            var picked = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+            {
+                Title = "选择待重配清单（JSON + CSV）的保存目录",
+                AllowMultiple = false,
+                SuggestedStartLocation = startFolder
+            });
+            if (picked.Count == 0)
+                return;
+
+            string? localPath = picked[0].TryGetLocalPath();
+            if (!string.IsNullOrWhiteSpace(localPath))
+                chosenRoot = localPath;
+        }
+
+        var result = WorkshopReviewService.ExportReworkPackage(
+            baseExportDir: chosenRoot,
+            packId: packId,
+            gameId: gameId,
+            packTitle: packTitle,
+            vpackPath: vpackPath,
+            script: script,
+            statusByLine: _reviewStatus,
+            notesByLine: _reviewNotes);
+
+        TxtWsStatus.Text = $"已导出 {result.TotalRework} 句（JSON + CSV）→ {Path.GetFileName(result.ExportDirectory)}";
+        ToolTip.SetTip(TxtWsStatus, result.ExportDirectory);
+        AddLiveLog($"已导出待重配清单（共 {result.TotalRework} 句，含 JSON + CSV）：{result.ExportDirectory}", "highlight");
+
+        try
+        {
+            Process.Start(new ProcessStartInfo("explorer.exe", result.ExportDirectory) { UseShellExecute = true });
+        }
+        catch { }
     }
 
     private void InjectSimulatedOcr(string text, string? speaker)

@@ -1,12 +1,26 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
+using QuestDub.Core.Capture;
 
 namespace QuestDub.App.Services;
 
-public sealed record WindowTarget(nint Hwnd, string Title, string ProcessName, int ProcessId)
+public sealed record WindowTarget(
+    nint Hwnd,
+    string Title,
+    string ProcessName,
+    int ProcessId,
+    int ClientWidth = 0,
+    int ClientHeight = 0,
+    bool IsIconic = false)
 {
-    public override string ToString() => $"[{ProcessName}] {Title}";
+    public long ClientArea => (long)ClientWidth * ClientHeight;
+
+    public override string ToString() => IsIconic
+        ? $"[{ProcessName}] {Title} (最小化)"
+        : ClientWidth > 0 && ClientHeight > 0
+            ? $"[{ProcessName}] {Title} ({ClientWidth}×{ClientHeight})"
+            : $"[{ProcessName}] {Title}";
 }
 
 public sealed record CapturedFrame(int Width, int Height, byte[] BgraPixels);
@@ -21,8 +35,11 @@ public sealed class WindowCaptureService : IDisposable
     private const uint PW_RENDERFULLCONTENT = 0x00000002;
     private const uint DIB_RGB_COLORS = 0;
     private const int BI_RGB = 0;
+    private const int GWL_EXSTYLE = -20;
+    private const int DWMWA_CLOAKED = 14;
     private static readonly nint HGDI_ERROR = new(-1);
 
+    private readonly object _captureGate = new();
     private readonly object _wgcGate = new();
     private WgcCaptureSession? _wgc;
     private nint _wgcFailedHwnd;
@@ -31,22 +48,60 @@ public sealed class WindowCaptureService : IDisposable
     private byte[]? _rawPrintBuf;
     private bool _useA = true;
 
-    public string ActiveBackend { get; private set; } = "WGC (GPU)";
+    // 复用的 DWM PrintWindow DIBSection 缓存（尺寸不变时零 GDI 句柄重建开销）
+    private nint _pwHdcMem;
+    private nint _pwBitmap;
+    private nint _pwOldObj;
+    private nint _pwBitsPtr;
+    private int _pwW;
+    private int _pwH;
+
+    /// <summary>
+    /// 抓屏后端偏好："dwm"（默认，纯 DWM 离屏，彻底避免 Win11 WGC/MPO 鼠标拖影，黑屏转场绝不切 WGC）、
+    /// "wgc"（WGC GPU 优先，仅独占全屏黑屏时手动选用）。
+    /// </summary>
+    public string PreferredBackend { get; set; } = "dwm";
+
+    public string ActiveBackend { get; private set; } = "DWM (离屏)";
 
     public void StopSession()
     {
-        lock (_wgcGate)
+        lock (_captureGate)
         {
-            _wgc?.Dispose();
-            _wgc = null;
-            _wgcFailedHwnd = nint.Zero;
+            lock (_wgcGate)
+            {
+                _wgc?.Dispose();
+                _wgc = null;
+                _wgcFailedHwnd = nint.Zero;
+            }
+            DisposePrintWindowCache();
         }
+    }
+
+    private void DisposePrintWindowCache()
+    {
+        if (_pwOldObj != nint.Zero && _pwOldObj != HGDI_ERROR && _pwHdcMem != nint.Zero)
+            SelectObject(_pwHdcMem, _pwOldObj);
+        if (_pwBitmap != nint.Zero) DeleteObject(_pwBitmap);
+        if (_pwHdcMem != nint.Zero) DeleteDC(_pwHdcMem);
+        _pwOldObj = nint.Zero;
+        _pwBitmap = nint.Zero;
+        _pwHdcMem = nint.Zero;
+        _pwBitsPtr = nint.Zero;
+        _pwW = 0;
+        _pwH = 0;
     }
 
     public void Dispose() => StopSession();
 
-    public List<WindowTarget> EnumerateVisibleWindows(IReadOnlySet<string>? preferredProcessNames = null)
+    public List<WindowTarget> EnumerateVisibleWindows(
+        IReadOnlySet<string>? activeProcessNames = null,
+        IReadOnlySet<string>? allProfileProcessNames = null)
     {
+        var activeSet = WindowFiltering.BuildNormalizedProcessSet(activeProcessNames);
+        var allSet = WindowFiltering.BuildNormalizedProcessSet(allProfileProcessNames ?? activeProcessNames);
+        int currentPid = Environment.ProcessId;
+
         var list = new List<WindowTarget>();
         EnumWindows((hwnd, _) =>
         {
@@ -59,6 +114,41 @@ public sealed class WindowCaptureService : IDisposable
             if (string.IsNullOrEmpty(title)) return true;
 
             GetWindowThreadProcessId(hwnd, out uint pid);
+            bool iconic = IsIconic(hwnd);
+            long exStyle = GetWindowLongPtrCompat(hwnd, GWL_EXSTYLE).ToInt64();
+            int cloaked = 0;
+            try
+            {
+                if (DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, out int cVal, sizeof(int)) == 0)
+                    cloaked = cVal;
+            }
+            catch { }
+
+            int clientW = 0, clientH = 0;
+            if (!iconic && GetClientRect(hwnd, out RECT clientRect))
+            {
+                clientW = clientRect.Right - clientRect.Left;
+                clientH = clientRect.Bottom - clientRect.Top;
+            }
+
+            int normalW = clientW, normalH = clientH;
+            if (iconic)
+            {
+                var wp = new WINDOWPLACEMENT { length = Marshal.SizeOf<WINDOWPLACEMENT>() };
+                if (GetWindowPlacement(hwnd, ref wp))
+                {
+                    normalW = wp.rcNormalPosition.Right - wp.rcNormalPosition.Left;
+                    normalH = wp.rcNormalPosition.Bottom - wp.rcNormalPosition.Top;
+                }
+            }
+
+            var candidate = new RawWindowCandidate(
+                hwnd, (int)pid, "", title, true, iconic, exStyle, cloaked,
+                clientW, clientH, normalW, normalH);
+
+            if (!WindowFiltering.ShouldIncludeWindow(candidate, currentPid))
+                return true;
+
             string procName = "unknown";
             try
             {
@@ -67,34 +157,94 @@ public sealed class WindowCaptureService : IDisposable
             }
             catch { }
 
-            list.Add(new WindowTarget(hwnd, title, procName, (int)pid));
+            list.Add(new WindowTarget(hwnd, title, procName, (int)pid, clientW, clientH, iconic));
             return true;
         }, nint.Zero);
 
         return list
-            .OrderByDescending(w =>
-                (preferredProcessNames is not null && preferredProcessNames.Contains(w.ProcessName)) ||
-                w.Title.Contains("模拟器", StringComparison.OrdinalIgnoreCase) ||
-                w.Title.Contains("QuestDub", StringComparison.OrdinalIgnoreCase) ||
-                w.ProcessName.Contains("YuanShen", StringComparison.OrdinalIgnoreCase) ||
-                w.ProcessName.Contains("GenshinImpact", StringComparison.OrdinalIgnoreCase))
-            .ThenBy(w => w.ProcessName, StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(w => WindowFiltering.ComputeRankTier(w.ProcessName, w.Title, activeSet, allSet))
+            .ThenByDescending(w => !w.IsIconic)
+            .ThenByDescending(w => w.ClientArea)
+            .ThenBy(w => w.Title, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
+
+    public static bool IsWindowAlive(nint hwnd) => hwnd != nint.Zero && IsWindow(hwnd);
+    public static bool IsWindowMinimized(nint hwnd) => hwnd != nint.Zero && IsIconic(hwnd);
 
     public CapturedFrame? CaptureClientArea(nint hwnd)
     {
         if (hwnd == nint.Zero || !IsWindow(hwnd) || IsIconic(hwnd)) return null;
 
-        // 优先使用 Windows Graphics Capture (WGC) 纯 GPU 异步采集（遮挡/移出屏幕边缘均可完整抓帧）
-        var wgcFrame = TryCaptureWithWgc(hwnd);
-        if (wgcFrame is not null)
+        lock (_captureGate)
         {
-            ActiveBackend = "WGC (GPU)";
-            return wgcFrame;
-        }
+            string pref = (PreferredBackend ?? "dwm").Trim().ToLowerInvariant();
+            if (pref == "wgc")
+            {
+                var wgcFrame = TryCaptureWithWgc(hwnd);
+                if (wgcFrame is not null)
+                {
+                    ActiveBackend = "WGC (GPU)";
+                    return wgcFrame;
+                }
+                return CaptureLegacyGdi(hwnd);
+            }
 
-        return CaptureLegacyGdi(hwnd);
+            // 默认 ("auto") 与 "dwm"：优先使用 DWM 离屏 PrintWindow(PW_RENDERFULLCONTENT)
+            // 零 WGC 会话、零 Win11/NVIDIA MPO 鼠标拖影、零黄框、零显存占用，且窗口被遮挡仍可完整抓帧
+            if (GetClientRect(hwnd, out RECT cr))
+            {
+                int cw = cr.Right - cr.Left;
+                int ch = cr.Bottom - cr.Top;
+                if (cw >= 64 && ch >= 64 && cw <= 7680 && ch <= 4320)
+                {
+                    var dwmFrame = TryCapturePrintWindowFull(hwnd, cw, ch);
+                    if (dwmFrame is not null)
+                    {
+                        ActiveBackend = "DWM (离屏)";
+                        return dwmFrame;
+                    }
+                }
+            }
+
+            // 仅当 "auto" 且 DWM 离屏返回黑屏（如独占全屏 DX12）时，自动回退 WGC
+            if (pref == "auto")
+            {
+                var wgcFallback = TryCaptureWithWgc(hwnd);
+                if (wgcFallback is not null)
+                {
+                    ActiveBackend = "WGC (GPU)";
+                    return wgcFallback;
+                }
+            }
+
+            return CaptureBitBltFallback(hwnd);
+        }
+    }
+
+    /// <summary>
+    /// 截取一帧并返回独立拷贝的 BGRA 缓冲区，供「画面检验」预览与离线 OCR 使用。
+    /// 优先使用一次性 DWM PrintWindow 离屏抓帧，避免仅做预览时常驻后台 WGC 会话。
+    /// </summary>
+    public CapturedFrame? CaptureSnapshotClone(nint hwnd)
+    {
+        if (hwnd == nint.Zero || !IsWindow(hwnd) || IsIconic(hwnd)) return null;
+        lock (_captureGate)
+        {
+            string pref = (PreferredBackend ?? "dwm").Trim().ToLowerInvariant();
+            var frame = CaptureLegacyGdi(hwnd);
+            if (frame is null && pref != "dwm")
+            {
+                frame = TryCaptureWithWgc(hwnd);
+                if (frame is not null) ActiveBackend = "WGC (GPU)";
+            }
+            if (frame is null) return null;
+            int bytes = frame.Width * frame.Height * 4;
+            if (frame.BgraPixels.Length < bytes) return null;
+            var copy = new byte[bytes];
+            Buffer.BlockCopy(frame.BgraPixels, 0, copy, 0, bytes);
+            return new CapturedFrame(frame.Width, frame.Height, copy);
+        }
     }
 
     private CapturedFrame? TryCaptureWithWgc(nint hwnd)
@@ -143,7 +293,17 @@ public sealed class WindowCaptureService : IDisposable
             return dwmFrame;
         }
 
-        // Tier 3: 极端老旧独占渲染回退桌面 BitBlt
+        return CaptureBitBltFallback(hwnd);
+    }
+
+    private CapturedFrame? CaptureBitBltFallback(nint hwnd)
+    {
+        if (!GetClientRect(hwnd, out RECT clientRect)) return null;
+        int width = clientRect.Right - clientRect.Left;
+        int height = clientRect.Bottom - clientRect.Top;
+        if (width < 64 || height < 64 || width > 7680 || height > 4320) return null;
+
+        // Tier 3: 极端老旧独占渲染回退桌面 BitBlt（纯 SRCCOPY，不带 CAPTUREBLT 避免光标闪烁）
         int required = width * height * 4;
         byte[] pixels = RentDoubleBuffer(required);
 
@@ -188,7 +348,7 @@ public sealed class WindowCaptureService : IDisposable
                 {
                     try
                     {
-                        if (BitBlt(hdcMem, 0, 0, width, height, hdcScreen, pt.X, pt.Y, SRCCOPY | CAPTUREBLT))
+                        if (BitBlt(hdcMem, 0, 0, width, height, hdcScreen, pt.X, pt.Y, SRCCOPY))
                         {
                             scanLines = GetDIBits(hdcMem, hBitmap, 0, (uint)height, pixels, ref bmi, DIB_RGB_COLORS);
                             ActiveBackend = "BitBlt";
@@ -216,79 +376,84 @@ public sealed class WindowCaptureService : IDisposable
         int winH = winRect.Bottom - winRect.Top;
         if (winW < 64 || winH < 64 || winW > 7680 || winH > 4320) return null;
 
-        nint hdcWindow = nint.Zero;
-        nint hdcMem = nint.Zero;
-        nint hBitmap = nint.Zero;
-        nint hOld = nint.Zero;
-
-        try
+        if (_pwHdcMem == nint.Zero || _pwBitmap == nint.Zero || _pwBitsPtr == nint.Zero || _pwW != winW || _pwH != winH)
         {
-            hdcWindow = GetDC(nint.Zero);
-            if (hdcWindow == nint.Zero) return null;
-
-            hdcMem = CreateCompatibleDC(hdcWindow);
-            if (hdcMem == nint.Zero) return null;
-
-            var bmi = new BITMAPINFO
+            DisposePrintWindowCache();
+            nint hdcScreen = GetDC(nint.Zero);
+            if (hdcScreen == nint.Zero) return null;
+            try
             {
-                bmiHeader = new BITMAPINFOHEADER
+                _pwHdcMem = CreateCompatibleDC(hdcScreen);
+                if (_pwHdcMem == nint.Zero) return null;
+
+                var bmi = new BITMAPINFO
                 {
-                    biSize = (uint)Marshal.SizeOf<BITMAPINFOHEADER>(),
-                    biWidth = winW,
-                    biHeight = -winH,
-                    biPlanes = 1,
-                    biBitCount = 32,
-                    biCompression = BI_RGB
+                    bmiHeader = new BITMAPINFOHEADER
+                    {
+                        biSize = (uint)Marshal.SizeOf<BITMAPINFOHEADER>(),
+                        biWidth = winW,
+                        biHeight = -winH,
+                        biPlanes = 1,
+                        biBitCount = 32,
+                        biCompression = BI_RGB
+                    }
+                };
+
+                _pwBitmap = CreateDIBSection(hdcScreen, ref bmi, DIB_RGB_COLORS, out _pwBitsPtr, nint.Zero, 0);
+                if (_pwBitmap == nint.Zero || _pwBitsPtr == nint.Zero)
+                {
+                    DisposePrintWindowCache();
+                    return null;
                 }
-            };
 
-            hBitmap = CreateDIBSection(hdcWindow, ref bmi, DIB_RGB_COLORS, out nint bitsPtr, nint.Zero, 0);
-            if (hBitmap == nint.Zero || bitsPtr == nint.Zero) return null;
-
-            hOld = SelectObject(hdcMem, hBitmap);
-            if (hOld == nint.Zero || hOld == HGDI_ERROR) return null;
-
-            if (!PrintWindow(hwnd, hdcMem, PW_RENDERFULLCONTENT))
-                return null;
-            GdiFlush();
-
-            int rawReq = winW * winH * 4;
-            if (_rawPrintBuf is null || _rawPrintBuf.Length != rawReq)
-                _rawPrintBuf = new byte[rawReq];
-            var rawBuf = _rawPrintBuf;
-            Marshal.Copy(bitsPtr, rawBuf, 0, rawReq);
-
-            var pt = new POINT { X = 0, Y = 0 };
-            int offX = 0, offY = 0;
-            if (ClientToScreen(hwnd, ref pt))
-            {
-                offX = Math.Clamp(pt.X - winRect.Left, 0, Math.Max(0, winW - 1));
-                offY = Math.Clamp(pt.Y - winRect.Top, 0, Math.Max(0, winH - 1));
+                _pwOldObj = SelectObject(_pwHdcMem, _pwBitmap);
+                if (_pwOldObj == nint.Zero || _pwOldObj == HGDI_ERROR)
+                {
+                    DisposePrintWindowCache();
+                    return null;
+                }
+                _pwW = winW;
+                _pwH = winH;
             }
-            int outW = Math.Min(clientW, winW - offX);
-            int outH = Math.Min(clientH, winH - offY);
-            if (outW < 64 || outH < 64) return null;
-
-            byte[] dst = RentDoubleBuffer(outW * outH * 4);
-            int srcStride = winW * 4;
-            int dstStride = outW * 4;
-            for (int y = 0; y < outH; y++)
+            finally
             {
-                Buffer.BlockCopy(rawBuf, (offY + y) * srcStride + offX * 4, dst, y * dstStride, dstStride);
+                ReleaseDC(nint.Zero, hdcScreen);
             }
-
-            if (IsNearBlackFrame(dst, outW, outH))
-                return null;
-
-            return new CapturedFrame(outW, outH, dst);
         }
-        finally
+
+        if (!PrintWindow(hwnd, _pwHdcMem, PW_RENDERFULLCONTENT))
+            return null;
+        GdiFlush();
+
+        int rawReq = winW * winH * 4;
+        if (_rawPrintBuf is null || _rawPrintBuf.Length != rawReq)
+            _rawPrintBuf = new byte[rawReq];
+        var rawBuf = _rawPrintBuf;
+        Marshal.Copy(_pwBitsPtr, rawBuf, 0, rawReq);
+
+        var pt = new POINT { X = 0, Y = 0 };
+        int offX = 0, offY = 0;
+        if (ClientToScreen(hwnd, ref pt))
         {
-            if (hOld != nint.Zero && hOld != HGDI_ERROR && hdcMem != nint.Zero) SelectObject(hdcMem, hOld);
-            if (hBitmap != nint.Zero) DeleteObject(hBitmap);
-            if (hdcMem != nint.Zero) DeleteDC(hdcMem);
-            if (hdcWindow != nint.Zero) ReleaseDC(nint.Zero, hdcWindow);
+            offX = Math.Clamp(pt.X - winRect.Left, 0, Math.Max(0, winW - 1));
+            offY = Math.Clamp(pt.Y - winRect.Top, 0, Math.Max(0, winH - 1));
         }
+        int outW = Math.Min(clientW, winW - offX);
+        int outH = Math.Min(clientH, winH - offY);
+        if (outW < 64 || outH < 64) return null;
+
+        byte[] dst = RentDoubleBuffer(outW * outH * 4);
+        int srcStride = winW * 4;
+        int dstStride = outW * 4;
+        for (int y = 0; y < outH; y++)
+        {
+            Buffer.BlockCopy(rawBuf, (offY + y) * srcStride + offX * 4, dst, y * dstStride, dstStride);
+        }
+
+        if (IsNearBlackFrame(dst, outW, outH))
+            return null;
+
+        return new CapturedFrame(outW, outH, dst);
     }
 
     private byte[] RentDoubleBuffer(int required)
@@ -475,6 +640,24 @@ public sealed class WindowCaptureService : IDisposable
     [StructLayout(LayoutKind.Sequential)]
     private struct POINT { public int X, Y; }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WINDOWPLACEMENT
+    {
+        public int length;
+        public int flags;
+        public int showCmd;
+        public POINT ptMinPosition;
+        public POINT ptMaxPosition;
+        public RECT rcNormalPosition;
+    }
+
+    private static nint GetWindowLongPtrCompat(nint hWnd, int nIndex) =>
+        IntPtr.Size == 8 ? GetWindowLongPtrW(hWnd, nIndex) : new nint(GetWindowLongW(hWnd, nIndex));
+
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern nint GetWindowLongPtrW(nint hWnd, int nIndex);
+    [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int GetWindowLongW(nint hWnd, int nIndex);
+    [DllImport("user32.dll")] private static extern bool GetWindowPlacement(nint hWnd, ref WINDOWPLACEMENT lpwndpl);
+    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(nint hwnd, int dwAttribute, out int pvAttribute, int cbAttribute);
     [DllImport("user32.dll")] private static extern nint GetForegroundWindow();
     [DllImport("user32.dll")] private static extern nint GetAncestor(nint hwnd, uint gaFlags);
     [DllImport("user32.dll")] private static extern bool ClientToScreen(nint hWnd, ref POINT lpPoint);

@@ -70,7 +70,7 @@ genshin_chapter_10283_v1.vpack   # 或 .zip
 | 字段 | 必填 | 类型 | 说明与兼容性约定 |
 | :--- | :---: | :--- | :--- |
 | `schema_version` | **是** | `string` | 固定 `"1.0"` |
-| `pack_id` | **是** | `string` | 匹配 `^[a-z0-9][a-z0-9._-]{2,127}$`（禁止连续 `..`）。推荐 5 段反向命名空间 `<publisher>.<game>.<scope>.<lang>.<variant>`，确保同支线不同声优/模型版本可共存互不覆盖 |
+| `pack_id` | **是** | `string` | 匹配 `^[a-z0-9][a-z0-9._-]{2,127}$`（禁止连续 `..`）。推荐 5 段反向命名空间 `<publisher>.<game>.<scope>.<lang>.<variant>`，确保同支线不同音色/模型版本可共存互不覆盖 |
 | `game_id` | **是** | `string` | 对应 `profiles/<game_id>.json`，如 `"hoyoverse.genshin_impact"` |
 | `chapter_id` | **是** | `int \| string` | 章节/支线标识（如 `10283` 或 `"act3_side_01"`） |
 | `title` | **是** | `string` | 展示在软件左栏的支线标题 |
@@ -79,6 +79,9 @@ genshin_chapter_10283_v1.vpack   # 或 .zip
 | `version` | 否 | `string` | SemVer 版本号（默认 `"1.0.0"`），同 `pack_id` 升级覆盖依据 |
 | `author` / `description` | 否 | `string` | 创作者署名与语音包简介 |
 | `tts_engine` | 否 | `string` | 合成引擎/模型说明（兼容别名 `model`，读取优先级 `tts_engine ?? model`） |
+| `voice_policy` | 否 | `string` | 推荐填写 `"original_voices"` 或 `"npc_only_original_voices"`，声明使用原创/合法授权音色 |
+| `license` | 否 | `string` | 可选授权声明（如 `"CC-BY-NC-4.0"`） |
+| `min_client_version` | 否 | `string` | 可选最低兼容客户端版本（SemVer，如 `"0.3.4"`） |
 | `audio_dir` | 否 | `string` | 音频子目录，默认 `"audio"` |
 | `audio_format` | 否 | `string` | `"opus"` / `"wav"` / `"mixed"` / `"auto"`（默认 `"auto"`，以 `lines[].audio` 实际后缀为准） |
 | `sample_rate` / `channels` | 否 | `int` | 声明采样率与声道（默认 `48000` / `1`） |
@@ -162,6 +165,8 @@ ffmpeg -i input.wav -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a libopus -b:a 48k -a
 VoxQuest 在读取压缩包任何内容前强制执行以下安全检查（严禁裸解压）：
 
 1. **防路径穿越（Zip Slip）与符号链接**：归一化路径后拒绝以 `/` 开头、含盘符（`C:`）、含 `..` 段、含 `\0` 或 Unix symlink 的归档。
-2. **防 ZIP 炸弹（流式字节计数）**：不轻信 ZIP 头声明的解压大小；硬上限为 **单包条目 ≤ 10,000**、**总读取体积 ≤ 2 GiB**、**单条压缩比 > 100:1（且解压 > 1 MiB）立即中止**。
-3. **单文件大小上限**：`manifest.json` ≤ 1 MiB、`script.json` ≤ 32 MiB、单个音频文件 ≤ 50 MiB。
-4. **短连接无文件锁**：导入后归档至 `%AppData%\VoxQuest\packs\<pack_id>.vpack`；运行时按需短时只读打开并拷贝字节到内存立即关闭句柄，确保卸载或覆盖升级同 `pack_id` 零 `IOException`。
+2. **文件白名单**：仅允许 `manifest.json`、`script.json`、音频文件（`.opus` / `.wav` / `.ogg`）与可选根目录封面图（`cover.png` / `cover.jpg` / `cover.jpeg` / `cover.webp`）；拒绝 `.exe` / `.ps1` / `.bat` / `.dll` 等任何非白名单条目。
+3. **防 ZIP 炸弹（头部 + 流式双校验）**：硬上限为 **单包条目 ≤ 10,000**、**整包解压总体积 ≤ 2 GiB**、**单条压缩比 > 100:1（且解压 > 1 MiB）立即中止**。
+4. **单文件大小上限**：`manifest.json` ≤ 1 MiB、`script.json` ≤ 32 MiB、单个音频文件 ≤ 50 MiB、封面图 ≤ 10 MiB。
+5. **官方包 vs 本地拖入容错**：官方目录与 `vpack_validate.py` 强制要求 `manifest.json`；客户端本地拖入仍保留缺失 `manifest.json` 时的最佳努力回退（不阻断非正式个人测试包）。
+6. **短连接无文件锁**：导入后归档至 `%AppData%\VoxQuest\packs\<pack_id>.vpack`；运行时按需短时只读打开并拷贝字节到内存立即关闭句柄，确保卸载或覆盖升级同 `pack_id` 零 `IOException`。

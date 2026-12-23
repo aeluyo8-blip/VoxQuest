@@ -25,6 +25,7 @@ workspace/releases/VoxQuest-*/
 workspace/ui_audit/
 workspace/ocr_bench/*.png
 workspace/quest_*_raw.json
+workspace/*_raw.txt
 workspace/logs/
 *.wav
 *.ogg

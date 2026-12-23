@@ -45,6 +45,7 @@ public sealed class DialogueStateMachine
     }
 
     public string? ActiveLineId { get { lock (_gate) return _activeLineId; } }
+    public bool HasPending { get { lock (_gate) return _pendingLineId is not null; } }
     public bool PureNpcMode { get { lock (_gate) return _pureNpcMode; } set { lock (_gate) _pureNpcMode = value; } }
 
     public PlaybackCommand OnFrame(bool dialogueUiVisible, string? ocrDialogue, string? ocrSpeaker, long nowMs)
@@ -120,14 +121,17 @@ public sealed class DialogueStateMachine
                 return new PlaybackCommand(PlaybackCommandKind.None);
             }
 
-            // 自适应防抖：单字语气词强制走完整防抖；紧邻预期下一句的高置信长句走 40ms 快通；其余高置信长句走 50ms 快通
+            // 自适应防抖：单字语气词强制走完整防抖；紧邻预期下一句的高置信句走 25ms 极速通道；
+            // 其余高置信句走 35ms 快通；中等置信前缀走 75ms，兼顾零误触与跟手响应
             int requiredDebounceMs;
             if (match.IsSingleCharMatch)
                 requiredDebounceMs = _cfg.SkipDebounceMs;
-            else if (match.IsExpectedNext && match.Score >= 0.93 && match.QueryLength >= 6 && match.Margin >= 0.08)
-                requiredDebounceMs = Math.Min(40, _cfg.SkipDebounceMs);
-            else if (match.Score >= 0.93 && match.QueryLength >= 6 && match.Margin >= 0.08)
-                requiredDebounceMs = Math.Min(50, _cfg.SkipDebounceMs);
+            else if (match.IsExpectedNext && match.Score >= 0.90 && match.QueryLength >= 4 && match.Margin >= 0.08)
+                requiredDebounceMs = Math.Min(25, _cfg.SkipDebounceMs);
+            else if (match.Score >= 0.90 && match.QueryLength >= 5 && match.Margin >= 0.08)
+                requiredDebounceMs = Math.Min(35, _cfg.SkipDebounceMs);
+            else if (match.Score >= 0.85 && match.QueryLength >= 4)
+                requiredDebounceMs = Math.Min(75, _cfg.SkipDebounceMs);
             else
                 requiredDebounceMs = _cfg.SkipDebounceMs;
 

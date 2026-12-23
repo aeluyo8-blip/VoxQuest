@@ -16,6 +16,12 @@ MAX_ENTRIES = 10_000
 MAX_MANIFEST_BYTES = 1 * 1024 * 1024
 MAX_SCRIPT_BYTES = 32 * 1024 * 1024
 MAX_AUDIO_BYTES = 50 * 1024 * 1024
+MAX_COVER_BYTES = 10 * 1024 * 1024
+MAX_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
+MAX_COMPRESSION_RATIO = 100.0
+COMPRESSION_RATIO_MIN_BYTES = 1 * 1024 * 1024
+ALLOWED_AUDIO_EXTS = {".opus", ".wav", ".ogg"}
+ALLOWED_COVER_NAMES = {"cover.png", "cover.jpg", "cover.jpeg", "cover.webp"}
 PACK_ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,127}$")
 
 
@@ -89,6 +95,31 @@ def validate_vpack(path: Path) -> tuple[list[str], list[str], dict]:
 
         by_rel = {strip_p(p).lower(): (strip_p(p), info) for p, info in valid}
 
+        total_uncompressed = 0
+        for rel_lower, (rel_orig, info) in by_rel.items():
+            ext = Path(rel_lower).suffix
+            is_allowed = (
+                rel_lower in {"manifest.json", "script.json"}
+                or rel_lower in ALLOWED_COVER_NAMES
+                or ext in ALLOWED_AUDIO_EXTS
+            )
+            if not is_allowed:
+                errors.append(f"安全拦截：包含非白名单文件 {rel_orig}")
+                continue
+            if info.file_size > COMPRESSION_RATIO_MIN_BYTES and info.compress_size > 0:
+                if (info.file_size / info.compress_size) > MAX_COMPRESSION_RATIO:
+                    errors.append(f"安全拦截：文件压缩比异常（疑似压缩炸弹） {rel_orig}")
+                    continue
+            if rel_lower in ALLOWED_COVER_NAMES and info.file_size > MAX_COVER_BYTES:
+                errors.append(f"封面文件超过 10 MiB 上限: {rel_orig}")
+                continue
+            total_uncompressed += max(0, info.file_size)
+            if total_uncompressed > MAX_TOTAL_BYTES:
+                errors.append("安全拦截：语音包总解压体积超过 2 GiB 上限")
+                break
+        if errors:
+            return errors, warnings, summary
+
         if "manifest.json" not in by_rel:
             errors.append("缺少必填文件 manifest.json")
         if "script.json" not in by_rel:
@@ -154,6 +185,10 @@ def validate_vpack(path: Path) -> tuple[list[str], list[str], dict]:
             "pack_id": pid,
             "title": manifest.get("title"),
             "game_id": manifest.get("game_id"),
+            "version": manifest.get("version", "1.0.0"),
+            "license": manifest.get("license", ""),
+            "voice_policy": manifest.get("voice_policy", ""),
+            "min_client_version": manifest.get("min_client_version", ""),
             "total_lines": len(lines),
             "voiced_lines": voiced,
             "missing_audio": missing_audio,

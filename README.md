@@ -5,11 +5,11 @@
 **面向无配音纯 NPC 支线的开源离线语音播放器与 `.vpack` 生产管线**  
 100% 屏幕 OCR 只读 · 零内存注入 · 离线 Opus 播放 · 开放社区语音包生态
 
-[![Version](https://img.shields.io/badge/Version-v0.3.3-2563eb.svg)](../../releases)
+[![Version](https://img.shields.io/badge/Version-v0.4.4-2563eb.svg)](../../releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16a34a.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0284c7.svg)](../../releases)
 [![.NET](https://img.shields.io/badge/.NET-9.0%20%2B%20Avalonia-7c3aed.svg)](./client)
-[![E2E Regression](https://img.shields.io/badge/E2E%20Regression-10%2F10%20PASS-10b981.svg)](./tools/run_regression.ps1)
+[![SelfTest](https://img.shields.io/badge/SelfTest-15%2F15%20PASS-10b981.svg)](./client/QuestDub.SelfTest)
 
 [立即下载](#-快速下载与安装3-步上手) · [社区语音包目录](./VOICEPACKS.md) · [自己制作语音包](./docs/VOICEPACK_GUIDE.md) · [VPACK 格式规范](./docs/VPACK_SPEC.md) · [参与贡献](./CONTRIBUTING.md) · [合规声明](./DISCLAIMER.md)
 
@@ -29,8 +29,8 @@
 许多开放世界 RPG（如《原神》）的大型世界任务与支线剧情文本极其精彩，但没有官方配音，长时间纯看字幕容易疲劳。
 
 **VoxQuest（声途）** 是一个**纯外部、完全离线、跨游戏可扩展**的桌面语音伴侣：
-- **对玩家**：只需下载绿色压缩包 + 拖入 `.vpack` 语音包，打开游戏点击「开始配音」，走到支线对话时软件会通过本地 Windows OCR 自动识别字幕，**50–160 ms 内即时播放对应 NPC 配音**；提前打开软件挂机、或者任务做到一半才打开软件（中途热接盘）都能准确接上，大世界跑图/切黑白屏/分支选项全程静默 0 误触。
-- **对创作者**：提供完整的开源离线生产管线（本地 RTX 显卡 / Google Colab 一键 Notebook），基于 `Qwen3-TTS-12Hz-1.7B` 的 `VoiceDesign → Base` 方案为每个 NPC 捏出 100% 原创且全章一致的声线，自动统一 `-16 LUFS` 响度并打包为单个 `.vpack` 文件（约 15 MB / 500 句），随时分享给社区共创。
+- **对玩家**：只需下载绿色压缩包 + 拖入 `.vpack` 语音包，打开游戏点击「开始配音」，走到支线对话时软件会通过本地 Windows OCR 自动识别字幕，**约 35–65 ms 内即时播放对应角色配音**；支持提前挂机等待、任务中途热接盘、画面与识别框可视化检验、0.5x–3.0x 变速不变调，大世界跑图/切黑白屏/分支选项全程静默 0 误触。
+- **对创作者**：提供完整的开源离线生产管线（本地 RTX 显卡 / Google Colab 一键 Notebook），基于 `Qwen3-TTS-12Hz-1.7B` 的 `VoiceDesign → Base` 方案为每个角色生成独立且全章一致的原创声线，自动统一 `-16 LUFS` 响度并打包为单个 `.vpack` 文件（约 15 MB / 500 句），随时分享给社区共创。
 
 ---
 
@@ -38,12 +38,13 @@
 
 | 特性 | 说明 |
 | :--- | :--- |
-| **100% 只读零注入** | 仅调用 Windows 标准屏幕抓取（WGC → DWM → BitBlt 三层自动降级）+ 系统内置 `Windows.Media.Ocr`，绝不读内存、不改文件、不注入 DLL、不模拟键鼠 |
-| **冷启动 & 中途热接盘** | 提前开软件挂机等触发、或任务做到一半突然打开软件，均支持全局检索 + 50 ms 快通确认，同时兼容本地客户端与《云·原神》高压缩画面 |
-| **单文件零落盘 `.vpack`** | 标准 ZIP 容器（`ZIP_STORED` + 48 kbps 单声道 Opus），500 句仅 ~15 MB；直接从内存流解码播放，支持 20 ms 平滑淡出切句，不向硬盘释放碎片文件 |
-| **纯净 NPC 原创音色** | 严禁克隆官方 CV，自动跳过派蒙/自机角色；同一 NPC 先生成唯一音色种子再全章克隆，保证剧情连贯 |
-| **跨游戏三层解耦** | `profiles/<game_id>.json`（游戏 UI 规则）+ `.vpack`（单支线语音包）+ `registry/registry.json`（社区清单），轻松扩展到其他无配音 RPG |
-| **自动化回归保障** | 内置 `S1–S10` 十大场景 Headless Chromium 端到端回归套件（覆盖冷启动、大世界噪音、中途接盘、打字机渐显、狂点切句、亮雪地、云游戏等），当前 **10 / 10 PASS** |
+| **100% 只读零注入** | 默认锁定 **DWM 离屏抓帧**（零 Win11/NVIDIA 鼠标拖影、黑屏转场不回退、不占显存；设置内提供手动 WGC 备用）+ 系统内置 `Windows.Media.Ocr`，绝不读内存、不改文件、不注入 DLL、不模拟键鼠 |
+| **极速识别 & 画面检验** | 台词优先 OCR + 零分配缓冲 + 自适应轮询 + 后台直发音频 + 前瞻预热缓存，实测响应 **35–65 ms**；内置可视化「画面与识别框检验」面板，一眼确认窗口与绿/蓝识别框是否对准 |
+| **冷启动 & 中途热接盘** | 提前开软件挂机等触发、或任务做到一半突然打开软件，均支持全局检索 + 25–35 ms 快通确认，同时兼容本地客户端、模拟器（MuMu 12 等）与《云·原神》高压缩画面 |
+| **单文件零落盘 `.vpack`** | 标准 ZIP 容器（`ZIP_STORED` + 48 kbps 单声道 Opus），500 句仅 ~15 MB；直接从内存流解码播放，支持 0.5x–3.0x 变速不变调与 20 ms 平滑淡出切句，不向硬盘释放碎片文件 |
+| **原创角色音色** | 采用 100% 原创/合法授权音色合成；同一角色先生成唯一音色种子再全章统一生成，保证剧情连贯，可按需配置跳过特定角色 |
+| **跨游戏三层解耦** | `profiles/<game_id>.json`（游戏 UI 规则，已内置《原神》《明日方舟》《崩坏：星穹铁道》）+ `.vpack`（单支线语音包）+ `registry/registry.json`（社区清单），轻松扩展到其他无配音 RPG |
+| **自动化回归保障** | 内置 `QuestDub.SelfTest` 核心自测（**15 / 15 PASS**）与 `S1–S14` Headless Chromium 端到端回归套件（覆盖冷启动、大世界噪音、中途接盘、打字机渐显、狂点切句、亮雪地、云游戏、变速播放等） |
 
 ---
 
@@ -69,12 +70,13 @@
 
 ## 社区语音包目录
 
-我们正在建设开放的社区共创语音包目录，所有语音包均遵循「纯 NPC 担纲、100% 原创音色、通过官方校验」原则：
+我们正在建设开放的社区共创语音包目录，所有语音包均采用原创/合法授权音色并通过校验：
 
-| 章节 / 范围 | 语音包名称 | 规模 | 体积 | 状态 | 下载链接 |
+| 游戏 / 章节 | 语音包名称 | 规模 | 体积 | 状态 | 下载链接 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 原神 · 至冬 `10283` | 《卑劣者的穷街陋巷》 | 472 句 / 23 位纯 NPC | 14.55 MB | ✅ 已完成 | *待上传（留空占位）* |
-| 原神 · 至冬 `10277–10280` | 《晶流与石箱的古歌谣（全四章）》 | 1,125 句 / 17 位纯 NPC | 生成中 | ⏳ 制作中 | *待上传（留空占位）* |
+| 原神 · 至冬 `10283` | 《卑劣者的穷街陋巷》 | 472 句 / 23 位角色 | 14.55 MB | ✅ 已完成 | *待上传（留空占位）* |
+| 原神 · 至冬 `10277–10280` | 《晶流与石箱的古歌谣（全四章）》 | 1,125 句 / 17 位角色 | 38.57 MB | ✅ 已完成 | *待上传（留空占位）* |
+| 明日方舟 · 第15章 `1501` | 《15-1 过去与现在的终点》 | 99 句（含旁白）/ 11 位 | 3.08 MB | ✅ 已完成 | *待上传（留空占位）* |
 
 👉 查看完整目录、SHA-256 校验值与社区共创投稿方式，请进入 **[VOICEPACKS.md](./VOICEPACKS.md)**。
 
@@ -97,11 +99,14 @@
 VoxQuest/
 ├── .github/                           # Issue/PR 模板与 GitHub Actions 自动构建 Release 工作流
 ├── client/                            # C# / .NET 9 + Avalonia Windows 离线播放器客户端
-│   ├── QuestDub.Core/                 # 匹配引擎、状态机、.vpack 解析器、音频总线
-│   ├── QuestDub.App/                  # Avalonia 桌面 UI、抓屏/OCR 服务、回归测试入口
-│   └── QuestDub.Tests/                # 核心单元测试
+│   ├── QuestDub.Core/                 # 匹配引擎、状态机、窗口过滤、试音复核、.vpack 解析
+│   ├── QuestDub.App/                  # Avalonia 桌面 UI、DWM 抓屏、WinRT OCR、图标 Assets
+│   ├── QuestDub.Tests/                # 核心单元测试
+│   └── QuestDub.SelfTest/             # 离线自测执行器（15/15 PASS）
 ├── profiles/                          # Layer 1: 跨游戏 UI 识别与坐标配置
-│   └── hoyoverse.genshin_impact.json
+│   ├── hoyoverse.genshin_impact.json
+│   ├── hoyoverse.star_rail.json
+│   └── hypergryph.arknights.json
 ├── registry/                          # Layer 3: 社区语音包机器可读索引
 │   └── registry.json
 ├── tools/                             # 语音包生产、校验与端到端回归工具链
@@ -141,4 +146,4 @@ powershell -ExecutionPolicy Bypass -File tools/run_regression.ps1
 ## 合规与开源协议
 
 - 本项目源码基于 **[MIT License](./LICENSE)** 开源；项目 Logo、第三方依赖与社区语音包各自遵循其独立权利声明。
-- **三条红线**：① 100% 只读屏幕 OCR，绝不注入或修改游戏；② 严禁克隆官方 CV 或未授权真人声音；③ 仅用于无官方配音的纯 NPC 支线与阅读辅助。详情请阅读 **[DISCLAIMER.md](./DISCLAIMER.md)**。
+- **三条原则**：① 100% 只读屏幕 OCR，绝不注入或修改游戏；② 仅使用原创或合法授权音色，绝不侵犯他人声音权益；③ 仅用于无配音剧情与阅读辅助。详情请阅读 **[DISCLAIMER.md](./DISCLAIMER.md)**。

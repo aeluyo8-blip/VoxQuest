@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="QuestDub.App.MainWindow"
         Title="VoxQuest 声途 — 离线支线配音播放器"
+        Icon="avares://VoxQuest/Assets/voxquest_icon.ico"
         Width="1080" Height="650"
         MinWidth="920" MinHeight="560"
         Background="{DynamicResource WindowBg}">
@@ -18,14 +19,13 @@
         <Grid ColumnDefinitions="Auto,*,Auto">
           <!-- Brand -->
           <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-            <Border Width="24" Height="24" CornerRadius="6" Background="{DynamicResource AccentPrimary}">
-              <TextBlock Text="V" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13"
-                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <Border Width="26" Height="26" CornerRadius="6" ClipToBounds="True">
+              <Image Source="avares://VoxQuest/Assets/voxquest_icon_256.png" Width="26" Height="26" Stretch="UniformToFill"/>
             </Border>
             <TextBlock Text="VoxQuest 声途" FontWeight="Bold" FontSize="14"
                        Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
             <Border Background="{DynamicResource SurfaceSubtle}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-              <TextBlock Text="v0.4.0" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
+              <TextBlock Text="v0.4.4" FontSize="11" Foreground="{DynamicResource TextMuted}"/>
             </Border>
           </StackPanel>
 
@@ -145,7 +145,7 @@
           <!-- MAA 式三栏主界面 -->
           <Grid x:Name="PlayerThreeCol" ColumnDefinitions="265,12,*,12,350" Margin="14">
             <!-- 左栏：支线语音包清单 + 底部 44px 主操作按钮 -->
-            <Border Grid.Column="0" Classes="panel">
+            <Border Grid.Column="0" Classes="panel" ClipToBounds="True">
               <DockPanel>
                 <Border DockPanel.Dock="Top" Classes="panel-header">
                   <Grid ColumnDefinitions="*,Auto">
@@ -158,14 +158,14 @@
                   <Button x:Name="BtnMainCta" Classes="primary-cta" Content="开始配音"/>
                 </Border>
 
-                <ScrollViewer Padding="10">
-                  <StackPanel x:Name="PackListPanel" Spacing="8"/>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <StackPanel x:Name="PackListPanel" Spacing="8" Margin="10,10,12,14"/>
                 </ScrollViewer>
               </DockPanel>
             </Border>
 
             <!-- 中栏：自动检测状态 + 极简偏好 + 选中包简介 -->
-            <Border Grid.Column="2" Classes="panel">
+            <Border Grid.Column="2" Classes="panel" ClipToBounds="True">
               <DockPanel>
                 <Border DockPanel.Dock="Top" Classes="panel-header">
                   <Grid ColumnDefinitions="*,Auto">
@@ -176,16 +176,19 @@
                   </Grid>
                 </Border>
 
-                <ScrollViewer Padding="14">
-                  <StackPanel Spacing="14">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <StackPanel Spacing="14" Margin="14,14,16,24">
                     <!-- 游戏自动检测卡片 -->
                     <Border x:Name="CardGameStatus" Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="14,12">
                       <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Spacing="3" Margin="0,0,10,0">
                           <TextBlock x:Name="TxtGameTitle" Text="未检测到游戏窗口" FontWeight="SemiBold" FontSize="13.5" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
-                          <TextBlock x:Name="TxtGameSub" Text="打开《原神》或 16:9 模拟器后会自动连接" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                          <TextBlock x:Name="TxtGameSub" Text="打开游戏或 16:9 模拟器后会自动连接" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
                         </StackPanel>
-                        <Button x:Name="BtnManualWindow" Grid.Column="1" Classes="subtle" Content="手动指定" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                          <Button x:Name="BtnCapturePreview" Classes="subtle" Content="画面检验" ToolTip.Tip="截取当前目标窗口画面并叠加识别框与实时 OCR 核对"/>
+                          <Button x:Name="BtnManualWindow" Classes="subtle" Content="手动指定"/>
+                        </StackPanel>
                       </Grid>
                     </Border>
 
@@ -196,6 +199,45 @@
                         <Button x:Name="BtnRefreshWin" Grid.Column="1" Classes="subtle" Content="刷新" Margin="6,0,0,0"/>
                         <Button x:Name="BtnClearManualWin" Grid.Column="2" Classes="subtle" Content="恢复自动" Margin="6,0,0,0"/>
                       </Grid>
+                    </Border>
+
+                    <!-- 画面与识别框检验折叠卡（类似 MAA 截图核对：叠画 ROI 框 + 一键 OCR 匹配预览） -->
+                    <Border x:Name="PanelCapturePreview" IsVisible="False" Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="1" CornerRadius="9" Padding="10">
+                      <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBlock Text="画面与识别框检验" FontWeight="SemiBold" FontSize="12.5" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="■ 说话人" FontSize="11" Foreground="#22C55E" VerticalAlignment="Center"/>
+                            <TextBlock Text="■ 台词" FontSize="11" Foreground="#38BDF8" VerticalAlignment="Center"/>
+                          </StackPanel>
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                            <Button x:Name="BtnRefreshPreview" Classes="subtle" Content="重新截取" Padding="8,3" FontSize="11.5"/>
+                            <Button x:Name="BtnClosePreview" Classes="subtle" Content="收起" Padding="8,3" FontSize="11.5"/>
+                          </StackPanel>
+                        </Grid>
+
+                        <Border x:Name="PreviewViewportHost" Background="#111111" CornerRadius="6" ClipToBounds="True" HorizontalAlignment="Stretch" MaxHeight="195" MinHeight="120">
+                          <Grid>
+                            <Viewbox Stretch="Uniform">
+                              <Grid x:Name="PreviewStage">
+                                <Image x:Name="ImgCapturePreview" Stretch="None"/>
+                                <Canvas x:Name="OverlayRoiCanvas" IsHitTestVisible="False">
+                                  <Border x:Name="RoiSpeaker" BorderBrush="#22C55E" Background="#2222C55E" IsVisible="False"/>
+                                  <Border x:Name="RoiDialogue" BorderBrush="#38BDF8" Background="#2238BDF8" IsVisible="False"/>
+                                  <Border x:Name="RoiArrowGate" BorderBrush="#F59E0B" Background="#1AF59E0B" IsVisible="False"/>
+                                </Canvas>
+                              </Grid>
+                            </Viewbox>
+                            <TextBlock x:Name="TxtPreviewPlaceholder" Text="点击「重新截取」或选择窗口以检验画面" FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="True"/>
+                          </Grid>
+                        </Border>
+
+                        <StackPanel Spacing="3">
+                          <TextBlock x:Name="TxtPreviewMeta" Text="等待截取画面…" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                          <TextBlock x:Name="TxtPreviewOcr" Text="" FontSize="11.5" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                          <TextBlock x:Name="TxtPreviewMatch" Text="" FontSize="11.5" Foreground="{DynamicResource AccentPrimary}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                      </StackPanel>
                     </Border>
 
                     <!-- 极简偏好列表 -->
@@ -268,7 +310,7 @@
             </Border>
 
             <!-- 右栏：拟人化「配音实况」（MAA 作战日报） -->
-            <Border Grid.Column="4" Classes="panel">
+            <Border Grid.Column="4" Classes="panel" ClipToBounds="True">
               <DockPanel>
                 <Border DockPanel.Dock="Top" Classes="panel-header">
                   <Grid ColumnDefinitions="*,Auto">
@@ -276,8 +318,8 @@
                     <Button x:Name="BtnClearLiveLog" Grid.Column="1" Classes="subtle" Content="清空" Padding="8,3" FontSize="11.5"/>
                   </Grid>
                 </Border>
-                <ScrollViewer Padding="10">
-                  <StackPanel x:Name="LiveLogPanel" Spacing="7"/>
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <StackPanel x:Name="LiveLogPanel" Spacing="7" Margin="10,10,14,14"/>
                 </ScrollViewer>
               </DockPanel>
             </Border>
@@ -418,6 +460,18 @@
                       <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <Button x:Name="BtnThemeLight" Classes="chip active" Content="浅色"/>
                         <Button x:Name="BtnThemeDark" Classes="chip" Content="深色"/>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                  <Border BorderBrush="{DynamicResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="0,12">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <StackPanel Spacing="2" Margin="0,0,12,0">
+                        <TextBlock Text="抓屏模式" FontWeight="Medium" FontSize="13"/>
+                        <TextBlock Text="默认锁定 DWM 离屏抓帧，黑屏转场也不会切换，彻底根治 Win11 / NVIDIA 鼠标拖影；仅独占全屏黑屏时才需手动切 WGC" FontSize="11.5" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap"/>
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Button x:Name="BtnCapDwm" Classes="chip active" Content="DWM 离屏 (推荐)"/>
+                        <Button x:Name="BtnCapWgc" Classes="chip" Content="WGC (GPU)"/>
                       </StackPanel>
                     </Grid>
                   </Border>

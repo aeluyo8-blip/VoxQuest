@@ -17,6 +17,7 @@ public sealed class AppConfig
     [JsonPropertyName("pure_npc")] public bool PureNpc { get; set; } = true;
     [JsonPropertyName("auto_mute")] public bool AutoMuteOnBlur { get; set; } = false;
     [JsonPropertyName("creator_mode")] public bool CreatorMode { get; set; }
+    [JsonPropertyName("capture_backend")] public string CaptureBackend { get; set; } = "dwm";
     [JsonPropertyName("enabled_pack_ids")] public List<string> EnabledPackIds { get; set; } = new();
 }
 
@@ -24,8 +25,8 @@ public sealed class PackManifest
 {
     public string SchemaVersion { get; set; } = "1.0";
     public string PackId { get; set; } = "";
-    public string GameId { get; set; } = "hoyoverse.genshin_impact";
-    public string GameDisplayName { get; set; } = "原神";
+    public string GameId { get; set; } = "unknown.game";
+    public string GameDisplayName { get; set; } = "未知游戏";
     public string ChapterId { get; set; } = "";
     public string Title { get; set; } = "";
     public string Language { get; set; } = "zh-CN";
@@ -33,6 +34,9 @@ public sealed class PackManifest
     public string Author { get; set; } = "";
     public string Description { get; set; } = "";
     public string TtsEngine { get; set; } = "";
+    public string License { get; set; } = "";
+    public string VoicePolicy { get; set; } = "";
+    public string MinClientVersion { get; set; } = "";
     public string AudioDir { get; set; } = "audio";
     public int TotalLines { get; set; }
     public int VoicedLines { get; set; }
@@ -72,6 +76,15 @@ public sealed partial class PackLibraryService
     private const long MaxManifestBytes = 1 * 1024 * 1024;
     private const long MaxScriptBytes = 32 * 1024 * 1024;
     private const long MaxAudioBytes = 50 * 1024 * 1024;
+    private const long MaxCoverBytes = 10 * 1024 * 1024;
+    private const long MaxTotalDecompressedBytes = 2L * 1024 * 1024 * 1024;
+    private const double MaxCompressionRatio = 100.0;
+    private const long CompressionRatioCheckMinBytes = 1 * 1024 * 1024;
+
+    private static readonly HashSet<string> AllowedAudioExtensions = new(StringComparer.OrdinalIgnoreCase)
+        { ".opus", ".wav", ".ogg" };
+    private static readonly HashSet<string> AllowedCoverNames = new(StringComparer.OrdinalIgnoreCase)
+        { "cover.png", "cover.jpg", "cover.jpeg", "cover.webp" };
 
     private static readonly JsonSerializerOptions JsonOpts = new()
     {
@@ -327,14 +340,28 @@ public sealed partial class PackLibraryService
         if (!byRel.TryGetValue("script.json", out var scriptEntry))
             throw new InvalidDataException("压缩包缺少必填文件 script.json");
 
-        string scriptJson = StripBom(Encoding.UTF8.GetString(ReadEntryBounded(scriptEntry, MaxScriptBytes)));
+        long totalUncompressedBytes = 0;
+        foreach (var (rel, entry) in byRel)
+        {
+            ValidateAllowedEntry(rel);
+            long singleLimit = GetSingleEntryLimit(rel);
+            if (entry.Length > singleLimit)
+                throw new InvalidDataException($"安全拦截：文件 {rel} 超过大小上限 ({singleLimit / (1024 * 1024)} MiB)");
+            CheckCompressionRatio(entry, rel);
+            totalUncompressedBytes += Math.Max(0, entry.Length);
+            if (totalUncompressedBytes > MaxTotalDecompressedBytes)
+                throw new InvalidDataException("安全拦截：语音包声明解压总体积超过 2 GiB 上限");
+        }
+
+        long cumulativeReadBytes = 0;
+        string scriptJson = StripBom(Encoding.UTF8.GetString(ReadEntryBounded(scriptEntry, MaxScriptBytes, ref cumulativeReadBytes)));
         var script = JsonSerializer.Deserialize<QuestScript>(scriptJson, JsonOpts)
                      ?? throw new InvalidDataException("script.json 解析结果为空");
 
         PackManifest manifest;
         if (byRel.TryGetValue("manifest.json", out var manifestEntry))
         {
-            string manifestJson = StripBom(Encoding.UTF8.GetString(ReadEntryBounded(manifestEntry, MaxManifestBytes)));
+            string manifestJson = StripBom(Encoding.UTF8.GetString(ReadEntryBounded(manifestEntry, MaxManifestBytes, ref cumulativeReadBytes)));
             manifest = ParseManifestFlexible(manifestJson, script, archivePath);
         }
         else
@@ -412,8 +439,8 @@ public sealed partial class PackLibraryService
         if (string.IsNullOrWhiteSpace(packId))
             packId = Path.GetFileNameWithoutExtension(archivePath).ToLowerInvariant();
 
-        string gameId = GetStr("game_id", string.IsNullOrWhiteSpace(script.GameId) ? "hoyoverse.genshin_impact" : script.GameId);
-        string gameDisplay = GetStr("game_display_name", gameId.Contains("genshin", StringComparison.OrdinalIgnoreCase) ? "原神" : gameId);
+        string gameId = GetStr("game_id", string.IsNullOrWhiteSpace(script.GameId) ? "unknown.game" : script.GameId);
+        string gameDisplay = GetStr("game_display_name", gameId);
 
         return new PackManifest
         {
@@ -428,6 +455,9 @@ public sealed partial class PackLibraryService
             Author = GetStr("author", "VoxQuest Community"),
             Description = GetStr("description", ""),
             TtsEngine = GetStr("tts_engine", GetStr("model", "")),
+            License = GetStr("license", ""),
+            VoicePolicy = GetStr("voice_policy", ""),
+            MinClientVersion = GetStr("min_client_version", ""),
             AudioDir = NormalizeEntryPath(GetStr("audio_dir", "audio")).Trim('/'),
             VoicedLines = voiced
         };
@@ -436,14 +466,20 @@ public sealed partial class PackLibraryService
     private static PackManifest BuildFallbackManifest(QuestScript script, string archivePath) => new()
     {
         PackId = SanitizePackId(Path.GetFileNameWithoutExtension(archivePath)),
-        GameId = string.IsNullOrWhiteSpace(script.GameId) ? "hoyoverse.genshin_impact" : script.GameId,
-        GameDisplayName = "原神",
+        GameId = string.IsNullOrWhiteSpace(script.GameId) ? "unknown.game" : script.GameId,
+        GameDisplayName = string.IsNullOrWhiteSpace(script.GameId) ? "未知游戏" : script.GameId,
         ChapterId = script.ChapterId,
         Title = string.IsNullOrWhiteSpace(script.Title) ? Path.GetFileNameWithoutExtension(archivePath) : script.Title,
         Language = string.IsNullOrWhiteSpace(script.Language) ? "zh-CN" : script.Language
     };
 
     private static byte[] ReadEntryBounded(ZipArchiveEntry entry, long maxBytes)
+    {
+        long dummy = 0;
+        return ReadEntryBounded(entry, maxBytes, ref dummy);
+    }
+
+    private static byte[] ReadEntryBounded(ZipArchiveEntry entry, long maxBytes, ref long cumulativeReadBytes)
     {
         using var stream = entry.Open();
         using var ms = new MemoryStream();
@@ -453,11 +489,46 @@ public sealed partial class PackLibraryService
         while ((read = stream.Read(buf, 0, buf.Length)) > 0)
         {
             total += read;
+            cumulativeReadBytes += read;
             if (total > maxBytes)
                 throw new InvalidDataException($"安全拦截：文件 {entry.FullName} 超过大小上限 ({maxBytes / (1024 * 1024)} MiB)");
+            if (cumulativeReadBytes > MaxTotalDecompressedBytes)
+                throw new InvalidDataException("安全拦截：语音包累计读取体积超过 2 GiB 上限");
+            if (total > CompressionRatioCheckMinBytes && entry.CompressedLength > 0 &&
+                (double)total / entry.CompressedLength > MaxCompressionRatio)
+                throw new InvalidDataException($"安全拦截：检测到疑似压缩炸弹 ({entry.FullName})");
             ms.Write(buf, 0, read);
         }
         return ms.ToArray();
+    }
+
+    private static void CheckCompressionRatio(ZipArchiveEntry entry, string rel)
+    {
+        if (entry.Length > CompressionRatioCheckMinBytes && entry.CompressedLength > 0 &&
+            (double)entry.Length / entry.CompressedLength > MaxCompressionRatio)
+            throw new InvalidDataException($"安全拦截：文件压缩比异常 ({rel})，疑似压缩炸弹");
+    }
+
+    private static void ValidateAllowedEntry(string rel)
+    {
+        if (rel.Equals("manifest.json", StringComparison.OrdinalIgnoreCase) ||
+            rel.Equals("script.json", StringComparison.OrdinalIgnoreCase) ||
+            AllowedCoverNames.Contains(rel))
+            return;
+
+        string ext = Path.GetExtension(rel);
+        if (AllowedAudioExtensions.Contains(ext))
+            return;
+
+        throw new InvalidDataException($"安全拦截：语音包包含非白名单文件 ({rel})");
+    }
+
+    private static long GetSingleEntryLimit(string rel)
+    {
+        if (rel.Equals("manifest.json", StringComparison.OrdinalIgnoreCase)) return MaxManifestBytes;
+        if (rel.Equals("script.json", StringComparison.OrdinalIgnoreCase)) return MaxScriptBytes;
+        if (AllowedCoverNames.Contains(rel)) return MaxCoverBytes;
+        return MaxAudioBytes;
     }
 
     private static string NormalizeEntryPath(string path)

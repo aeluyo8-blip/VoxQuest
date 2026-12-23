@@ -114,4 +114,21 @@ public class DialogueMatcherTests
         Assert.NotNull(m10284);
         Assert.Equal(midLine.Id, m10284.Line.Id);
     }
+
+    [Fact]
+    public void ArknightsNicknamePlaceholder_MatchesCleanly()
+    {
+        var script = new QuestScript
+        {
+            GameId = "hypergryph.arknights",
+            ChapterId = "1501",
+            Title = "TestArknights",
+            Lines =
+            [
+                new DialogueLine { Id = "ak1", Speaker = "阿米娅", Text = "用我和你创造的语言，{@nickname}。", NextIds = [] }
+            ]
+        };
+        var matcher = new DialogueMatcher(script);
+        Assert.Equal("ak1", matcher.Match("用我和你创造的语言，Doctor。", "阿米娅")?.Line.Id);
+    }
 }

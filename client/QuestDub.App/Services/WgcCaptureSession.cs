@@ -29,6 +29,8 @@ internal sealed class WgcCaptureSession : IDisposable
     private CapturedFrame? _latestFrame;
     private readonly ManualResetEventSlim _firstFrameReady = new(false);
     private int _processingFrame;
+    private long _lastCaptureTickMs;
+    private const long MinFrameIntervalMs = 70; // 限频至 ~14Hz，避免 60~144Hz 持续回读显存引发 DWM 卡顿
     private volatile bool _disposed;
     private volatile bool _closed;
 
@@ -98,13 +100,9 @@ internal sealed class WgcCaptureSession : IDisposable
 
             session = pool.CreateCaptureSession(item);
 
-            // 隐藏鼠标指针，防止鼠标悬停在字幕上干扰 OCR
-            try
-            {
-                if (ApiInformation.IsPropertyPresent("Windows.Graphics.Capture.GraphicsCaptureSession", "IsCursorCaptureEnabled"))
-                    session.IsCursorCaptureEnabled = false;
-            }
-            catch { }
+            // 注意：不强制设置 IsCursorCaptureEnabled = false。
+            // Win11 23H2/24H2 + NVIDIA MPO 环境下关闭 WGC 光标捕获会迫使 DWM 禁用硬件光标层，
+            // 导致系统鼠标出现明显拖影/掉帧；保留默认硬件光标层可彻底消除拖影。
 
             // Win11 / Win10 2104+ 自动隐藏黄色录屏边框（静默兼容旧版 Win10）
             TryDisableYellowBorder(session);
@@ -140,12 +138,19 @@ internal sealed class WgcCaptureSession : IDisposable
     private void OnFrameArrived(Direct3D11CaptureFramePool sender, object args)
     {
         if (_disposed || _closed) return;
+        long nowMs = Environment.TickCount64;
+        if (_firstFrameReady.IsSet && nowMs - Volatile.Read(ref _lastCaptureTickMs) < MinFrameIntervalMs)
+        {
+            try { sender.TryGetNextFrame()?.Dispose(); } catch { }
+            return;
+        }
         // 丢弃重入帧，保持最新帧零积压
         if (Interlocked.Exchange(ref _processingFrame, 1) == 1)
         {
             try { sender.TryGetNextFrame()?.Dispose(); } catch { }
             return;
         }
+        Volatile.Write(ref _lastCaptureTickMs, nowMs);
 
         _ = Task.Run(async () =>
         {

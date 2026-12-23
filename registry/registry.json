@@ -41,8 +41,8 @@
       "series_chapters": [10277, 10278, 10279, 10280],
       "title": "晶流与石箱的古歌谣（全四章）",
       "language": "zh-CN",
-      "version": "0.1.0",
-      "status": "in_progress",
+      "version": "1.0.0",
+      "status": "ready",
       "author": "VoxQuest",
       "tts_engine": "Qwen3-TTS-12Hz-1.7B",
       "voice_policy": "npc_only_original_voices",
@@ -51,10 +51,32 @@
         "voiced_lines": 1125,
         "speakers": 17
       },
-      "size_bytes": 0,
-      "size_display": "",
+      "size_bytes": 40445011,
+      "size_display": "38.57 MB",
       "url": "",
-      "sha256": ""
+      "sha256": "b9bfdd5cdc487cd706b7f593416443e2e703c6619fa2164ac5a895f2a9d24226"
+    },
+    {
+      "pack_id": "hypergryph.arknights.ep15_1.zh-cn.qwen3",
+      "game_id": "hypergryph.arknights",
+      "game_display_name": "明日方舟 · 主线第15章",
+      "chapter_id": 1501,
+      "title": "15-1 过去与现在的终点",
+      "language": "zh-CN",
+      "version": "1.0.0",
+      "status": "ready",
+      "author": "VoxQuest",
+      "tts_engine": "Qwen3-TTS-12Hz-1.7B",
+      "voice_policy": "npc_only_original_voices",
+      "stats": {
+        "total_lines": 109,
+        "voiced_lines": 99,
+        "speakers": 11
+      },
+      "size_bytes": 3229457,
+      "size_display": "3.08 MB",
+      "url": "",
+      "sha256": "c965c610c2513b7cb14d7b104203cc22b6113780f5b2412fa0e231f4190deb6b"
     }
   ]
 }
