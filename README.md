@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./client/QuestDub.App/Assets/voxquest_icon_256.png" width="96" height="96" alt="VoxQuest 声途 Logo" />
+
 # VoxQuest（声途）
 
 **面向无配音纯 NPC 支线的开源离线语音播放器与 `.vpack` 生产管线**  
