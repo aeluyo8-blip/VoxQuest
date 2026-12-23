@@ -9,9 +9,9 @@
 
 | 游戏 / 版本 | 章节 ID | 语音包名称 | 台词 / 角色 | 体积 | TTS 引擎 | 状态 | 制作者 | 下载链接 | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 原神 · 至冬 7.0 | `10283` | 《卑劣者的穷街陋巷》 | 472 句 / 23 位纯 NPC | 14.55 MB | Qwen3-TTS-12Hz-1.7B | ✅ 已完成 | VoxQuest | [待填下载链接]() | `730244a6fd7374a3a085f731b947343827ea6ea7b3631ba8c46a960bad3ebd35` |
-| 原神 · 至冬 7.0 | `10277–10280` | 《晶流与石箱的古歌谣（全四章）》 | 1,125 句 / 17 位纯 NPC | 38.57 MB | Qwen3-TTS-12Hz-1.7B | ✅ 已完成 | VoxQuest | [待填下载链接]() | `b9bfdd5cdc487cd706b7f593416443e2e703c6619fa2164ac5a895f2a9d24226` |
-| 明日方舟 · 第15章 | `1501` | 《15-1 过去与现在的终点》 | 99 句（含旁白）/ 11 位 | 3.08 MB | Qwen3-TTS-12Hz-1.7B | ✅ 已完成 | VoxQuest | [待填下载链接]() | `c965c610c2513b7cb14d7b104203cc22b6113780f5b2412fa0e231f4190deb6b` |
+| 原神 · 至冬 7.0 | `10283` | 《卑劣者的穷街陋巷》 | 472 句 / 23 位纯 NPC | 14.55 MB | Qwen3-TTS-12Hz-1.7B | ✅ 已完成 | VoxQuest | [百度网盘（提取码 p5aj）](https://pan.baidu.com/s/1Q2J7hx_a9_gqLDBlLqJbJg?pwd=p5aj) | `730244a6fd7374a3a085f731b947343827ea6ea7b3631ba8c46a960bad3ebd35` |
+| 原神 · 至冬 7.0 | `10277–10280` | 《晶流与石箱的古歌谣（全四章）》 | 1,125 句 / 17 位纯 NPC | 38.57 MB | Qwen3-TTS-12Hz-1.7B | ✅ 已完成 | VoxQuest | [百度网盘（提取码 p5aj）](https://pan.baidu.com/s/1Q2J7hx_a9_gqLDBlLqJbJg?pwd=p5aj) | `b9bfdd5cdc487cd706b7f593416443e2e703c6619fa2164ac5a895f2a9d24226` |
+| 明日方舟 · 第15章 | `1501` | 《15-1 过去与现在的终点》 | 99 句（含旁白）/ 11 位 | 3.08 MB | Qwen3-TTS-12Hz-1.7B | ✅ 已完成 | VoxQuest | [百度网盘（提取码 p5aj）](https://pan.baidu.com/s/1Q2J7hx_a9_gqLDBlLqJbJg?pwd=p5aj) | `c965c610c2513b7cb14d7b104203cc22b6113780f5b2412fa0e231f4190deb6b` |
 
 ---
 
